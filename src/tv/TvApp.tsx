@@ -12,6 +12,7 @@ import { Confetti, JoinChip, TopStripe, Stage, type ConfettiHandle } from './com
 import { Lobby } from './Lobby';
 import { TambolaTv } from '../games/tambola/Tv';
 import { QuizTv } from '../games/common/QuizTv';
+import { BustTv } from '../games/bust/Tv';
 
 const RESUME_MS = 6 * 3600 * 1000;
 
@@ -95,7 +96,7 @@ export function TvApp() {
             <Emo e="🎤" size={110} />
           </div>
           <h1 className="splash-title">Party Night</h1>
-          <p className="splash-sub">Tambola · Emoji Movie · Filmy Dialogues · 90s Kids Quiz</p>
+          <p className="splash-sub">Tambola · Emoji Movie · Filmy Dialogues · 90s Kids Quiz · Bank or Bust</p>
           {status === 'splash' && (
             <div className="splash-buttons">
               <button className="big-btn" autoFocus onClick={() => begin(false)}>
@@ -258,6 +259,9 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
       if (st.gameId === 'tambola') {
         track = g.phase === 'final' ? 'lobby' : 'tambola';
         lvl = g.nearFull ? 2 : 1;
+      } else if (st.gameId === 'bust') {
+        track = g.phase === 'final' ? 'lobby' : 'quiz';
+        lvl = g.phase === 'results' || g.phase === 'intro' ? 0 : g.lastPid ? 2 : 1;
       } else {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
         lvl = g.phase === 'board' ? 2 : g.phase === 'reveal' ? 0 : 1;
@@ -272,6 +276,7 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
   let body;
   if (s.phase === 'lobby' || !s.gameId) body = <Lobby room={room} net={net} />;
   else if (s.gameId === 'tambola') body = <TambolaTv room={room} s={s.game} />;
+  else if (s.gameId === 'bust') body = <BustTv room={room} s={s.game} />;
   else body = <QuizTv room={room} s={s.game} />;
 
   return (

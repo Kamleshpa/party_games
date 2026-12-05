@@ -42,6 +42,7 @@ export function freshRoom(code: string): RoomState {
       emoji: { ...MODULES.emoji.defaults },
       quiz: { ...MODULES.quiz.defaults },
       filmy: { ...MODULES.filmy.defaults },
+      bust: { ...MODULES.bust.defaults },
     },
     gameNo: 0,
     ended: false,

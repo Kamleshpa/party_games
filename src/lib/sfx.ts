@@ -119,6 +119,21 @@ export function sfx(name: SfxName) {
       for (let i = 0; i < 20; i++) noise(i * 0.075, 0.08, 0.05 + i * 0.012, 900, 0.9);
       tone(90, 1.55, 0.4, 'sine', 0.5, 50);
       break;
+    case 'flip':
+      // a card snapping onto the table
+      noise(0, 0.07, 0.3, 3200, 1.2);
+      tone(180, 0, 0.08, 'triangle', 0.18, 120);
+      break;
+    case 'coin':
+      tone(N.E5 * 2, 0, 0.12, 'square', 0.07);
+      tone(N.A5 * 2, 0.08, 0.5, 'square', 0.07);
+      tone(N.A5 * 4, 0.08, 0.3, 'sine', 0.04);
+      break;
+    case 'boom':
+      tone(160, 0, 0.7, 'sine', 0.55, 40);
+      noise(0, 0.5, 0.35, 400, 0.7);
+      tone(300, 0.05, 0.35, 'sawtooth', 0.08, 90);
+      break;
     case 'start': {
       // dha - dhin - dhin - dha (dhol-ish) + bell
       const pat = [0, 0.22, 0.36, 0.58, 0.8, 0.94];

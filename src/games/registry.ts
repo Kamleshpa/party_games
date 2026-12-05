@@ -4,8 +4,9 @@ import { tambola } from './tambola/engine';
 import { emoji } from './emoji/engine';
 import { quiz } from './quiz/engine';
 import { filmy } from './filmy/engine';
+import { bust } from './bust/engine';
 
-export const MODULES: Record<GameId, GameModule> = { tambola, emoji, quiz, filmy };
+export const MODULES: Record<GameId, GameModule> = { tambola, emoji, quiz, filmy, bust };
 
 export interface SettingOption {
   key: string;
@@ -159,6 +160,40 @@ export const GAME_META: Record<GameId, GameMeta> = {
       },
     ],
   },
+  bust: {
+    id: 'bust',
+    title: 'Bank or Bust',
+    tagline: 'Flip cards, push your luck — just don’t flip a double!',
+    icon: '🃏',
+    accent: '#06d6a0',
+    minutes: '6–10 min',
+    rules: [
+      'Everyone flips at once — number cards 1 to 10 add up',
+      'Tap BANK to keep your points, or the cards keep coming',
+      'Flip a number you already have = BUST 💥 zero this round',
+      '🍀 saves you once · ⭐ +5 · 🔥 doubles · last one flipping +10',
+    ],
+    options: [
+      {
+        key: 'rounds',
+        label: 'Rounds',
+        choices: [
+          { value: 3, label: '3' },
+          { value: 5, label: '5' },
+          { value: 7, label: '7' },
+        ],
+      },
+      {
+        key: 'speed',
+        label: 'Thinking time',
+        choices: [
+          { value: 'slow', label: '🐢 Relaxed' },
+          { value: 'normal', label: '🚶 Normal' },
+          { value: 'fast', label: '🚀 Fast' },
+        ],
+      },
+    ],
+  },
 };
 
-export const GAME_ORDER: GameId[] = ['tambola', 'emoji', 'filmy', 'quiz'];
+export const GAME_ORDER: GameId[] = ['tambola', 'emoji', 'filmy', 'quiz', 'bust'];

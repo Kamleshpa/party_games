@@ -24,7 +24,10 @@ export type SfxName =
   | 'fanfare'
   | 'drumroll'
   | 'lock'
-  | 'start';
+  | 'start'
+  | 'flip'
+  | 'coin'
+  | 'boom';
 
 export type Fx =
   | { t: 'sfx'; name: SfxName }

@@ -8,10 +8,11 @@ A party game app for get-togethers. The **TV shows the game** in its browser; ev
 | 🎬 **Emoji Movie** | Emojis pop up one at a time on the TV — guess the film. Lock in early for more points, 2 hints per game, and the last 2 questions count double. Bollywood classics, 2000s hits, and a Kids & Hollywood pack. |
 | 🎙️ **Filmy Dialogues** | The TV plays a famous Hindi film dialogue ("Kitne aadmi the?", "Mogambo khush hua!") — name the film. It plays once more with subtitles for anyone who missed it, and the answer shows the English meaning. **Song rounds** show a song title ("Chaiyya Chaiyya") and the Tambola host asks which film it's from. Mix, dialogues only, or songs only. The dialogues are read by an AI narrator, not taken from the films, and there are no song lyrics or song audio. |
 | 📼 **90s Kids Quiz** | Doordarshan, ads and jingles, cricket, Indipop, comics, gadgets. Multiple choice, True or False, and Guess the Year (a slider; the TV shows everyone's guesses on a number line). |
+| 🃏 **Bank or Bust** | A push-your-luck card game where everyone plays at once. Each flip deals every player still in a card on the TV: numbers 1–10 add up, but a number you already hold is a **BUST 💥** (0 for the round). Tap **BANK** on your phone to keep your points; if you don't tap, the cards keep coming. Bonus cards: 🍀 saves you from one bust, ⭐ +5, 🔥 doubles the round. The last one still flipping gets +10 when they bank, so rounds end in a game of chicken. Phones show your bust risk for the next card. 3, 5 or 7 rounds. |
 
 Across the whole evening, players earn ⭐ party stars, shown on the lobby leaderboard.
 
-**Background music** is generated live in the browser: an original desi game-show groove, so there's nothing to license. There's a chilled lobby track, the Tambola bhangra beat (it gets more intense near the end), and a ticking "thinking" track for the quizzes. It dips automatically while the announcer talks. Turn it on or off with 🎵 on the TV, or from the Captain's phone.
+**Background music** is generated live in the browser: an original desi game-show groove, so there's nothing to license. There's a chilled lobby track, the Tambola bhangra beat (it gets more intense near the end), and a ticking "thinking" track for the quizzes and Bank or Bust (it builds up when one player is left flipping). It dips automatically while the announcer talks. Turn it on or off with 🎵 on the TV, or from the Captain's phone.
 
 ## Playing
 
