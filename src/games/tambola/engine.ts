@@ -1,12 +1,15 @@
 import type { GameCtx, GameModule } from '../types';
 import { makeTicket, missing, PRIZES, winningCells, type PrizeId, type Ticket } from './tickets';
 import { randomId, shuffle } from '../../lib/rand';
+import { hostKey, type HostLang } from './calls';
 
 export type Speed = 'slow' | 'normal' | 'fast';
 export interface TambolaSettings {
   speed: Speed;
   tickets: 1 | 2;
   prizes: PrizeId[];
+  /** The announcer's language (parties saved before the setting existed get English). */
+  host?: HostLang;
 }
 
 export const SPEED_MS: Record<Speed, number> = { slow: 12000, normal: 8500, fast: 5500 };
@@ -50,6 +53,11 @@ export interface TambolaState {
   nearFull?: boolean;
 }
 
+/** The announcer's voice key in the language the Captain picked: 'bogey' -> 'en:bogey'. */
+function vk(s: TambolaState, key: string): string {
+  return hostKey(s.settings.host, key);
+}
+
 function interval(s: TambolaState) {
   return SPEED_MS[s.settings.speed] || SPEED_MS.normal;
 }
@@ -85,7 +93,7 @@ function startShow(ctx: GameCtx, s: TambolaState, show: ClaimShow) {
   const now = ctx.now();
   show.at = now;
   // keep the claim on screen until the announcer has finished the line
-  const talk = ctx.voiceMs(show.valid ? show.prize : 'bogey') + 800;
+  const talk = ctx.voiceMs(vk(s, show.valid ? show.prize : 'bogey')) + 800;
   show.until = now + SUSPENSE_MS + Math.max(show.valid ? SHOW_OK_MS : SHOW_BOGEY_MS, talk);
   show.revealed = false;
   s.show = show;
@@ -108,12 +116,12 @@ function finish(ctx: GameCtx, s: TambolaState) {
   ctx.end(stars);
   ctx.fx({ t: 'sfx', name: 'fanfare' });
   ctx.fx({ t: 'confetti', big: true });
-  ctx.fx({ t: 'voice', key: 'final' });
+  ctx.fx({ t: 'voice', key: vk(s, 'final') });
 }
 
 export const tambola: GameModule<TambolaState, TambolaSettings> = {
   id: 'tambola',
-  defaults: { speed: 'normal', tickets: 1, prizes: ['early5', 'top', 'middle', 'bottom', 'corners', 'full'] },
+  defaults: { speed: 'normal', tickets: 1, prizes: ['early5', 'top', 'middle', 'bottom', 'corners', 'full'], host: 'en' },
 
   create(ctx, settings) {
     const now = ctx.now();
@@ -127,7 +135,7 @@ export const tambola: GameModule<TambolaState, TambolaSettings> = {
       nextAt: 0,
       paused: false,
       pauseLeft: 0,
-      introUntil: now + Math.max(INTRO_MS, ctx.voiceMs('start') + 1200),
+      introUntil: now + Math.max(INTRO_MS, ctx.voiceMs(hostKey(settings.host, 'start')) + 1200),
       prizes: {},
       show: null,
       queue: [],
@@ -138,7 +146,7 @@ export const tambola: GameModule<TambolaState, TambolaSettings> = {
       stars: {},
     };
     for (const p of ctx.players()) this.join!(ctx, s, p.id);
-    ctx.fx({ t: 'voice', key: 'start' });
+    ctx.fx({ t: 'voice', key: vk(s, 'start') });
     return s;
   },
 
@@ -168,11 +176,11 @@ export const tambola: GameModule<TambolaState, TambolaSettings> = {
         if (fb && fb.seq === show.seq) fb.revealed = true;
         if (show.valid) {
           ctx.fx({ t: 'sfx', name: 'fanfare' });
-          ctx.fx({ t: 'voice', key: show.prize });
+          ctx.fx({ t: 'voice', key: vk(s, show.prize) });
           ctx.fx({ t: 'confetti', big: show.prize === 'full' });
         } else {
           ctx.fx({ t: 'sfx', name: 'buzzer' });
-          ctx.fx({ t: 'voice', key: 'bogey' });
+          ctx.fx({ t: 'voice', key: vk(s, 'bogey') });
         }
         return true;
       }
@@ -201,13 +209,13 @@ export const tambola: GameModule<TambolaState, TambolaSettings> = {
         return true;
       }
       s.called.push(n);
-      ctx.fx({ t: 'voice', key: 'n' + n });
+      ctx.fx({ t: 'voice', key: vk(s, 'n' + n) });
       // give the announcer time to finish (plus a breath) before the next number
-      let talk = ctx.voiceMs('n' + n);
+      let talk = ctx.voiceMs(vk(s, 'n' + n));
       const extra = announcement(ctx, s);
       if (extra) {
-        ctx.fx({ t: 'voice', key: extra });
-        talk += ctx.voiceMs(extra) + 300;
+        ctx.fx({ t: 'voice', key: vk(s, extra) });
+        talk += ctx.voiceMs(vk(s, extra)) + 300;
       }
       s.nextAt = now + Math.max(interval(s), talk + 1500);
       return true;

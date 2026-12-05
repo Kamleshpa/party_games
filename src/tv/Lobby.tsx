@@ -21,9 +21,9 @@ export function Lobby({ room, net }: { room: Room; net: string }) {
     <div className="lobby">
       <header className="lobby-head">
         <div className="logo">
-          <Emo e="🪔" size={84} />
+          <Emo e="🎉" size={84} />
           <div>
-            <h1>Desi Party Night</h1>
+            <h1>Party Night</h1>
             <p>Tambola · Emoji Movie · Filmy Dialogues · 90s Kids Quiz</p>
           </div>
         </div>
@@ -61,7 +61,7 @@ export function Lobby({ room, net }: { room: Room; net: string }) {
         </h2>
         {players.length === 0 ? (
           <div className="empty-players">
-            <Emo e="🙏" size={120} />
+            <Emo e="👋" size={120} />
             <p>Welcome! The first one to join becomes Captain 👑</p>
           </div>
         ) : (

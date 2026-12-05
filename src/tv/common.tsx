@@ -32,8 +32,8 @@ export function Stage({ children }: { children: ReactNode }) {
   );
 }
 
-export function Garland() {
-  return <div className="garland" aria-hidden="true" />;
+export function TopStripe() {
+  return <div className="top-stripe" aria-hidden="true" />;
 }
 
 export function Avatar({ p, size = 96, crown, dim, badge }: { p: Pick<Player, 'avatar' | 'color' | 'name'>; size?: number; crown?: boolean; dim?: boolean; badge?: ReactNode }) {
@@ -49,7 +49,7 @@ export function Avatar({ p, size = 96, crown, dim, badge }: { p: Pick<Player, 'a
 export function Qr({ text, size }: { text: string; size: number }) {
   const [svg, setSvg] = useState('');
   useEffect(() => {
-    QRCode.toString(text, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#1a0b3d', light: '#ffffff' } })
+    QRCode.toString(text, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0c1230', light: '#ffffff' } })
       .then(setSvg)
       .catch(() => setSvg(''));
   }, [text]);
@@ -102,7 +102,7 @@ export interface ConfettiHandle {
   fire(big?: boolean): void;
 }
 
-const CONFETTI_COLORS = ['#ffb703', '#ff4d8d', '#06d6a0', '#4cc9f0', '#fb8500', '#b388ff', '#fff4dc'];
+const CONFETTI_COLORS = ['#ffd23f', '#ff4d8d', '#06d6a0', '#4cc9f0', '#7c5cff', '#b388ff', '#ffffff'];
 
 export const Confetti = forwardRef<ConfettiHandle>(function Confetti(_props, ref) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -124,7 +124,7 @@ export const Confetti = forwardRef<ConfettiHandle>(function Confetti(_props, ref
           w: 10 + Math.random() * 12,
           h: 6 + Math.random() * 8,
           c: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-          marigold: Math.random() < 0.25,
+          round: Math.random() < 0.25,
         });
       }
       if (!running.current) loop();
@@ -149,7 +149,7 @@ export const Confetti = forwardRef<ConfettiHandle>(function Confetti(_props, ref
         g.translate(p.x, p.y);
         g.rotate(p.r);
         g.fillStyle = p.c;
-        if (p.marigold) {
+        if (p.round) {
           g.beginPath();
           g.arc(0, 0, p.w * 0.55, 0, Math.PI * 2);
           g.fill();

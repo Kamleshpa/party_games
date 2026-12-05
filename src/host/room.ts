@@ -69,9 +69,9 @@ export class Room {
     private opts: { voiceMs?: (key: string) => number } = {},
   ) {
     this.s = state;
-    // a party saved before a game was added has no settings for it yet
+    // a party saved before a game or a setting was added gets the defaults for what's missing
     for (const id of Object.keys(MODULES) as GameId[]) {
-      if (!this.s.settings[id]) this.s.settings[id] = { ...MODULES[id].defaults };
+      this.s.settings[id] = { ...MODULES[id].defaults, ...this.s.settings[id] };
     }
     // After a TV refresh nobody is connected until their phone reconnects.
     for (const p of this.s.players) {

@@ -7,7 +7,7 @@ import { GAME_META } from '../registry';
 import { voiceMs } from '../../lib/voice';
 import { emojisShown, potentialPoints, ranks, YEAR_MAX, YEAR_MIN, type QuizState } from './quizRunner';
 
-export const OPTION_COLORS = ['#ff4d8d', '#4cc9f0', '#ffb703', '#06d6a0'];
+export const OPTION_COLORS = ['#ff4d8d', '#4cc9f0', '#ffd23f', '#06d6a0'];
 export const OPTION_SHAPES = ['▲', '◆', '●', '■'];
 
 const CFG = { emoji: { base: 300, speed: 700 }, quiz: { base: 500, speed: 500 }, filmy: { base: 300, speed: 700 } };

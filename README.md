@@ -1,10 +1,10 @@
-# 🪔 Desi Party Night
+# 🎉 Party Night
 
 A party game app for get-togethers. The **TV shows the game** in its browser; everyone **plays on their phone** by scanning a QR code. Nothing to install.
 
 | Game | What happens |
 |---|---|
-| 🎟️ **Tambola Night** | Housie with auto-generated tickets on each phone. A game-show announcer calls every number with a fun line ("Two and five… twenty-five! Quarter century — silver jubilee!", "Knock at the door — it's the in-laws, hide the snacks!") over a bhangra-style game-show beat, with hype lines, a halfway call, and a "somebody is ONE number away from Full House!" moment. Claim Early Five / Top, Middle, Bottom Line / Four Corners / Full House from the phone. A false claim = **BOGEY 🚨** + 3 numbers in jail. "Auto-mark" mode for kids. |
+| 🎟️ **Tambola Night** | Housie with auto-generated tickets on each phone. A game-show announcer calls every number with a fun line, in **English or Hindi** (the Captain picks; English by default) ("Two and five… twenty-five! Quarter century — silver jubilee!", "Knock at the door — it's the in-laws, hide the snacks!") over a bhangra-style game-show beat, with hype lines, a halfway call, and a "somebody is ONE number away from Full House!" moment. Claim Early Five / Top, Middle, Bottom Line / Four Corners / Full House from the phone. A false claim = **BOGEY 🚨** + 3 numbers in jail. "Auto-mark" mode for kids. |
 | 🎬 **Emoji Movie** | Emojis pop up one at a time on the TV — guess the film. Lock in early for more points, 2 hints per game, and the last 2 questions count double. Bollywood classics, 2000s hits, and a Kids & Hollywood pack. |
 | 🎙️ **Filmy Dialogues** | The TV plays a famous Hindi film dialogue ("Kitne aadmi the?", "Mogambo khush hua!") — name the film. It plays once more with subtitles for anyone who missed it, and the answer shows the English meaning. **Song rounds** show a song title ("Chaiyya Chaiyya") and the Tambola host asks which film it's from. Mix, dialogues only, or songs only. The dialogues are read by an AI narrator, not taken from the films, and there are no song lyrics or song audio. |
 | 📼 **90s Kids Quiz** | Doordarshan, ads and jingles, cricket, Indipop, comics, gadgets. Multiple choice, True or False, and Guess the Year (a slider; the TV shows everyone's guesses on a number line). |
@@ -27,7 +27,7 @@ If the TV page gets refreshed, choose **"Continue last party"**. Scores, tickets
 ## Deploy to Vercel
 
 ```bash
-git init && git add -A && git commit -m "Desi Party Night"
+git init && git add -A && git commit -m "Party Night"
 # push to a GitHub repo, then in Vercel: Add New → Project → import the repo
 ```
 
@@ -81,9 +81,13 @@ Question pools: Emoji Movie 380 films, 90s Kids Quiz 456 questions, Filmy Dialog
 
 ## Making the announcer sound like a real person
 
-The announcer is an original comic Delhi tapori host who talks in Hindi; only the number call itself is in English. The TV screen keeps showing the English lines (`FUN` in `calls.ts`); the spoken Hindi lines are `SPOKEN` and `LINES`. The same host introduces the Filmy Dialogues song rounds, and a dramatic narrator reads the film dialogues (a woman's voice for lines a woman says in the film).
+The Captain chooses the Tambola host's language in the game settings ("Host speaks"):
+- **English** (default): a zany game-show commentator who reads the same jokes the TV shows (`FUN`, `LINES_EN` in `calls.ts`). Clips: `public/audio/tambola-en`.
+- **Hindi**: an original comic Delhi tapori host; only the number call itself is in English (`SPOKEN`, `LINES`). Clips: `public/audio/tambola`.
 
-The clips in `public/audio/tambola` and `public/audio/filmy` are pre-recorded. The free fallback uses the Mac's built-in voice, which sounds flat. For the real thing, record them once with OpenAI's voice, which follows the acting directions in `scripts/gen-audio.mjs` (PERSONA for the host, DIALOGUE for the narrator). Everything together is about 45,000 characters and costs around a dollar.
+The TV screen always shows the English lines. The Hindi host also introduces the Filmy Dialogues song rounds, and a dramatic narrator reads the film dialogues (a woman's voice for lines a woman says in the film).
+
+The clips in `public/audio` are pre-recorded. The free fallback uses the Mac's built-in voice, which sounds flat. For the real thing, record them once with OpenAI's voice, which follows the acting directions in `scripts/gen-audio.mjs` (PERSONA for the Hindi host, PERSONA_EN for the English host, DIALOGUE for the narrator). Everything together is about 45,000 characters and costs around a dollar.
 
 1. Get an API key at platform.openai.com → API keys (the account needs a little prepaid credit).
 2. Put it in a file called `.env.local` in the project folder. That file is git-ignored, so the key never goes to GitHub or Vercel:
@@ -96,7 +100,7 @@ The clips in `public/audio/tambola` and `public/audio/filmy` are pre-recorded. T
    ```
 4. Commit and push `public/audio`, and Vercel serves the new voice. Refresh the TV page.
 
-If it stops part-way (network, rate limit), run it again: it resumes, and the game keeps the old voice until a run completes. To try a different host voice, add `OPENAI_VOICE=ash` in front of the command (default `echo`; others: `verse`, `ballad`, `coral`, `sage`). For the dialogue narrators use `FILMY_VOICE=ash` and `FILMY_VOICE_F=nova` (defaults `onyx` and `coral`). Only clips whose voice or text changed get re-recorded; `DRY=1` shows what would be recorded without recording anything. ElevenLabs also works: put `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` in `.env.local` and run with `VOICE_PROVIDER=elevenlabs`.
+If it stops part-way (network, rate limit), run it again: it resumes, and the game keeps the old voice until a run completes. To try a different host voice, add `OPENAI_VOICE=ash` in front of the command for the Hindi host (default `echo`; others: `verse`, `ballad`, `coral`, `sage`), or `OPENAI_VOICE_EN=verse` for the English host (default `ash`). For the dialogue narrators use `FILMY_VOICE=ash` and `FILMY_VOICE_F=nova` (defaults `onyx` and `coral`). Only clips whose voice or text changed get re-recorded; `DRY=1` shows what would be recorded without recording anything. ElevenLabs also works: put `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` in `.env.local` and run with `VOICE_PROVIDER=elevenlabs`.
 
 ### Layout
 ```

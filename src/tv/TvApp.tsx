@@ -8,7 +8,7 @@ import { audioGraph, sfx, unlockAudio } from '../lib/sfx';
 import { isMuted, loadVoices, playVoice, setMuted, voiceMs } from '../lib/voice';
 import { duckMusic, setMusic, type Track } from '../lib/music';
 import { Emo, setEmojiImages } from '../lib/Emo';
-import { Confetti, Garland, JoinChip, Stage, type ConfettiHandle } from './common';
+import { Confetti, JoinChip, TopStripe, Stage, type ConfettiHandle } from './common';
 import { Lobby } from './Lobby';
 import { TambolaTv } from '../games/tambola/Tv';
 import { QuizTv } from '../games/common/QuizTv';
@@ -87,14 +87,14 @@ export function TvApp() {
   return (
     <Stage>
       <div className="tv splash">
-        <Garland />
+        <TopStripe />
         <div className="splash-inner">
-          <div className="splash-diyas">
-            <Emo e="🪔" size={110} />
+          <div className="splash-icons">
+            <Emo e="🎲" size={110} />
             <Emo e="🎉" size={110} />
-            <Emo e="🪔" size={110} />
+            <Emo e="🎤" size={110} />
           </div>
-          <h1 className="splash-title">Desi Party Night</h1>
+          <h1 className="splash-title">Party Night</h1>
           <p className="splash-sub">Tambola · Emoji Movie · Filmy Dialogues · 90s Kids Quiz</p>
           {status === 'splash' && (
             <div className="splash-buttons">
@@ -277,7 +277,7 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
   return (
     <Stage>
       <div className={'tv phase-' + s.phase + (s.gameId ? ' game-' + s.gameId : '')}>
-        <Garland />
+        <TopStripe />
         {body}
         {s.phase === 'game' && <JoinChip code={s.code} />}
         <div className="floaters">

@@ -1,6 +1,7 @@
-// Tambola announcer script. The host is an original comic Delhi tapori who talks in Hindi;
-// only the number call itself is in English. Screens show the English FUN lines instead.
-// The announcer says callSpoken(n) for each number and LINES for game moments.
+// Tambola announcer script. The Captain picks the host's language:
+// - Hindi: an original comic Delhi tapori; only the number call itself is in English (SPOKEN, LINES).
+// - English: a zany game-show commentator who reads the FUN lines (callSpokenEn, LINES_EN).
+// Screens always show the English FUN lines.
 // Only erasable TS syntax here so scripts/gen-audio.mjs can import it with Node.
 
 const ONES = [
@@ -222,6 +223,16 @@ const OPENERS = [
   'ड्रमरोल प्लीज़…',
 ];
 
+const OPENERS_EN = [
+  'Next number…',
+  'Ooh, here it comes…',
+  'Hold on to your samosas…',
+  'Ladies and gentlemen, aunties and uncles…',
+  'Drumroll, please…',
+  'Eyes on your tickets…',
+  'Shh, shh, shh…',
+];
+
 /** Line under the big number, e.g. "Two and five — twenty-five". */
 export function callTitle(n: number): string {
   if (n < 10) return 'Single number ' + numberWord(n);
@@ -241,6 +252,16 @@ export function callSpoken(n: number): string {
   else s = cap(numberWord(Math.floor(n / 10))) + ' and ' + numberWord(n % 10) + '… ' + numberWord(n) + '!';
   if (n % 4 === 1) s = OPENERS[(n >> 2) % OPENERS.length] + ' ' + s;
   return s + ' ' + (SPOKEN[n] || '');
+}
+
+/** What the English host says: a build-up now and then, the number, then the FUN line. */
+export function callSpokenEn(n: number): string {
+  let s: string;
+  if (n < 10) s = 'All on its own… number ' + numberWord(n) + '!';
+  else if (n % 10 === 0) s = cap(numberWord(n)) + '!';
+  else s = cap(numberWord(Math.floor(n / 10))) + ' and ' + numberWord(n % 10) + '… ' + numberWord(n) + '!';
+  if (n % 4 === 1) s = OPENERS_EN[(n >> 2) % OPENERS_EN.length] + ' ' + s;
+  return s + ' ' + (FUN[n] || '');
 }
 
 /**
@@ -297,15 +318,86 @@ export const LINES: Record<string, string[]> = {
   ],
 };
 
+export const LINES_EN: Record<string, string[]> = {
+  start: [
+    "Namaste, ladies and gentlemen, aunties and uncles, and all you naughty kids! Welcome to Tambola Night — the most dangerous game show in the house! Tickets ready? Fingers ready? Let the drama begin!",
+    "Arre, what a crowd! Welcome, welcome to Tambola Night! Tonight, somebody goes home a champion… and somebody goes home with a blank ticket! Chalo, let's play!",
+  ],
+  early5: [
+    'Early Five! Oho, somebody had their morning chai! First winner of the night!',
+    'Early Five! Five numbers, zero mercy! Kya baat hai!',
+  ],
+  top: [
+    'Top Line! Whoosh — gone, like the last samosa!',
+    'Top Line! Up, up and away — the top floor is sold out!',
+  ],
+  middle: [
+    'Middle Line! Right through the middle — like a hot knife through butter!',
+    'Middle Line! Dhishoom! Straight down the centre!',
+  ],
+  bottom: [
+    'Bottom Line! And the bottom line is… we have a winner! Shabash!',
+    'Bottom Line! From the basement to the penthouse in one shot!',
+  ],
+  corners: [
+    'Four Corners! Corner, corner, corner, corner — all boxed in!',
+    'Four Corners! Like a wicketkeeper — nothing gets past!',
+  ],
+  full: [
+    'FULL HOUSE! Full house! Stop everything, stop the music — we have a champion!',
+    'FULL HOUSE! Arre baap re! The whole ticket is gone! Bow down, everybody, bow down!',
+  ],
+  bogey: [
+    'BOGEY! Oh no no no! Fake claim! Straight to jail — no bail, no lawyer, no samosa!',
+    'BOGEY! Arre bhai sahab, what was that? Glasses on, please, and check that ticket!',
+    "BOGEY! Ouch! That's a big splash, straight into the muddy water! Bechara!",
+    'BOGEY! The claim has failed! The crowd is laughing! Somebody bring a tissue!',
+  ],
+  onefull: [
+    'Oh ho ho! Somebody is just ONE number away from Full House! Hearts pounding, palms sweating!',
+    'Hold everything! One ticket needs just ONE more number! The tension! The drama!',
+  ],
+  half: ["Forty-five down, forty-five to go! It's halftime! Stretch your legs — but not too far!"],
+  final: [
+    "That's a wrap on Tambola Night! A big round of applause for our winners — and a big hug for everyone else!",
+  ],
+  hype: [
+    'Check your tickets, people! No sleeping on duty!',
+    'Aunty ji, wake up — your number might be next!',
+    "Ooh, it's getting spicy — extra mirchi!",
+    "Somebody's ticket is smiling at me! I can see it!",
+    "Is that a smile I see? Somebody's getting close… very suspicious!",
+    'Chai break? No chance — keep playing!',
+    'Uncle, put the phone down — the cricket score can wait!',
+    "Who will be tonight's Full House king or queen?",
+    "Don't blink — the next one could be yours!",
+    'The tension… the drama… the Tambola!',
+    "Kids, stop marking Papa's ticket for him!",
+    'Look at those faces — pure concentration, like board exams!',
+    "Somebody is peeking at the neighbour's ticket… I saw that!",
+    'Heartbeat check! Dhak dhak, dhak dhak!',
+    'What a game! What a crowd! What a night!',
+    "Hold on to your samosas — it's getting wild!",
+  ],
+};
+
+export type HostLang = 'en' | 'hi';
+
+/** The host's voice key: the English host's keys start with 'en:' ('en:n25', 'en:bogey'). */
+export function hostKey(lang: HostLang | undefined, key: string): string {
+  return lang === 'hi' ? key : 'en:' + key;
+}
+
 /** Clip file for one variant of an event line: clipName('bogey', 3) -> 'bogey-3'. */
 export function clipName(key: string, variant: number): string {
   return key + '-' + variant;
 }
 
 /** Text of a clip file: '25' is number 25, 'bogey-3' is the third bogey line. */
-export function clipText(file: string): string {
-  if (/^\d+$/.test(file)) return callSpoken(Number(file));
+export function clipText(file: string, lang: HostLang = 'hi'): string {
+  if (/^\d+$/.test(file)) return lang === 'en' ? callSpokenEn(Number(file)) : callSpoken(Number(file));
   const dash = file.lastIndexOf('-');
-  const pool = dash > 0 ? LINES[file.slice(0, dash)] : undefined;
+  const lines = lang === 'en' ? LINES_EN : LINES;
+  const pool = dash > 0 ? lines[file.slice(0, dash)] : undefined;
   return (pool && pool[Number(file.slice(dash + 1)) - 1]) || '';
 }

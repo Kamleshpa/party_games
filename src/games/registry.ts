@@ -30,7 +30,7 @@ export const GAME_META: Record<GameId, GameMeta> = {
     title: 'Tambola Night',
     tagline: 'Housie on the big screen — tickets on your phone!',
     icon: '🎟️',
-    accent: '#ffb703',
+    accent: '#ffd23f',
     minutes: '12–15 min',
     rules: [
       'Your ticket is on your phone — tap numbers as they’re called',
@@ -56,6 +56,14 @@ export const GAME_META: Record<GameId, GameMeta> = {
           { value: 2, label: '2 tickets' },
         ],
       },
+      {
+        key: 'host',
+        label: 'Host speaks',
+        choices: [
+          { value: 'en', label: '🗣️ English' },
+          { value: 'hi', label: '🗣️ Hindi' },
+        ],
+      },
     ],
   },
   emoji: {
@@ -77,7 +85,7 @@ export const GAME_META: Record<GameId, GameMeta> = {
         label: 'Movies',
         choices: [
           { value: 'mix', label: '🍿 Mix' },
-          { value: 'bolly', label: '🇮🇳 Bollywood only' },
+          { value: 'bolly', label: '🎥 Bollywood only' },
           { value: 'kids', label: '🧸 Kids & Hollywood' },
         ],
       },

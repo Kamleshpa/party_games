@@ -102,28 +102,28 @@ function lockedPage(here: string, error: string): Response {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Desi Party Night</title>
+<title>Party Night</title>
 <style>
   html { font-size: 18px; }
   @media (min-width: 900px) { html { font-size: 30px; } }
-  body { margin: 0; min-height: 100vh; background: #1a0b3d; background: linear-gradient(160deg, #2b1263, #1a0b3d 60%); color: #fff;
+  body { margin: 0; min-height: 100vh; background: #0c1230; background: linear-gradient(160deg, #1a2466, #0c1230 60%); color: #fff;
     font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; display: flex; align-items: center; justify-content: center; }
   main { width: 100%; max-width: 22rem; padding: 1.5rem 16px; box-sizing: border-box; text-align: center; }
   .lamp { font-size: 3.5rem; line-height: 1; }
   h1 { font-size: 1.8rem; margin: 0.6rem 0 0.3rem; color: #ffd23f; }
-  p { font-size: 1rem; line-height: 1.4; margin: 0 0 1.2rem; color: #e6dcff; }
+  p { font-size: 1rem; line-height: 1.4; margin: 0 0 1.2rem; color: #dbe3ff; }
   input { display: block; width: 100%; box-sizing: border-box; font-size: 1.3rem; padding: 0.6rem 0.8rem; border-radius: 0.6rem;
-    border: 3px solid #ffd23f; background: #fff; color: #1a0b3d; text-align: center; }
+    border: 3px solid #ffd23f; background: #fff; color: #0c1230; text-align: center; }
   input:focus { outline: none; box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.5); }
   button { margin-top: 0.8rem; width: 100%; font-size: 1.3rem; font-weight: bold; padding: 0.6rem; border: 0; border-radius: 0.6rem;
-    background: #ffd23f; color: #1a0b3d; cursor: pointer; }
+    background: #ffd23f; color: #0c1230; cursor: pointer; }
   button:focus { outline: none; box-shadow: 0 0 0 4px #fff; }
   .error { color: #ffb3b3; font-weight: bold; }
 </style>
 </head>
 <body>
 <main>
-  <div class="lamp">🪔</div>
+  <div class="lamp">🎉</div>
   <h1>Private party!</h1>
   <p>Scan the QR code on the TV to join, or type the party password.</p>
   ${error ? `<p class="error">${esc(error)}</p>` : ''}

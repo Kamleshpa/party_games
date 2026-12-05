@@ -69,8 +69,8 @@ function CodeScreen({ onCode }: { onCode: (c: string) => void }) {
   const [v, setV] = useState('');
   return (
     <div className="phone center">
-      <div className="ph-logo">🪔</div>
-      <h1 className="ph-title">Desi Party Night</h1>
+      <div className="ph-logo">🎉</div>
+      <h1 className="ph-title">Party Night</h1>
       <p className="ph-sub">Tambola · Emoji Movie · Filmy Dialogues · 90s Kids Quiz</p>
       <div className="card">
         <label>Room code shown on the TV</label>
@@ -111,7 +111,7 @@ function JoinScreen({ code, me, onJoin, onBack }: { code: string; me: Identity; 
         className="name-input"
         value={name}
         maxLength={14}
-        placeholder="e.g. Pinky Aunty"
+        placeholder="e.g. Sam"
         onChange={(e) => setName(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && ok && onJoin({ ...me, name: name.trim(), avatar })}
       />

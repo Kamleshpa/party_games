@@ -1,13 +1,15 @@
 // Generates the voice clips + a manifest.json for each folder:
-//   public/audio/tambola  the Tambola host (a Hindi-speaking Delhi tapori)
+//   public/audio/tambola     the Tambola host in Hindi (a Delhi tapori)
+//   public/audio/tambola-en  the Tambola host in English (a zany game-show commentator)
 //   public/audio/filmy    Filmy Dialogues: the dialogues (dramatic narrator) and song-round intros (the host)
 //
 // Real, human-sounding voice: put your own key in .env.local (git-ignored, never committed),
 //   OPENAI_API_KEY=sk-...            (recommended: follows the PERSONA directions below)
 //   ELEVENLABS_API_KEY=... ELEVENLABS_VOICE_ID=...
 // then run:  npm run gen:audio
-// Options: OPENAI_VOICE=ash (the host, default echo), FILMY_VOICE / FILMY_VOICE_F (dialogue
-// narrators, default onyx / coral), VOICE_PROVIDER=openai|elevenlabs|mac.
+// Options: OPENAI_VOICE=ash (the Hindi host, default echo), OPENAI_VOICE_EN (the English host,
+// default ash), FILMY_VOICE / FILMY_VOICE_F (dialogue narrators, default onyx / coral),
+// VOICE_PROVIDER=openai|elevenlabs|mac.
 // Without a key it falls back to the robotic macOS voice.
 //
 // Only clips whose text (or voice) changed are re-generated, so re-runs are cheap.
@@ -17,7 +19,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { callSpoken, clipName, LINES } from '../src/games/tambola/calls.ts';
+import { callSpoken, callSpokenEn, clipName, LINES, LINES_EN } from '../src/games/tambola/calls.ts';
 import { DIALOGUES, SONGS, dialogueClip, songClip, songIntro } from '../src/games/filmy/data.ts';
 
 try {
@@ -33,6 +35,7 @@ const ext = provider === 'mac' ? 'm4a' : 'mp3';
 const ELEVEN_VOICE = env.ELEVENLABS_VOICE_ID || 'pNInz6obpgDQGcFmaJgB'; // premade "Adam"; pick an Indian voice in the Voice Library
 const ELEVEN_MODEL = env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
 const OPENAI_VOICE = env.OPENAI_VOICE || 'echo';
+const OPENAI_VOICE_EN = env.OPENAI_VOICE_EN || 'ash';
 const FILMY_VOICE = env.FILMY_VOICE || 'onyx';
 const FILMY_VOICE_F = env.FILMY_VOICE_F || 'coral';
 const OPENAI_MODEL = env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts';
@@ -50,6 +53,16 @@ const PERSONA =
   'Delivery: loud and playful, teasing the crowd, cracking yourself up, mock-outraged at fake claims, over-the-top when someone wins. ' +
   'Keep the pace brisk. Never formal, never flat, never robotic.';
 
+// The English host: the same jokes as the TV shows, in English with a few Hindi words.
+const PERSONA_EN =
+  'You are an original, zany comedy commentator on a slapstick TV game show, calling Tambola (Housie) numbers ' +
+  'live at a desi family party in America. Accent: warm, natural Indian English; say the Hindi words ' +
+  '(arre, bhai sahab, kya baat hai, bechara, shabash, haaye, dhishoom, ekdum) the authentic Hindi way. ' +
+  'Delivery: fast, punchy running commentary with big swings in energy. Drop to a sly, suspenseful hush before a number, ' +
+  'punch the number itself loud and crystal clear, then fire off the joke with mock drama: fake shock, fake sympathy, ' +
+  'cheeky teasing, as if you can barely stop yourself from laughing. Stretch the sound words like dhishoom, whoosh and oho. ' +
+  'A huge grin in the voice the whole time. Never flat, never slow, never robotic.';
+
 // Filmy Dialogues: a famous line read out fresh. An original performance, not an impression.
 const DIALOGUE =
   'You are a dramatic Bollywood dubbing artist performing one famous line from a Hindi film for a family party quiz. ' +
@@ -65,6 +78,14 @@ const pools = {};
 for (const [key, texts] of Object.entries(LINES)) {
   pools[key] = texts.length;
   texts.forEach((t, i) => tambola.push(host(clipName(key, i + 1), t)));
+}
+const hostEn = (file, text) => [file, text, OPENAI_VOICE_EN, PERSONA_EN];
+const tambolaEn = [];
+for (let n = 1; n <= 90; n++) tambolaEn.push(hostEn(String(n), callSpokenEn(n)));
+const poolsEn = {};
+for (const [key, texts] of Object.entries(LINES_EN)) {
+  poolsEn[key] = texts.length;
+  texts.forEach((t, i) => tambolaEn.push(hostEn(clipName(key, i + 1), t)));
 }
 const filmy = [];
 for (const d of DIALOGUES) filmy.push([dialogueClip(d), d.hi, d.v === 'f' ? FILMY_VOICE_F : FILMY_VOICE, DIALOGUE]);
@@ -130,6 +151,7 @@ function seconds(file) {
 console.log(`Provider: ${provider}`);
 if (provider === 'mac') console.log('Tip: add OPENAI_API_KEY=... to .env.local for a real, expressive voice.');
 await record('tambola', tambola, { pools });
+await record('tambola-en', tambolaEn, { pools: poolsEn });
 await record('filmy', filmy, {});
 
 async function record(pack, jobs, extra) {
