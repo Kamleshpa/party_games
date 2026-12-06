@@ -2,13 +2,15 @@
 //   public/audio/tambola     the Tambola host in Hindi (a Delhi tapori)
 //   public/audio/tambola-en  the Tambola host in English (a zany game-show commentator)
 //   public/audio/filmy    Filmy Dialogues: the dialogues (dramatic narrator) and song-round intros (the host)
+//   public/audio/bust     the Bank or Bust host (an upbeat American game-show host)
 //
 // Real, human-sounding voice: put your own key in .env.local (git-ignored, never committed),
 //   OPENAI_API_KEY=sk-...            (recommended: follows the PERSONA directions below)
 //   ELEVENLABS_API_KEY=... ELEVENLABS_VOICE_ID=...
 // then run:  npm run gen:audio
 // Options: OPENAI_VOICE=ash (the Hindi host, default echo), OPENAI_VOICE_EN (the English host,
-// default ash), FILMY_VOICE / FILMY_VOICE_F (dialogue narrators, default onyx / coral),
+// default ash), OPENAI_VOICE_BB (the Bank or Bust host, default verse),
+// FILMY_VOICE / FILMY_VOICE_F (dialogue narrators, default onyx / coral),
 // VOICE_PROVIDER=openai|elevenlabs|mac.
 // Without a key it falls back to the robotic macOS voice.
 //
@@ -21,6 +23,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { callSpoken, callSpokenEn, clipName, LINES, LINES_EN } from '../src/games/tambola/calls.ts';
 import { DIALOGUES, SONGS, dialogueClip, songClip, songIntro } from '../src/games/filmy/data.ts';
+import { BUST_LINES } from '../src/games/bust/host.ts';
 
 try {
   process.loadEnvFile('.env.local'); // your API keys; variables already set in the shell win
@@ -36,6 +39,7 @@ const ELEVEN_VOICE = env.ELEVENLABS_VOICE_ID || 'pNInz6obpgDQGcFmaJgB'; // prema
 const ELEVEN_MODEL = env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
 const OPENAI_VOICE = env.OPENAI_VOICE || 'echo';
 const OPENAI_VOICE_EN = env.OPENAI_VOICE_EN || 'ash';
+const OPENAI_VOICE_BB = env.OPENAI_VOICE_BB || 'verse';
 const FILMY_VOICE = env.FILMY_VOICE || 'onyx';
 const FILMY_VOICE_F = env.FILMY_VOICE_F || 'coral';
 const OPENAI_MODEL = env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts';
@@ -63,6 +67,14 @@ const PERSONA_EN =
   'cheeky teasing, as if you can barely stop yourself from laughing. Stretch the sound words like dhishoom, whoosh and oho. ' +
   'A huge grin in the voice the whole time. Never flat, never slow, never robotic.';
 
+// Bank or Bust: a neutral American accent (the user asked for no Indian accent here).
+const PERSONA_BB =
+  'You are an original, high-energy host of a family TV game show in the United States, running a push-your-luck card game. ' +
+  'Accent: neutral General American, like a network TV host. Do not use an Indian or British accent. ' +
+  'Delivery: big, warm, showbiz energy with a grin in the voice. Build suspense with short pauses, punch numbers loud and clear, ' +
+  'sound genuinely shocked and sympathetic at a bust, delighted at a big win, and playfully teasing when someone takes a risk. ' +
+  'Keep it brisk and family-friendly. Never flat, never slow, never robotic.';
+
 // Filmy Dialogues: a famous line read out fresh. An original performance, not an impression.
 const DIALOGUE =
   'You are a dramatic Bollywood dubbing artist performing one famous line from a Hindi film for a family party quiz. ' +
@@ -86,6 +98,12 @@ const poolsEn = {};
 for (const [key, texts] of Object.entries(LINES_EN)) {
   poolsEn[key] = texts.length;
   texts.forEach((t, i) => tambolaEn.push(hostEn(clipName(key, i + 1), t)));
+}
+const bustHost = [];
+const poolsBb = {};
+for (const [key, texts] of Object.entries(BUST_LINES)) {
+  poolsBb[key] = texts.length;
+  texts.forEach((t, i) => bustHost.push([clipName(key, i + 1), t, OPENAI_VOICE_BB, PERSONA_BB]));
 }
 const filmy = [];
 for (const d of DIALOGUES) filmy.push([dialogueClip(d), d.hi, d.v === 'f' ? FILMY_VOICE_F : FILMY_VOICE, DIALOGUE]);
@@ -153,6 +171,7 @@ if (provider === 'mac') console.log('Tip: add OPENAI_API_KEY=... to .env.local f
 await record('tambola', tambola, { pools });
 await record('tambola-en', tambolaEn, { pools: poolsEn });
 await record('filmy', filmy, {});
+await record('bust', bustHost, { pools: poolsBb });
 
 async function record(pack, jobs, extra) {
   const OUT = join('public/audio', pack);

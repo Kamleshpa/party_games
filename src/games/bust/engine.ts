@@ -1,12 +1,13 @@
-// Bank or Bust: an original push-your-luck card game where the whole room plays at once.
-// Every flip, each player still in gets their own card on the TV. Number cards (1–10) add up;
-// flipping a number you already hold busts you (0 for the round) unless a 🍀 charm saves you.
-// Tap BANK any time to keep your points. Not tapping = the cards keep coming.
-// The last player still flipping gets a +10 bonus when they bank, so rounds end in a game of chicken.
-// Flow: intro -> (round -> flip -> [decide -> flip]... -> results) x N -> final
+// Bank or Bust: an original push-your-luck card game, one player at a time in the spotlight.
+// On your turn the TV flips cards for you. Number cards (1–10) add up; flipping a number you
+// already hold busts you (0 for the turn) unless a 🍀 charm saves you. Bank any time to keep
+// your points. Numbers in a row (like 4-5-6) earn a straight bonus. Everyone else is the crowd:
+// they shout FLIP IT or BANK IT from their phones, and an upbeat American host calls the action.
+// Flow: intro -> (turn -> flip -> [decide -> flip]... -> result) per player per round -> standings -> … -> final
 import type { GameCtx, GameModule } from '../types';
-import { randInt, randomId } from '../../lib/rand';
+import { randInt, randomId, shuffle } from '../../lib/rand';
 import { ranks } from '../common/quizRunner';
+import { BB } from './host';
 
 export type Special = 'star' | 'charm' | 'fire';
 export type CardV = number | Special;
@@ -20,71 +21,72 @@ export interface Card {
   x?: 'bust' | 'saved' | 'used' | 'bonus';
 }
 
-export type RowStatus = 'in' | 'banked' | 'bust';
+export type TurnStatus = 'in' | 'banked' | 'bust';
 
-export interface Row {
+export interface Turn {
+  pid: string;
   cards: Card[];
-  status: RowStatus;
+  status: TurnStatus;
   /** Holding an unused lucky charm. */
   charm: boolean;
-  /** Holding a fire card (doubles the round). */
+  /** Holding a fire card (doubles the cards). */
   fire: boolean;
-  /** Tapped "Flip!" for the coming card. */
-  ready: boolean;
-  /** Round points, set when banked (0 after a bust). */
+  /** Points kept (set when banked; 0 after a bust). */
   pts: number;
-  /** Banked as the last one still flipping (+10). */
-  last?: boolean;
-  /** Banked for them because their phone dropped off. */
+  /** Banked for them when the clock ran out. */
   auto?: boolean;
 }
 
 export type Speed = 'slow' | 'normal' | 'fast';
 export interface BustSettings {
-  rounds: number;
+  /** Turns each player gets (one per round). */
+  turns: number;
   speed: Speed;
+  voice: 'on' | 'off';
 }
 
-export type Phase = 'intro' | 'round' | 'flip' | 'decide' | 'results' | 'final';
+export type Phase = 'intro' | 'turn' | 'flip' | 'decide' | 'result' | 'standings' | 'final';
 
 export interface BustState {
   id: string;
   phase: Phase;
   settings: BustSettings;
-  /** 1-based round number (0 during the intro). */
+  /** 1-based round (0 during the intro). */
   round: number;
-  /** Cards dealt so far this round. */
-  flip: number;
+  /** Who plays this round, in order, and whose turn it is. */
+  order: string[];
+  ti: number;
+  turn: Turn | null;
   startedAt: number;
   endsAt: number;
   paused: boolean;
   pauseLeft: number;
-  /** This round's rows; players who join mid-round have none until the next round. */
-  rows: Record<string, Row>;
+  /** When the host will have finished talking (so cards don't fly while he speaks). */
+  talkUntil: number;
   totals: Record<string, number>;
-  /** Points per round (0 = bust or sat out). */
+  /** Points per round (0 = bust or missed turn). */
   history: Record<string, number[]>;
-  /** The player left flipping alone (gets +10 when they bank). */
-  lastPid: string | null;
-  /** What the latest flip did, for the TV headline. */
-  news: { busts: string[]; saves: string[]; specials: string[] };
+  /** The biggest bank of the game. */
+  best: { pid: string; pts: number } | null;
+  /** The crowd's shouts for the current decision. */
+  votes: Record<string, 'flip' | 'bank'>;
+  crowdSaid: boolean;
   played: Record<string, boolean>;
   stars: Record<string, number>;
-  botPlan: Record<string, { key: string; at: number; bank: boolean }>;
+  botPlan: Record<string, { key: string; at: number; v: 'flip' | 'bank' | 'none' }>;
 }
 
-export const DECIDE_MS: Record<Speed, number> = { slow: 8000, normal: 6000, fast: 4000 };
-const INTRO_MS = 11000;
-const ROUND_MS = 2800;
-const FLIP_MS = 1700;
-const FLIP_BUST_MS = 2400;
-const RESULTS_MS = 8500;
-/** Everyone still in has tapped Flip: deal almost at once. */
-const READY_MS = 450;
-/** Pause after the last player banks or busts, before the results. */
-const DONE_MS = 1400;
+/** Time to decide before the host banks for you. */
+export const DECIDE_MS: Record<Speed, number> = { slow: 25000, normal: 15000, fast: 10000 };
+const INTRO_MS = 12000;
+const TURN_MS = 2600;
+const SUSPENSE_MS = 1100;
+const RESULT_MS = 3000;
+const RESULT_BUST_MS = 3800;
+const STANDINGS_MS = 8000;
 export const STAR_PTS = 5;
-export const LAST_BONUS = 10;
+export const STRAIGHT_PTS = 10;
+export const BIG_BANK = 35;
 const STAR_TABLE = [10, 7, 5, 3, 2];
 
 /** Deck odds out of 200: each number 17, ⭐ 12, 🍀 10, 🔥 8. */
@@ -106,59 +108,76 @@ export function draw(rand: () => number = Math.random): CardV {
   return DECK[0][0];
 }
 
-/** The numbers that count in a row (not the busted or thrown-away doubles). */
-export function rowNumbers(row: Row): number[] {
+/** The numbers that count (not the busted or thrown-away doubles). */
+export function rowNumbers(t: Pick<Turn, 'cards'>): number[] {
   const out: number[] = [];
-  for (const c of row.cards) if (typeof c.v === 'number' && !c.x) out.push(c.v);
+  for (const c of t.cards) if (typeof c.v === 'number' && !c.x) out.push(c.v);
   return out;
 }
 
-/** Points the row is worth right now: numbers + 5 per ⭐ (and per spare 🍀/🔥), doubled by 🔥. */
-export function rowScore(row: Row): number {
-  if (row.status === 'bust') return 0;
+/** Longest run of numbers in a row (4-5-6 = 3). */
+export function longestRun(t: Pick<Turn, 'cards'>): number {
+  const has = new Set(rowNumbers(t));
+  let best = 0;
+  let run = 0;
+  for (let n = 1; n <= 10; n++) {
+    run = has.has(n) ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return best;
+}
+
+/** Straight bonus: 3 in a row = +10, 4 in a row = +20, and so on. */
+export function straightBonus(t: Pick<Turn, 'cards'>): number {
+  const run = longestRun(t);
+  return run >= 3 ? (run - 2) * STRAIGHT_PTS : 0;
+}
+
+/** Points the turn is worth right now: (numbers + 5 per ⭐ or spare card) ×2 with 🔥, plus the straight bonus. */
+export function rowScore(t: Turn): number {
+  if (t.status === 'bust') return 0;
   let sum = 0;
-  for (const c of row.cards) {
+  for (const c of t.cards) {
     if (c.x === 'bonus' || (c.v === 'star' && !c.x)) sum += STAR_PTS;
     else if (typeof c.v === 'number' && !c.x) sum += c.v;
   }
-  return row.fire ? sum * 2 : sum;
+  return (t.fire ? sum * 2 : sum) + straightBonus(t);
 }
 
-/** Chance (0–1) that the next card busts this row, ignoring the charm. */
-export function bustChance(row: Row): number {
-  return rowNumbers(row).length * NUMBER_ODDS;
+/** Chance (0–1) that the next card is a double, ignoring the charm. */
+export function bustChance(t: Pick<Turn, 'cards'>): number {
+  return rowNumbers(t).length * NUMBER_ODDS;
 }
 
-/** Add a card to a row. Returns what happened. */
-export function applyCard(row: Row, v: CardV): 'num' | 'bust' | 'saved' | 'special' {
+/** Add a card to a turn. Returns what happened. */
+export function applyCard(t: Turn, v: CardV): 'num' | 'bust' | 'saved' | 'special' | 'spare' {
   const card: Card = { v };
-  row.cards.push(card);
+  t.cards.push(card);
   if (typeof v === 'number') {
-    if (rowNumbers(row).filter((n) => n === v).length < 2) return 'num';
-    if (row.charm) {
-      row.charm = false;
+    if (rowNumbers(t).filter((n) => n === v).length < 2) return 'num';
+    if (t.charm) {
+      t.charm = false;
       card.x = 'saved';
-      const charm = row.cards.find((c) => c.v === 'charm' && !c.x);
+      const charm = t.cards.find((c) => c.v === 'charm' && !c.x);
       if (charm) charm.x = 'used';
       return 'saved';
     }
     card.x = 'bust';
-    row.status = 'bust';
-    row.pts = 0;
+    t.status = 'bust';
+    t.pts = 0;
     return 'bust';
   }
-  if (v === 'charm') {
-    if (row.charm) card.x = 'bonus';
-    else row.charm = true;
-  } else if (v === 'fire') {
-    if (row.fire) card.x = 'bonus';
-    else row.fire = true;
+  if ((v === 'charm' && t.charm) || (v === 'fire' && t.fire)) {
+    card.x = 'bonus';
+    return 'spare';
   }
+  if (v === 'charm') t.charm = true;
+  if (v === 'fire') t.fire = true;
   return 'special';
 }
 
-function newRow(): Row {
-  return { cards: [], status: 'in', charm: false, fire: false, ready: false, pts: 0 };
+export function newTurn(pid: string): Turn {
+  return { pid, cards: [], status: 'in', charm: false, fire: false, pts: 0 };
 }
 
 function here(ctx: GameCtx, pid: string): boolean {
@@ -166,112 +185,120 @@ function here(ctx: GameCtx, pid: string): boolean {
   return !!p && (p.connected || !!p.bot);
 }
 
-export function inPids(s: BustState): string[] {
-  return Object.keys(s.rows).filter((pid) => s.rows[pid].status === 'in');
-}
-
-/** With two or more dealt in, the moment only one is left flipping they become the "last one standing". */
-function checkLast(ctx: GameCtx, s: BustState) {
-  if (s.lastPid || Object.keys(s.rows).length < 2) return;
-  const ins = inPids(s);
-  if (ins.length !== 1) return;
-  s.lastPid = ins[0];
-  ctx.fx({ t: 'sfx', name: 'drumroll' });
-}
-
-function bank(ctx: GameCtx, s: BustState, pid: string, auto = false): boolean {
-  const r = s.rows[pid];
-  if (!r || r.status !== 'in' || r.cards.length === 0) return false;
+/** The host says a line (a random take); later timings wait for him to finish. */
+function say(ctx: GameCtx, s: BustState, key: string) {
+  if (s.settings.voice === 'off') return;
   const now = ctx.now();
-  r.status = 'banked';
-  r.auto = auto || undefined;
-  r.ready = false;
-  let pts = rowScore(r);
-  if (s.lastPid === pid) {
-    pts += LAST_BONUS;
-    r.last = true;
-  }
-  r.pts = pts;
-  s.totals[pid] = (s.totals[pid] || 0) + pts;
-  ctx.fx({ t: 'sfx', name: r.last ? 'fanfare' : 'coin' });
-  if (r.last) ctx.fx({ t: 'confetti' });
-  checkLast(ctx, s);
-  // the last one out: show the bank for a moment, then the results
-  if (inPids(s).length === 0 && (s.phase === 'decide' || s.phase === 'flip')) s.endsAt = Math.min(s.endsAt, now + DONE_MS);
-  return true;
+  const full = BB + key;
+  ctx.fx({ t: 'voice', key: full });
+  s.talkUntil = Math.max(now, s.talkUntil) + ctx.voiceMs(full) + 150;
+}
+
+function talkLeft(ctx: GameCtx, s: BustState): number {
+  return Math.max(0, s.talkUntil - ctx.now());
+}
+
+function setPhase(ctx: GameCtx, s: BustState, phase: Phase, ms: number) {
+  const now = ctx.now();
+  s.phase = phase;
+  s.startedAt = now;
+  s.endsAt = now + ms;
+}
+
+function record(s: BustState, pid: string, pts: number) {
+  const h = s.history[pid] || (s.history[pid] = []);
+  while (h.length < s.round - 1) h.push(0);
+  h[s.round - 1] = pts;
 }
 
 function startRound(ctx: GameCtx, s: BustState) {
-  const now = ctx.now();
   s.round++;
-  s.flip = 0;
-  s.phase = 'round';
-  s.lastPid = null;
-  s.news = { busts: [], saves: [], specials: [] };
-  s.rows = {};
-  for (const p of ctx.players()) {
-    if (!(p.connected || p.bot)) continue;
-    s.rows[p.id] = newRow();
-    if (s.totals[p.id] === undefined) s.totals[p.id] = 0;
+  const pids = ctx.players().filter((p) => p.connected || p.bot).map((p) => p.id);
+  // round 1 in a random order; after that the lowest score goes first and the leader goes last
+  s.order = s.round === 1 ? shuffle(pids) : shuffle(pids).sort((a, b) => (s.totals[a] || 0) - (s.totals[b] || 0));
+  for (const pid of pids) if (s.totals[pid] === undefined) s.totals[pid] = 0;
+  s.ti = -1;
+  if (s.round > 1) say(ctx, s, s.round === s.settings.turns ? 'lastround' : 'nextround');
+  nextTurn(ctx, s);
+}
+
+function nextTurn(ctx: GameCtx, s: BustState) {
+  s.turn = null;
+  s.ti++;
+  // players who are away when their turn comes miss it
+  while (s.ti < s.order.length && !here(ctx, s.order[s.ti])) {
+    record(s, s.order[s.ti], 0);
+    s.ti++;
   }
-  s.startedAt = now;
-  s.endsAt = now + ROUND_MS;
+  if (s.ti >= s.order.length) {
+    if (s.round >= s.settings.turns) return finish(ctx, s);
+    say(ctx, s, 'round');
+    setPhase(ctx, s, 'standings', Math.max(STANDINGS_MS, talkLeft(ctx, s) + 1200));
+    ctx.fx({ t: 'sfx', name: 'drumroll' });
+    return;
+  }
+  const pid = s.order[s.ti];
+  s.turn = newTurn(pid);
+  s.votes = {};
+  s.crowdSaid = false;
+  s.played[pid] = true;
+  say(ctx, s, 'turn');
+  setPhase(ctx, s, 'turn', Math.max(TURN_MS, talkLeft(ctx, s) + 300));
+  ctx.fx({ t: 'sfx', name: 'start' });
+}
+
+/** Face-down card on the TV; it turns over when the phase ends (after the host stops talking). */
+function flipCard(ctx: GameCtx, s: BustState) {
+  s.votes = {};
+  setPhase(ctx, s, 'flip', Math.max(SUSPENSE_MS, talkLeft(ctx, s) - 200));
   ctx.fx({ t: 'sfx', name: 'whoosh' });
 }
 
-function dealCards(ctx: GameCtx, s: BustState) {
-  const now = ctx.now();
-  s.flip++;
-  const news: BustState['news'] = { busts: [], saves: [], specials: [] };
-  for (const pid of inPids(s)) {
-    const r = s.rows[pid];
-    // phone asleep or dropped: keep what they have rather than flip blind
-    if (r.cards.length > 0 && !here(ctx, pid)) {
-      bank(ctx, s, pid, true);
-      continue;
-    }
-    const ev = applyCard(r, draw());
-    r.ready = false;
-    s.played[pid] = true;
-    if (ev === 'bust') news.busts.push(pid);
-    else if (ev === 'saved') news.saves.push(pid);
-    else if (ev === 'special') news.specials.push(pid);
-  }
-  s.news = news;
-  checkLast(ctx, s);
-  s.phase = 'flip';
-  s.startedAt = now;
-  s.endsAt = now + (news.busts.length ? FLIP_BUST_MS : FLIP_MS);
+function reveal(ctx: GameCtx, s: BustState) {
+  const t = s.turn!;
+  const v = draw();
+  const ev = applyCard(t, v);
   ctx.fx({ t: 'sfx', name: 'flip' });
-  if (news.busts.length) ctx.fx({ t: 'sfx', name: 'boom' });
-  else if (news.saves.length || news.specials.length) ctx.fx({ t: 'sfx', name: 'ding' });
-}
-
-function decide(ctx: GameCtx, s: BustState) {
-  const now = ctx.now();
-  s.phase = 'decide';
-  s.startedAt = now;
-  s.endsAt = now + (DECIDE_MS[s.settings.speed] || DECIDE_MS.normal);
-}
-
-function results(ctx: GameCtx, s: BustState) {
-  const now = ctx.now();
-  s.phase = 'results';
-  s.startedAt = now;
-  s.endsAt = now + RESULTS_MS;
-  for (const pid in s.rows) {
-    const h = s.history[pid] || (s.history[pid] = []);
-    while (h.length < s.round - 1) h.push(0);
-    h[s.round - 1] = s.rows[pid].status === 'banked' ? s.rows[pid].pts : 0;
+  if (ev === 'bust') {
+    ctx.fx({ t: 'sfx', name: 'boom' });
+    say(ctx, s, 'bust');
+    record(s, t.pid, 0);
+    setPhase(ctx, s, 'result', Math.max(RESULT_BUST_MS, talkLeft(ctx, s) + 600));
+    return;
   }
-  ctx.fx({ t: 'sfx', name: 'correct' });
+  if (ev === 'num') say(ctx, s, 'n' + v);
+  else if (ev === 'saved') say(ctx, s, 'saved');
+  else if (ev === 'spare') say(ctx, s, 'spare');
+  else say(ctx, s, v as string);
+  if (ev !== 'num') ctx.fx({ t: 'sfx', name: 'ding' });
+  if (ev === 'num' && longestRun(t) >= 3 && longestRun({ cards: t.cards.slice(0, -1) }) < longestRun(t)) ctx.fx({ t: 'sfx', name: 'correct' });
+  // a nudge from the host now and then
+  const risk = bustChance(t);
+  if (t.cards.length >= 3 && risk >= 0.33 && !t.charm && Math.random() < 0.6) say(ctx, s, 'risky');
+  else if (t.cards.length >= 2 && Math.random() < 0.25) say(ctx, s, 'ask');
+  setPhase(ctx, s, 'decide', DECIDE_MS[s.settings.speed] || DECIDE_MS.normal);
+}
+
+function bank(ctx: GameCtx, s: BustState, auto = false) {
+  const t = s.turn!;
+  t.pts = rowScore(t);
+  t.status = 'banked';
+  t.auto = auto || undefined;
+  s.totals[t.pid] = (s.totals[t.pid] || 0) + t.pts;
+  record(s, t.pid, t.pts);
+  const big = t.pts >= BIG_BANK || (!!s.best && t.pts > s.best.pts && t.pts >= 20);
+  if (!s.best || t.pts > s.best.pts) s.best = { pid: t.pid, pts: t.pts };
+  ctx.fx({ t: 'sfx', name: big ? 'fanfare' : 'coin' });
+  if (big) ctx.fx({ t: 'confetti' });
+  if (auto) say(ctx, s, 'timeout');
+  if (straightBonus(t) > 0) say(ctx, s, 'straight');
+  if (!auto) say(ctx, s, big ? 'bigbank' : 'bank');
+  setPhase(ctx, s, 'result', Math.max(RESULT_MS, talkLeft(ctx, s) + 500));
 }
 
 function finish(ctx: GameCtx, s: BustState) {
-  const now = ctx.now();
-  s.phase = 'final';
-  s.startedAt = now;
-  s.endsAt = now;
+  s.turn = null;
+  setPhase(ctx, s, 'final', 0);
   const r = ranks(s.totals, Object.keys(s.played));
   const stars: Record<string, number> = {};
   for (const pid in r) stars[pid] = STAR_TABLE[r[pid] - 1] || 1;
@@ -279,87 +306,122 @@ function finish(ctx: GameCtx, s: BustState) {
   ctx.end(stars);
   ctx.fx({ t: 'sfx', name: 'fanfare' });
   ctx.fx({ t: 'confetti', big: true });
+  say(ctx, s, 'winner');
 }
 
 function advance(ctx: GameCtx, s: BustState) {
   switch (s.phase) {
     case 'intro':
       return startRound(ctx, s);
-    case 'round':
-      return dealCards(ctx, s);
+    case 'turn':
+      return flipCard(ctx, s);
     case 'flip':
-      return inPids(s).length ? decide(ctx, s) : results(ctx, s);
+      return reveal(ctx, s);
     case 'decide':
-      return inPids(s).length ? dealCards(ctx, s) : results(ctx, s);
-    case 'results':
-      return s.round >= s.settings.rounds ? finish(ctx, s) : startRound(ctx, s);
+      return bank(ctx, s, true); // the clock ran out
+    case 'result':
+      return nextTurn(ctx, s);
+    case 'standings':
+      return startRound(ctx, s);
   }
+}
+
+/** Live crowd count for the current decision. */
+export function crowd(s: BustState): { flip: string[]; bank: string[] } {
+  const out = { flip: [] as string[], bank: [] as string[] };
+  for (const pid in s.votes) out[s.votes[pid]].push(pid);
+  return out;
 }
 
 export const bust: GameModule<BustState, BustSettings> = {
   id: 'bust',
-  defaults: { rounds: 5, speed: 'normal' },
+  defaults: { turns: 2, speed: 'normal', voice: 'on' },
 
   create(ctx, settings) {
     const now = ctx.now();
     const s: BustState = {
       id: randomId(6),
       phase: 'intro',
-      settings: { rounds: Number(settings.rounds) || 5, speed: settings.speed || 'normal' },
+      settings: {
+        turns: Math.min(3, Math.max(1, Number(settings.turns) || 2)),
+        speed: DECIDE_MS[settings.speed] ? settings.speed : 'normal',
+        voice: settings.voice === 'off' ? 'off' : 'on',
+      },
       round: 0,
-      flip: 0,
+      order: [],
+      ti: 0,
+      turn: null,
       startedAt: now,
       endsAt: now + INTRO_MS,
       paused: false,
       pauseLeft: 0,
-      rows: {},
+      talkUntil: now,
       totals: {},
       history: {},
-      lastPid: null,
-      news: { busts: [], saves: [], specials: [] },
+      best: null,
+      votes: {},
+      crowdSaid: false,
       played: {},
       stars: {},
       botPlan: {},
     };
     for (const p of ctx.players()) s.totals[p.id] = 0;
+    say(ctx, s, 'start');
+    s.endsAt = Math.max(s.endsAt, s.talkUntil + 800);
     return s;
   },
 
   join(_ctx, s, pid) {
     if (s.totals[pid] === undefined) s.totals[pid] = 0;
-    // still before the first card of the round: deal them in now
-    if (s.phase === 'round' && !s.rows[pid]) s.rows[pid] = newRow();
+    // still in time for this round: take a turn at the end of it
+    if (s.phase !== 'final' && s.round > 0 && s.order.indexOf(pid) < 0) s.order.push(pid);
     return true;
   },
 
   tick(ctx, s) {
     if (s.paused || s.phase === 'final') return false;
     const now = ctx.now();
-    let changed = false;
     if (s.phase === 'decide') {
       const left = s.endsAt - now;
-      if (left > 0 && left <= 3000 && Math.floor(left / 1000) !== Math.floor((left + 200) / 1000)) ctx.fx({ t: 'sfx', name: 'tick' });
-      const ins = inPids(s).filter((pid) => here(ctx, pid));
-      if (ins.length > 0 && ins.every((pid) => s.rows[pid].ready) && left > READY_MS) {
-        s.endsAt = now + READY_MS;
-        changed = true;
+      if (left > 0 && left <= 5000 && Math.floor(left / 1000) !== Math.floor((left + 200) / 1000)) ctx.fx({ t: 'sfx', name: 'tick' });
+      // the host reacts once per turn when the crowd clearly agrees
+      const c = crowd(s);
+      const n = c.flip.length + c.bank.length;
+      if (!s.crowdSaid && n >= 3 && now >= s.talkUntil && left > 3000) {
+        const side = c.flip.length >= n * 0.7 ? 'flip' : c.bank.length >= n * 0.7 ? 'bank' : null;
+        if (side) {
+          s.crowdSaid = true;
+          say(ctx, s, side === 'flip' ? 'crowdflip' : 'crowdbank');
+          return true;
+        }
       }
     }
     if (now >= s.endsAt) {
       advance(ctx, s);
       return true;
     }
-    return changed;
+    return false;
   },
 
   action(ctx, s, pid, a) {
-    if (!a || s.paused) return false;
-    const r = s.rows[pid];
-    if (!r || r.status !== 'in' || (s.phase !== 'decide' && s.phase !== 'flip')) return false;
-    if (a.k === 'bank') return bank(ctx, s, pid);
-    if (a.k === 'flip') {
-      if (r.ready) return false;
-      r.ready = true;
+    if (!a || s.paused || !s.turn) return false;
+    const t = s.turn;
+    if (pid === t.pid) {
+      if (s.phase !== 'decide' || t.status !== 'in') return false;
+      if (a.k === 'bank') {
+        bank(ctx, s);
+        return true;
+      }
+      if (a.k === 'flip') {
+        flipCard(ctx, s);
+        return true;
+      }
+      return false;
+    }
+    // everyone else is the crowd
+    if (a.k === 'vote' && (a.v === 'flip' || a.v === 'bank') && s.phase === 'decide' && s.votes[pid] !== a.v) {
+      s.votes[pid] = a.v;
+      ctx.fx({ t: 'sfx', name: 'pop' });
       return true;
     }
     return false;
@@ -375,6 +437,7 @@ export const bust: GameModule<BustState, BustSettings> = {
     if (cmd === 'resume' && s.paused) {
       s.paused = false;
       s.endsAt = now + Math.max(1500, s.pauseLeft);
+      s.talkUntil = now;
       return true;
     }
     if (cmd === 'skip' && !s.paused && s.phase !== 'final') {
@@ -389,62 +452,73 @@ export const bust: GameModule<BustState, BustSettings> = {
   },
 
   view(ctx, s, pid) {
-    const r = s.rows[pid];
     const played = Object.keys(s.played);
     const rk = ranks(s.totals, played);
-    const last = s.lastPid ? ctx.player(s.lastPid) : undefined;
+    const t = s.turn;
+    const p = t ? ctx.player(t.pid) : undefined;
+    const c = crowd(s);
+    const left = s.order.indexOf(pid) - s.ti;
     const v: any = {
       id: s.id,
       phase: s.phase,
       paused: s.paused,
       round: s.round,
-      rounds: s.settings.rounds,
-      flip: s.flip,
+      rounds: s.settings.turns,
       startedAt: s.startedAt,
       endsAt: s.paused ? 0 : s.endsAt,
       pauseLeft: s.paused ? s.pauseLeft : 0,
       total: s.totals[pid] || 0,
       rank: rk[pid] || 0,
-      count: played.length,
-      inCount: inPids(s).length,
-      lastName: last ? last.name : '',
-      row: r
-        ? {
-            cards: r.cards,
-            status: r.status,
-            charm: r.charm,
-            fire: r.fire,
-            ready: r.ready,
-            pts: r.status === 'in' ? rowScore(r) : r.pts,
-            last: !!r.last || s.lastPid === pid,
-            auto: !!r.auto,
-            risk: r.status === 'in' ? bustChance(r) : 0,
-          }
-        : null,
+      count: Math.max(played.length, s.order.length),
+      mine: !!t && t.pid === pid,
+      // turns until mine this round: 0 = playing now, -1 = done this round
+      next: left >= 0 ? left : -1,
+      mineThisRound: s.history[pid] && s.round > 0 && s.history[pid][s.round - 1] !== undefined ? s.history[pid][s.round - 1] : null,
+      vote: s.votes[pid] || null,
+      votes: { flip: c.flip.length, bank: c.bank.length },
+      turn:
+        t && p
+          ? {
+              pid: t.pid,
+              name: p.name,
+              avatar: p.avatar,
+              color: p.color,
+              cards: t.cards,
+              status: t.status,
+              charm: t.charm,
+              fire: t.fire,
+              pts: t.status === 'in' ? rowScore(t) : t.pts,
+              straight: t.status === 'bust' ? 0 : straightBonus(t),
+              risk: t.status === 'in' ? bustChance(t) : 0,
+              auto: !!t.auto,
+            }
+          : null,
     };
     if (s.phase === 'final') v.stars = s.stars[pid] || 0;
     return v;
   },
 
   bot(ctx, s, pid) {
-    if (s.paused || s.phase !== 'decide') return false;
-    const r = s.rows[pid];
-    if (!r || r.status !== 'in' || r.ready) return false;
+    if (s.paused || s.phase !== 'decide' || !s.turn) return false;
+    const t = s.turn;
     const now = ctx.now();
-    const key = s.round + ':' + s.flip;
+    const key = s.round + ':' + s.ti + ':' + t.cards.length;
     let plan = s.botPlan[pid];
     if (!plan || plan.key !== key) {
-      const score = rowScore(r);
-      const risk = bustChance(r);
-      const greedy = 14 + randInt(0, 18);
-      const nervous = 0.3 + Math.random() * 0.3;
-      let bankIt = !r.charm && (score >= greedy || risk >= nervous);
-      if (s.lastPid === pid) bankIt = Math.random() < 0.75;
-      const wait = DECIDE_MS[s.settings.speed] || DECIDE_MS.normal;
-      plan = { key, at: now + randInt(500, Math.floor(wait * 0.7)), bank: bankIt };
+      let v: 'flip' | 'bank' | 'none';
+      if (t.pid === pid) {
+        const greedy = 14 + randInt(0, 20);
+        const nervous = 0.3 + Math.random() * 0.3;
+        v = !t.charm && (rowScore(t) >= greedy || bustChance(t) >= nervous) ? 'bank' : 'flip';
+      } else {
+        v = Math.random() < 0.5 ? 'none' : bustChance(t) > 0.3 ? 'bank' : 'flip';
+      }
+      plan = { key, at: now + randInt(1200, 4000), v };
       s.botPlan[pid] = plan;
     }
-    if (now < plan.at) return false;
-    return this.action(ctx, s, pid, { k: plan.bank ? 'bank' : 'flip' });
+    if (now < plan.at || plan.v === 'none') return false;
+    const a = t.pid === pid ? { k: plan.v } : { k: 'vote', v: plan.v };
+    plan.v = 'none';
+    return this.action(ctx, s, pid, a);
   },
 };

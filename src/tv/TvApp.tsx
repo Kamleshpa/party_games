@@ -13,6 +13,7 @@ import { Lobby } from './Lobby';
 import { TambolaTv } from '../games/tambola/Tv';
 import { QuizTv } from '../games/common/QuizTv';
 import { BustTv } from '../games/bust/Tv';
+import { bustChance } from '../games/bust/engine';
 
 const RESUME_MS = 6 * 3600 * 1000;
 
@@ -261,7 +262,7 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
         lvl = g.nearFull ? 2 : 1;
       } else if (st.gameId === 'bust') {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
-        lvl = g.phase === 'results' || g.phase === 'intro' ? 0 : g.lastPid ? 2 : 1;
+        lvl = g.phase === 'standings' || g.phase === 'intro' ? 0 : g.turn && g.turn.status === 'in' && bustChance(g.turn) >= 0.4 ? 2 : 1;
       } else {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
         lvl = g.phase === 'board' ? 2 : g.phase === 'reveal' ? 0 : 1;

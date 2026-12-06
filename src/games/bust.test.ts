@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { applyCard, bust, bustChance, draw, inPids, LAST_BONUS, rowScore, type BustState, type Row } from './bust/engine';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { applyCard, bust, bustChance, draw, longestRun, newTurn, rowScore, straightBonus, type BustState, type CardV } from './bust/engine';
+import { BUST_LINES } from './bust/host';
 import type { Fx, GameCtx, Player } from './types';
 
 function fakeCtx(n = 3) {
@@ -21,23 +22,48 @@ function fakeCtx(n = 3) {
   };
   return { ctx, advance: (ms: number) => (now += ms), fx, ended: () => ended, players };
 }
+type T = ReturnType<typeof fakeCtx>;
 
-const row = (): Row => ({ cards: [], status: 'in', charm: false, fire: false, ready: false, pts: 0 });
+const voices = (t: T) => t.fx.filter((f) => f.t === 'voice').map((f) => (f as any).key as string);
 
 /** Run the game clock forward in 200ms ticks. */
-function run(t: ReturnType<typeof fakeCtx>, s: BustState, ms: number) {
+function run(t: T, s: BustState, ms: number) {
   for (let i = 0; i < ms / 200; i++) {
     t.advance(200);
     bust.tick(t.ctx, s);
   }
 }
 
-/** From the intro to the first dealt card. */
-function toFirstFlip(t: ReturnType<typeof fakeCtx>, s: BustState) {
-  bust.control(t.ctx, s, 'skip'); // intro -> round
-  bust.control(t.ctx, s, 'skip'); // round -> first card
-  expect(s.phase).toBe('flip');
+/** A random number that makes draw() give this card. */
+function roll(v: CardV): number {
+  if (typeof v === 'number') return ((v - 1) * 17 + 1) / 200;
+  return { star: 0.86, charm: 0.92, fire: 0.97 }[v];
 }
+
+/** Turn the face-down card over, as this card. */
+function deal(t: T, s: BustState, v: CardV) {
+  expect(s.phase).toBe('flip');
+  vi.spyOn(Math, 'random').mockReturnValueOnce(roll(v));
+  bust.control(t.ctx, s, 'skip');
+}
+
+/** Play the current player's whole turn: flip these cards, then bank (unless busted). */
+function playTurn(t: T, s: BustState, cards: CardV[]) {
+  expect(s.phase).toBe('turn');
+  const pid = s.turn!.pid;
+  bust.control(t.ctx, s, 'skip'); // turn -> face-down card
+  cards.forEach((c, i) => {
+    deal(t, s, c);
+    if (i < cards.length - 1) expect(bust.action(t.ctx, s, pid, { k: 'flip' })).toBe(true);
+  });
+  if (s.turn!.status === 'in') expect(bust.action(t.ctx, s, pid, { k: 'bank' })).toBe(true);
+  expect(s.phase).toBe('result');
+  bust.control(t.ctx, s, 'skip'); // result -> next player
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe('bank or bust cards', () => {
   it('draws numbers 1–10 and the three specials with the right odds', () => {
@@ -46,6 +72,7 @@ describe('bank or bust cards', () => {
     expect(draw(() => 0.85)).toBe('star');
     expect(draw(() => 0.91)).toBe('charm');
     expect(draw(() => 0.9999)).toBe('fire');
+    for (const v of [1, 5, 10, 'star', 'charm', 'fire'] as CardV[]) expect(draw(() => roll(v))).toBe(v);
     const counts: Record<string, number> = {};
     for (let i = 0; i < 20000; i++) {
       const v = String(draw());
@@ -56,7 +83,7 @@ describe('bank or bust cards', () => {
   });
 
   it('adds up numbers and stars, doubles with fire, and busts on a double', () => {
-    const r = row();
+    const r = newTurn('x');
     expect(applyCard(r, 3)).toBe('num');
     expect(applyCard(r, 7)).toBe('num');
     expect(applyCard(r, 'star')).toBe('special');
@@ -71,7 +98,7 @@ describe('bank or bust cards', () => {
   });
 
   it('a lucky charm throws away one double, then is used up', () => {
-    const r = row();
+    const r = newTurn('x');
     applyCard(r, 5);
     applyCard(r, 'charm');
     expect(r.charm).toBe(true);
@@ -84,122 +111,251 @@ describe('bank or bust cards', () => {
   });
 
   it('a second charm or fire is worth +5 instead (no ×4)', () => {
-    const r = row();
+    const r = newTurn('x');
     applyCard(r, 10);
     applyCard(r, 'fire');
-    applyCard(r, 'fire');
+    expect(applyCard(r, 'fire')).toBe('spare');
     applyCard(r, 'charm');
-    applyCard(r, 'charm');
+    expect(applyCard(r, 'charm')).toBe('spare');
     // (10 + 5 spare fire + 5 spare charm) x2
     expect(rowScore(r)).toBe(40);
     expect(r.charm).toBe(true);
   });
+
+  it('numbers in a row earn a straight bonus: 3 = +10, 4 = +20', () => {
+    const r = newTurn('x');
+    for (const n of [4, 6, 5]) applyCard(r, n);
+    expect(longestRun(r)).toBe(3);
+    expect(straightBonus(r)).toBe(10);
+    expect(rowScore(r)).toBe(15 + 10);
+    applyCard(r, 7);
+    expect(straightBonus(r)).toBe(20);
+    expect(rowScore(r)).toBe(22 + 20);
+    applyCard(r, 'fire'); // fire doubles the cards, not the bonus
+    expect(rowScore(r)).toBe(44 + 20);
+
+    const gaps = newTurn('y');
+    for (const n of [1, 3, 5, 7]) applyCard(gaps, n);
+    expect(straightBonus(gaps)).toBe(0);
+
+    // a double the charm threw away doesn't count toward a run
+    const saved = newTurn('z');
+    for (const v of [2, 'charm', 2, 3] as CardV[]) applyCard(saved, v);
+    expect(longestRun(saved)).toBe(2);
+    applyCard(saved, 4);
+    expect(rowScore(saved)).toBe(9 + 10);
+  });
 });
 
 describe('bank or bust engine', () => {
-  it('deals everyone a card at once, banks points and ends rounds', () => {
+  it('one player at a time: flip, bank, then the next player', () => {
     const t = fakeCtx(3);
-    const s = bust.create(t.ctx, { rounds: 2, speed: 'normal' });
-    toFirstFlip(t, s);
-    for (const pid of ['p0', 'p1', 'p2']) expect(s.rows[pid].cards.length).toBe(1);
-    const pts = rowScore(s.rows.p0);
-    expect(bust.action(t.ctx, s, 'p0', { k: 'bank' })).toBe(true);
-    expect(s.rows.p0.status).toBe('banked');
-    expect(s.totals.p0).toBe(pts);
-    expect(bust.action(t.ctx, s, 'p0', { k: 'bank' })).toBe(false);
-    // the others keep flipping until they bank or bust
-    run(t, s, 2000);
+    const s = bust.create(t.ctx, { turns: 2, speed: 'normal', voice: 'on' });
+    expect(s.phase).toBe('intro');
+    expect(voices(t)).toEqual(['bb:start']);
+    bust.control(t.ctx, s, 'skip');
+    expect(s.phase).toBe('turn');
+    expect(s.round).toBe(1);
+    expect(s.order.slice().sort()).toEqual(['p0', 'p1', 'p2']);
+    const me = s.order[0];
+    const them = s.order[1];
+    expect(s.turn!.pid).toBe(me);
+    expect(voices(t)).toContain('bb:turn');
+    // nobody acts until the first card is up
+    expect(bust.action(t.ctx, s, me, { k: 'flip' })).toBe(false);
+    run(t, s, 2600);
+    expect(s.phase).toBe('flip');
+    deal(t, s, 5);
     expect(s.phase).toBe('decide');
-    bust.action(t.ctx, s, 'p1', { k: 'bank' });
-    bust.action(t.ctx, s, 'p2', { k: 'bank' });
-    run(t, s, 2000);
-    expect(s.phase).toBe('results');
-    expect(s.history.p1[0]).toBe(s.rows.p1.pts);
-    run(t, s, 9000);
-    expect(s.round).toBe(2);
-    expect(inPids(s).length).toBe(3);
+    expect(s.turn!.cards).toEqual([{ v: 5 }]);
+    expect(voices(t)).toContain('bb:n5');
+
+    // the others can't play, only shout
+    expect(bust.action(t.ctx, s, them, { k: 'flip' })).toBe(false);
+    expect(bust.action(t.ctx, s, them, { k: 'bank' })).toBe(false);
+    expect(bust.action(t.ctx, s, them, { k: 'vote', v: 'flip' })).toBe(true);
+    expect(bust.action(t.ctx, s, them, { k: 'vote', v: 'flip' })).toBe(false);
+    expect(bust.action(t.ctx, s, me, { k: 'vote', v: 'bank' })).toBe(false);
+    const watcher = bust.view(t.ctx, s, them);
+    expect(watcher.mine).toBe(false);
+    expect(watcher.vote).toBe('flip');
+    expect(watcher.votes).toEqual({ flip: 1, bank: 0 });
+    expect(watcher.next).toBe(1);
+    expect(watcher.turn.pid).toBe(me);
+    expect(watcher.turn.pts).toBe(5);
+    expect(bust.view(t.ctx, s, me).mine).toBe(true);
+
+    expect(bust.action(t.ctx, s, me, { k: 'flip' })).toBe(true);
+    expect(s.phase).toBe('flip');
+    expect(s.votes).toEqual({}); // a fresh shout for every card
+    deal(t, s, 6);
+    expect(bust.view(t.ctx, s, me).turn.pts).toBe(11);
+    expect(bust.action(t.ctx, s, me, { k: 'bank' })).toBe(true);
+    expect(s.turn!.status).toBe('banked');
+    expect(s.totals[me]).toBe(11);
+    expect(s.history[me]).toEqual([11]);
+    expect(s.best).toEqual({ pid: me, pts: 11 });
+    expect(s.phase).toBe('result');
+    expect(bust.action(t.ctx, s, me, { k: 'bank' })).toBe(false);
+
+    run(t, s, 3200);
+    expect(s.phase).toBe('turn');
+    expect(s.turn!.pid).toBe(them);
+    const after = bust.view(t.ctx, s, me);
+    expect(after.mineThisRound).toBe(11);
+    expect(after.next).toBe(-1);
   });
 
-  it('gives the last one flipping +10 when they bank', () => {
-    const t = fakeCtx(3);
-    const s = bust.create(t.ctx, { rounds: 1, speed: 'normal' });
-    toFirstFlip(t, s);
-    bust.action(t.ctx, s, 'p0', { k: 'bank' });
-    expect(s.lastPid).toBe(null);
-    bust.action(t.ctx, s, 'p1', { k: 'bank' });
-    expect(s.lastPid).toBe('p2');
-    const base = rowScore(s.rows.p2);
-    bust.action(t.ctx, s, 'p2', { k: 'bank' });
-    expect(s.rows.p2.pts).toBe(base + LAST_BONUS);
-    expect(s.rows.p2.last).toBe(true);
-    expect(s.rows.p1.last).toBeFalsy();
-  });
-
-  it('deals early once everyone still in taps Flip', () => {
-    const t = fakeCtx(3);
-    const s = bust.create(t.ctx, { rounds: 1, speed: 'slow' });
-    toFirstFlip(t, s);
-    run(t, s, 2000);
-    expect(s.phase).toBe('decide');
-    const flips = s.flip;
-    bust.action(t.ctx, s, 'p0', { k: 'bank' });
-    bust.action(t.ctx, s, 'p1', { k: 'flip' });
-    bust.action(t.ctx, s, 'p2', { k: 'flip' });
-    run(t, s, 1000);
-    // dealt well before the 8 second "relaxed" timer
-    expect(s.flip).toBe(flips + 1);
-  });
-
-  it('banks for a player whose phone dropped instead of flipping blind', () => {
-    const t = fakeCtx(3);
-    const s = bust.create(t.ctx, { rounds: 1, speed: 'fast' });
-    toFirstFlip(t, s);
-    t.players[1].connected = false;
-    run(t, s, 2000 + 4200);
-    expect(s.rows.p1.status).toBe('banked');
-    expect(s.rows.p1.auto).toBe(true);
-    expect(s.rows.p1.cards.length).toBe(1);
-  });
-
-  it('a latecomer waits for the next round', () => {
+  it('a double busts the turn to zero', () => {
     const t = fakeCtx(2);
-    const s = bust.create(t.ctx, { rounds: 2, speed: 'normal' });
-    toFirstFlip(t, s);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'normal', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
+    const me = s.turn!.pid;
+    bust.control(t.ctx, s, 'skip');
+    deal(t, s, 8);
+    bust.action(t.ctx, s, me, { k: 'flip' });
+    deal(t, s, 8);
+    expect(s.phase).toBe('result');
+    expect(s.turn!.status).toBe('bust');
+    expect(s.totals[me]).toBe(0);
+    expect(s.history[me]).toEqual([0]);
+    expect(voices(t)).toContain('bb:bust');
+    expect(bust.view(t.ctx, s, me).turn.pts).toBe(0);
+  });
+
+  it('banks for you when the clock runs out', () => {
+    const t = fakeCtx(2);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'fast', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
+    const me = s.turn!.pid;
+    bust.control(t.ctx, s, 'skip');
+    deal(t, s, 7);
+    run(t, s, 9800);
+    expect(s.phase).toBe('decide');
+    run(t, s, 400);
+    expect(s.phase).toBe('result');
+    expect(s.turn!.status).toBe('banked');
+    expect(s.turn!.auto).toBe(true);
+    expect(s.totals[me]).toBe(7);
+    expect(voices(t)).toContain('bb:timeout');
+  });
+
+  it('banks a straight with its bonus, and the host calls it', () => {
+    const t = fakeCtx(2);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'normal', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
+    const me = s.turn!.pid;
+    playTurn(t, s, [4, 5, 6]);
+    expect(s.totals[me]).toBe(25);
+    expect(voices(t)).toContain('bb:straight');
+  });
+
+  it('the host reacts once when the crowd clearly agrees', () => {
+    const t = fakeCtx(5);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'normal', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
+    bust.control(t.ctx, s, 'skip');
+    deal(t, s, 3);
+    run(t, s, 400);
+    const crowd = s.order.slice(1);
+    bust.action(t.ctx, s, crowd[0], { k: 'vote', v: 'flip' });
+    bust.action(t.ctx, s, crowd[1], { k: 'vote', v: 'flip' });
+    run(t, s, 400);
+    expect(voices(t)).not.toContain('bb:crowdflip'); // only 2 shouts so far
+    bust.action(t.ctx, s, crowd[2], { k: 'vote', v: 'flip' });
+    run(t, s, 2000);
+    expect(voices(t).filter((k) => k === 'bb:crowdflip').length).toBe(1);
+  });
+
+  it('round 2 goes lowest score first, and the leader goes last', () => {
+    const t = fakeCtx(3);
+    const s = bust.create(t.ctx, { turns: 2, speed: 'normal', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
+    const r1 = s.order.slice();
+    playTurn(t, s, [10]);
+    playTurn(t, s, [2]);
+    playTurn(t, s, [6]);
+    expect(s.phase).toBe('standings');
+    expect(s.turn).toBe(null);
+    expect(voices(t)).toContain('bb:round');
+    run(t, s, 8200);
+    expect(s.round).toBe(2);
+    expect(s.order).toEqual([r1[1], r1[2], r1[0]]);
+    expect(voices(t)).toContain('bb:lastround');
+    playTurn(t, s, [1]);
+    playTurn(t, s, [1]);
+    playTurn(t, s, [1]);
+    expect(s.phase).toBe('final');
+    expect(t.ended()![r1[0]]).toBe(10);
+    expect(voices(t)).toContain('bb:winner');
+  });
+
+  it('skips a player who is away when their turn comes', () => {
+    const t = fakeCtx(3);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'normal', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
+    const [a, away, c] = s.order;
+    t.players.find((p) => p.id === away)!.connected = false;
+    playTurn(t, s, [5]);
+    expect(s.turn!.pid).toBe(c);
+    expect(s.history[away]).toEqual([0]);
+    expect(s.history[a]).toEqual([5]);
+  });
+
+  it('a latecomer gets a turn at the end of this round', () => {
+    const t = fakeCtx(2);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'normal', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
     t.players.push({ ...t.players[0], id: 'late', name: 'Late' });
-    bust.join!(t.ctx, s, 'late');
-    expect(s.rows.late).toBeUndefined();
-    expect(bust.view(t.ctx, s, 'late').row).toBe(null);
-    expect(bust.action(t.ctx, s, 'late', { k: 'bank' })).toBe(false);
-    for (const pid of inPids(s)) bust.action(t.ctx, s, pid, { k: 'bank' });
-    run(t, s, 2000 + 9000);
-    expect(s.round).toBe(2);
-    expect(s.rows.late.status).toBe('in');
+    expect(bust.join!(t.ctx, s, 'late')).toBe(true);
+    expect(s.order[2]).toBe('late');
+    expect(s.totals.late).toBe(0);
+    expect(bust.view(t.ctx, s, 'late').next).toBe(2);
+    playTurn(t, s, [3]);
+    playTurn(t, s, [3]);
+    expect(s.turn!.pid).toBe('late');
   });
 
-  it('pausing freezes the clock', () => {
+  it('pausing freezes the clock and the buttons', () => {
     const t = fakeCtx(2);
-    const s = bust.create(t.ctx, { rounds: 1, speed: 'normal' });
-    toFirstFlip(t, s);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'normal', voice: 'on' });
+    bust.control(t.ctx, s, 'skip');
+    const [me, them] = s.order;
+    bust.control(t.ctx, s, 'skip');
+    deal(t, s, 4);
     run(t, s, 2000);
     const left = s.endsAt - t.ctx.now();
     bust.control(t.ctx, s, 'pause');
-    expect(bust.action(t.ctx, s, 'p0', { k: 'bank' })).toBe(false);
-    run(t, s, 20000);
+    expect(bust.view(t.ctx, s, me).paused).toBe(true);
+    expect(bust.action(t.ctx, s, me, { k: 'bank' })).toBe(false);
+    expect(bust.action(t.ctx, s, them, { k: 'vote', v: 'bank' })).toBe(false);
+    run(t, s, 30000);
     expect(s.phase).toBe('decide');
     bust.control(t.ctx, s, 'resume');
     expect(s.endsAt - t.ctx.now()).toBe(Math.max(1500, left));
+    expect(bust.action(t.ctx, s, me, { k: 'bank' })).toBe(true);
   });
 
-  it('plays a whole game with bots and hands out party stars', () => {
-    for (let g = 0; g < 20; g++) {
+  it('stays quiet with the host voice off', () => {
+    const t = fakeCtx(2);
+    const s = bust.create(t.ctx, { turns: 1, speed: 'normal', voice: 'off' });
+    bust.control(t.ctx, s, 'skip');
+    playTurn(t, s, [2, 9]);
+    playTurn(t, s, [3, 3]);
+    expect(s.phase).toBe('final');
+    expect(voices(t)).toEqual([]);
+  });
+
+  it('plays whole games with bots, hands out party stars, and only says recorded lines', () => {
+    for (let g = 0; g < 10; g++) {
       const t = fakeCtx(6);
-      const s = bust.create(t.ctx, { rounds: 3, speed: 'fast' });
-      for (let i = 0; i < 3000 && s.phase !== 'final'; i++) {
+      const s = bust.create(t.ctx, { turns: 3, speed: 'fast', voice: 'on' });
+      for (let i = 0; i < 20000 && s.phase !== 'final'; i++) {
         t.advance(200);
         bust.tick(t.ctx, s);
         for (const p of t.players) bust.bot!(t.ctx, s, p.id);
-        // every round must end: nobody can hold more than 10 different numbers
-        for (const pid in s.rows) expect(s.rows[pid].cards.length).toBeLessThanOrEqual(16);
+        // a turn always ends: nobody can hold more than 10 different numbers
+        if (s.turn) expect(s.turn.cards.length).toBeLessThanOrEqual(20);
       }
       expect(s.phase).toBe('final');
       const stars = t.ended()!;
@@ -209,6 +365,10 @@ describe('bank or bust engine', () => {
       for (const pid in s.history) {
         expect(s.history[pid].length).toBe(3);
         expect(s.history[pid].reduce((a, b) => a + b, 0)).toBe(s.totals[pid]);
+      }
+      for (const key of voices(t)) {
+        expect(key.indexOf('bb:')).toBe(0);
+        expect(BUST_LINES[key.slice(3)], key).toBeTruthy();
       }
     }
   });

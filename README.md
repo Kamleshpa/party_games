@@ -8,11 +8,11 @@ A party game app for get-togethers. The **TV shows the game** in its browser; ev
 | 🎬 **Emoji Movie** | Emojis pop up one at a time on the TV — guess the film. Lock in early for more points, 2 hints per game, and the last 2 questions count double. Bollywood classics, 2000s hits, and a Kids & Hollywood pack. |
 | 🎙️ **Filmy Dialogues** | The TV plays a famous Hindi film dialogue ("Kitne aadmi the?", "Mogambo khush hua!") — name the film. It plays once more with subtitles for anyone who missed it, and the answer shows the English meaning. **Song rounds** show a song title ("Chaiyya Chaiyya") and the Tambola host asks which film it's from. Mix, dialogues only, or songs only. The dialogues are read by an AI narrator, not taken from the films, and there are no song lyrics or song audio. |
 | 📼 **90s Kids Quiz** | Doordarshan, ads and jingles, cricket, Indipop, comics, gadgets. Multiple choice, True or False, and Guess the Year (a slider; the TV shows everyone's guesses on a number line). |
-| 🃏 **Bank or Bust** | A push-your-luck card game where everyone plays at once. Each flip deals every player still in a card on the TV: numbers 1–10 add up, but a number you already hold is a **BUST 💥** (0 for the round). Tap **BANK** on your phone to keep your points; if you don't tap, the cards keep coming. Bonus cards: 🍀 saves you from one bust, ⭐ +5, 🔥 doubles the round. The last one still flipping gets +10 when they bank, so rounds end in a game of chicken. Phones show your bust risk for the next card. 3, 5 or 7 rounds. |
+| 🃏 **Bank or Bust** | A push-your-luck card game, one player at a time in the spotlight, with an upbeat American game-show host calling every card (on by default; the Captain can switch it off). The TV flips your cards: numbers 1–10 add up, but a number you already hold is a **BUST 💥** (0 for that turn). Tap **BANK** on your phone to keep your points or **FLIP** for another card; if the clock runs out, it banks for you. Bonus cards: 🍀 saves you from one bust, ⭐ +5, 🔥 doubles your cards, and numbers in a row earn a straight bonus (3 in a row +10, 4 in a row +20…). Everyone else is the crowd: they shout **FLIP IT** or **BANK IT** from their phones and the votes show live on the TV. From round 2 the lowest score goes first and the leader goes last. 1, 2 or 3 turns each. |
 
 Across the whole evening, players earn ⭐ party stars, shown on the lobby leaderboard.
 
-**Background music** is generated live in the browser: an original desi game-show groove, so there's nothing to license. There's a chilled lobby track, the Tambola bhangra beat (it gets more intense near the end), and a ticking "thinking" track for the quizzes and Bank or Bust (it builds up when one player is left flipping). It dips automatically while the announcer talks. Turn it on or off with 🎵 on the TV, or from the Captain's phone.
+**Background music** is generated live in the browser: an original desi game-show groove, so there's nothing to license. There's a chilled lobby track, the Tambola bhangra beat (it gets more intense near the end), and a ticking "thinking" track for the quizzes and Bank or Bust (it builds up when the player in the spotlight is at real risk of busting). It dips automatically while the announcer talks. Turn it on or off with 🎵 on the TV, or from the Captain's phone.
 
 ## Playing
 
@@ -79,6 +79,7 @@ Question pools: Emoji Movie 380 films, 90s Kids Quiz 456 questions, Filmy Dialog
 - Quiz questions: `src/games/quiz/data.ts` (for multiple choice, put the correct answer **first**; options get shuffled)
 - Film dialogues and songs: `src/games/filmy/data.ts`. Add the film to `FILMS` too (its year and stars are the hint). Wrong options are films from about the same years. Then regenerate the voice clips.
 - Tambola calls and announcer lines: `src/games/tambola/calls.ts`. After editing, regenerate the voice clips (see below). Only the lines you changed get re-recorded.
+- Bank or Bust host lines: `src/games/bust/host.ts`. Each key is a pool of takes and one plays at random. Regenerate the voice clips after editing.
 
 ## Making the announcer sound like a real person
 
@@ -88,7 +89,9 @@ The Captain chooses the Tambola host's language in the game settings ("Host spea
 
 The TV screen always shows the English lines. The Hindi host also introduces the Filmy Dialogues song rounds, and a dramatic narrator reads the film dialogues (a woman's voice for lines a woman says in the film).
 
-The clips in `public/audio` are pre-recorded. The free fallback uses the Mac's built-in voice, which sounds flat. For the real thing, record them once with OpenAI's voice, which follows the acting directions in `scripts/gen-audio.mjs` (PERSONA for the Hindi host, PERSONA_EN for the English host, DIALOGUE for the narrator). Everything together is about 45,000 characters and costs around a dollar.
+Bank or Bust has its own host: an original, high-energy American family game-show host with a neutral General American accent (`BUST_LINES` in `src/games/bust/host.ts`). Clips: `public/audio/bust`. The lines never use names, so they can be recorded ahead of time.
+
+The clips in `public/audio` are pre-recorded. The free fallback uses the Mac's built-in voice, which sounds flat. For the real thing, record them once with OpenAI's voice, which follows the acting directions in `scripts/gen-audio.mjs` (PERSONA for the Hindi host, PERSONA_EN for the English host, PERSONA_BB for the Bank or Bust host, DIALOGUE for the narrator). Everything together is about 45,000 characters and costs around a dollar.
 
 1. Get an API key at platform.openai.com → API keys (the account needs a little prepaid credit).
 2. Put it in a file called `.env.local` in the project folder. That file is git-ignored, so the key never goes to GitHub or Vercel:
@@ -101,7 +104,7 @@ The clips in `public/audio` are pre-recorded. The free fallback uses the Mac's b
    ```
 4. Commit and push `public/audio`, and Vercel serves the new voice. Refresh the TV page.
 
-If it stops part-way (network, rate limit), run it again: it resumes, and the game keeps the old voice until a run completes. To try a different host voice, add `OPENAI_VOICE=ash` in front of the command for the Hindi host (default `echo`; others: `verse`, `ballad`, `coral`, `sage`), or `OPENAI_VOICE_EN=verse` for the English host (default `ash`). For the dialogue narrators use `FILMY_VOICE=ash` and `FILMY_VOICE_F=nova` (defaults `onyx` and `coral`). Only clips whose voice or text changed get re-recorded; `DRY=1` shows what would be recorded without recording anything. ElevenLabs also works: put `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` in `.env.local` and run with `VOICE_PROVIDER=elevenlabs`.
+If it stops part-way (network, rate limit), run it again: it resumes, and the game keeps the old voice until a run completes. To try a different host voice, add `OPENAI_VOICE=ash` in front of the command for the Hindi host (default `echo`; others: `verse`, `ballad`, `coral`, `sage`), `OPENAI_VOICE_EN=verse` for the English host (default `ash`), or `OPENAI_VOICE_BB=ash` for the Bank or Bust host (default `verse`). For the dialogue narrators use `FILMY_VOICE=ash` and `FILMY_VOICE_F=nova` (defaults `onyx` and `coral`). Only clips whose voice or text changed get re-recorded; `DRY=1` shows what would be recorded without recording anything. ElevenLabs also works: put `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` in `.env.local` and run with `VOICE_PROVIDER=elevenlabs`.
 
 ### Layout
 ```
