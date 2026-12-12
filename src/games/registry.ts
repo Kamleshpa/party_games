@@ -163,24 +163,24 @@ export const GAME_META: Record<GameId, GameMeta> = {
   bust: {
     id: 'bust',
     title: 'Bank or Bust',
-    tagline: 'One player in the spotlight — push your luck, don’t flip a double!',
+    tagline: 'Flip, bank or bust — collect 7 different numbers!',
     icon: '🃏',
     accent: '#06d6a0',
-    minutes: '8–15 min',
+    minutes: '20–40 min',
     rules: [
-      'Take turns in the spotlight — cards 1 to 10 add up',
-      'BANK to keep your points, or FLIP for more',
-      'Flip a number you already have = BUST 💥 zero for that turn',
-      '🍀 saves a bust · ⭐ +5 · 🔥 doubles · 4-5-6 in a row = bonus',
+      'Your turn: FLIP one card or BANK your points (cards 0–12)',
+      'Flip a number you already have = BUST 💥 zero for the round',
+      '7 different numbers = +15 and the round ends · bonus cards +2 to +10 · ×2',
+      '🔒 locks a player in · 🎯 makes someone flip 3 · 🍀 saves you from a bust',
     ],
     options: [
       {
-        key: 'turns',
-        label: 'Turns each',
+        key: 'target',
+        label: 'Play to',
         choices: [
-          { value: 1, label: '1' },
-          { value: 2, label: '2' },
-          { value: 3, label: '3' },
+          { value: 100, label: '100 (quick)' },
+          { value: 150, label: '150' },
+          { value: 200, label: '200 (classic)' },
         ],
       },
       {

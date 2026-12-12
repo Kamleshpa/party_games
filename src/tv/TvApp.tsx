@@ -262,7 +262,8 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
         lvl = g.nearFull ? 2 : 1;
       } else if (st.gameId === 'bust') {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
-        lvl = g.phase === 'standings' || g.phase === 'intro' ? 0 : g.turn && g.turn.status === 'in' && bustChance(g.turn) >= 0.4 ? 2 : 1;
+        const fr = g.focus && g.rows ? g.rows[g.focus] : null;
+        lvl = g.phase === 'standings' || g.phase === 'intro' || g.phase === 'deal' || g.phase === 'roundend' ? 0 : g.dare || (fr && fr.status === 'in' && bustChance(fr, g.pile) >= 0.4) ? 2 : 1;
       } else {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
         lvl = g.phase === 'board' ? 2 : g.phase === 'reveal' ? 0 : 1;

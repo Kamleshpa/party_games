@@ -5,17 +5,89 @@ import { Emo } from '../../lib/Emo';
 import { Avatar, PausedOverlay } from '../../tv/common';
 import { GAME_META } from '../registry';
 import { ranks } from '../common/quizRunner';
-import { DECIDE_MS, bustChance, crowd, rowScore, straightBonus, type BustState } from './engine';
-import { CardFace } from './cards';
+import { DECIDE_MS, bustChance, crowd, decider, rowScore, uniqueCount, hasX2, plusTotal, type BustState, type Card, type Ev, type Act } from './engine';
+import { ACT_INFO, CardFace, aCard, cardName } from './cards';
 
-const CARD_W = 150;
-const ROW_W = 1760;
+const CARD_W = 128;
+const ROW_W = 1040;
+/** Events where the card just flipped is an action card that doesn't stay in the row. */
+const DRAWN = ['lock', 'dare', 'extra', 'held', 'pick', 'cloverlost'];
 
 export function riskColor(r: number): string {
   if (r < 0.2) return '#06d6a0';
   if (r < 0.4) return '#ffd23f';
   if (r < 0.6) return '#ff9f1c';
   return '#ef476f';
+}
+
+function nameOf(room: Room, id?: string | null): string {
+  const p = id ? room.ctx.player(id) : undefined;
+  return p ? p.name : '';
+}
+
+function evText(room: Room, ev: Ev): string {
+  const who = nameOf(room, ev.pid);
+  const by = nameOf(room, ev.by);
+  const card = ev.v !== undefined ? cardName(ev.v) : '';
+  switch (ev.k) {
+    case 'num':
+      return `${who} flips ${aCard(ev.v!)}`;
+    case 'mod':
+      return `${card} for ${who}!`;
+    case 'clover':
+      return `🍀 ${who} gets a Lucky Clover`;
+    case 'saved':
+      return `🍀 Saved! ${who} stays in`;
+    case 'bust':
+      return `💥 BUST! ${who} gets 0`;
+    case 'seven':
+      return `🎉 LUCKY 7! ${who} +15`;
+    case 'lock':
+    case 'dare':
+    case 'extra':
+    case 'pick':
+      return `${who} flips ${aCard(ev.v!)}!`;
+    case 'held':
+      return `${card}: played after the 3 cards`;
+    case 'bank':
+      return `💰 ${who} banks ${fmt(ev.pts || 0)}`;
+    case 'locked':
+      return ev.by === ev.pid ? `🔒 ${who} locks in ${fmt(ev.pts || 0)}` : `🔒 ${by} locks in ${who}!`;
+    case 'dared':
+      return ev.by === ev.pid ? `🎯 ${who} takes the dare!` : `🎯 ${by} dares ${who}!`;
+    case 'given':
+      return `🍀 ${by} gives ${who} a clover`;
+    case 'cloverlost':
+      return '🍀 Nobody can take the clover';
+  }
+  return '';
+}
+
+function headline(room: Room, s: BustState): string {
+  switch (s.phase) {
+    case 'deal':
+      return `🃏 Round ${s.round}: dealing everyone in`;
+    case 'flip': {
+      const f = s.flip;
+      if (!f) return '';
+      if (f.why === 'deal') return `🃏 Dealing to ${nameOf(room, f.pid)}`;
+      if (f.why === 'dare' && s.dare) return `🎯 ${nameOf(room, f.pid)}: card ${4 - s.dare.left} of 3`;
+      return `🥁 ${nameOf(room, f.pid)} flips…`;
+    }
+    case 'decide':
+      return `🎤 ${nameOf(room, decider(s))}: FLIP or BANK?`;
+    case 'target': {
+      const p = s.pick;
+      if (!p) return '';
+      const what = p.card === 'lock' ? 'who to lock in' : p.card === 'dare' ? 'who takes 3 cards' : 'who gets the clover';
+      return `${ACT_INFO[p.card].e} ${nameOf(room, p.from)} picks ${what}`;
+    }
+    case 'shown':
+      return s.ev ? evText(room, s.ev) : '';
+    case 'roundend':
+      return `🏁 Round ${s.round} over!`;
+  }
+  return '';
 }
 
 export function BustTv({ room, s }: { room: Room; s: BustState }) {
@@ -27,7 +99,7 @@ export function BustTv({ room, s }: { room: Room; s: BustState }) {
     return (
       <div className="bb">
         <div className="qz-intro">
-          <Emo e={meta.icon} size={170} className="wobble" />
+          <Emo e={meta.icon} size={150} className="wobble" />
           <h1 style={{ color: meta.accent }}>{meta.title}</h1>
           <p className="qz-tag">{meta.tagline}</p>
           <ul className="qz-rules">
@@ -36,6 +108,9 @@ export function BustTv({ room, s }: { room: Room; s: BustState }) {
                 {r}
               </li>
             ))}
+            <li style={{ animationDelay: 0.3 + meta.rules.length * 0.4 + 's' }}>
+              🏁 First to <b>{s.settings.target}</b> points wins!
+            </li>
           </ul>
           <div className="countdown">{s.paused ? '⏸' : secs}</div>
         </div>
@@ -45,120 +120,36 @@ export function BustTv({ room, s }: { room: Room; s: BustState }) {
   }
   if (s.phase === 'final') return <BustFinal room={room} s={s} />;
 
-  const t = s.turn;
-  const p = t ? room.ctx.player(t.pid) : undefined;
-  const pts = t ? (t.status === 'in' ? rowScore(t) : t.pts) : 0;
-  const straight = t && t.status !== 'bust' ? straightBonus(t) : 0;
-  const risk = t && t.status === 'in' ? bustChance(t) : 0;
+  const timed = s.phase === 'decide' || s.phase === 'target';
   const total = DECIDE_MS[s.settings.speed] || DECIDE_MS.normal;
-  const frac = s.phase === 'decide' ? (s.paused ? 1 : Math.max(0, Math.min(1, (s.endsAt - now) / total))) : 0;
-
-  let headline = '';
-  if (p && t) {
-    if (s.phase === 'turn') headline = `🎤 ${p.name}’s turn!`;
-    else if (s.phase === 'flip') headline = '🥁 Flipping…';
-    else if (s.phase === 'decide') headline = '💰 BANK it or 🃏 FLIP again?';
-    else if (s.phase === 'result' && t.status === 'bust') headline = `💥 BUST! ${p.name} gets 0`;
-    else if (s.phase === 'result') headline = t.auto ? `⏰ Time’s up! Banked ${fmt(t.pts)}` : `💰 ${p.name} banks ${fmt(t.pts)}!`;
-  } else if (s.phase === 'standings') headline = `Round ${s.round} standings`;
-
-  // face-down card while flipping, after the ones already showing
-  const count = t ? t.cards.length + (s.phase === 'flip' ? 1 : 0) : 0;
-  const step = count <= 1 || count * (CARD_W + 14) - 14 <= ROW_W ? CARD_W + 14 : Math.max(CARD_W * 0.35, (ROW_W - CARD_W) / (count - 1));
-  const rowWidth = count ? (count - 1) * step + CARD_W : 0;
+  const frac = timed ? (s.paused ? 1 : Math.max(0, Math.min(1, (s.endsAt - now) / total))) : 0;
+  const hl = headline(room, s);
+  const bad = s.phase === 'shown' && s.ev && s.ev.k === 'bust';
 
   return (
     <div className="bb">
       <div className="bb-head">
         <h1>
-          <Emo e="🃏" size={60} /> Bank or Bust
+          <Emo e="🃏" size={56} /> Bank or Bust
         </h1>
         <span className="bb-round">
-          Round <b>{Math.max(1, s.round)}</b>/{s.settings.turns}
+          Round <b>{Math.max(1, s.round)}</b>
         </span>
-        <span className={'bb-headline' + (s.phase === 'result' && t && t.status === 'bust' ? ' boom' : '')} key={s.phase + ':' + s.round + ':' + s.ti + ':' + (t ? t.cards.length : 0)}>
-          {headline}
+        <span className="bb-round">
+          <Emo e="🏁" size={32} /> <b>{s.settings.target}</b>
         </span>
-        <span className={'bb-clock' + (s.phase === 'decide' ? '' : ' off') + (s.phase === 'decide' && secs <= 5 ? ' hot' : '')}>
-          {s.phase === 'decide' ? (s.paused ? '⏸' : secs) : '🃏'}
+        <span className={'bb-headline' + (bad ? ' boom' : '')} key={hl}>
+          {hl}
         </span>
+        <span className={'bb-clock' + (timed ? '' : ' off') + (timed && secs <= 5 ? ' hot' : '')}>{timed ? (s.paused ? '⏸' : secs) : '🃏'}</span>
       </div>
       <div className="bb-timer">
         <div style={{ width: frac * 100 + '%' }} />
       </div>
 
-      {t && p && (
-        <div className={'bb-spot st-' + t.status + ' ph-' + s.phase} style={{ borderColor: p.color }}>
-          <div className="bb-spot-top">
-            <Avatar p={p} size={150} />
-            <div className="bb-spot-who">
-              <h2 style={{ color: p.color }}>{p.name}</h2>
-              <span>
-                Total <b>{fmt(s.totals[t.pid] || 0)}</b>
-              </span>
-            </div>
-            <div className="bb-spot-score">
-              <div className={'bb-big st-' + t.status}>
-                {t.status === 'bust' ? (
-                  '💥 0'
-                ) : (
-                  <>
-                    {t.status === 'banked' && <Emo e="💰" size={84} />}
-                    {fmt(pts)}
-                    <small> pts</small>
-                  </>
-                )}
-              </div>
-              <div className="bb-chips">
-                {t.charm && t.status === 'in' && <span className="bb-chip charm">🍀 Bust shield</span>}
-                {t.fire && t.status !== 'bust' && <span className="bb-chip fire">🔥 Double</span>}
-                {straight > 0 && <span className="bb-chip straight">📈 Straight +{straight}</span>}
-              </div>
-            </div>
-          </div>
-
-          <div className="bb-spot-cards">
-            <div className="bb-hand" style={{ width: rowWidth }}>
-              {t.cards.map((c, i) => (
-                <CardFace key={i} c={c} w={CARD_W} style={{ left: i * step, zIndex: i }} />
-              ))}
-              {s.phase === 'flip' && (
-                <div className="bb-back big shake" style={{ left: t.cards.length * step, zIndex: 40 }}>
-                  ?
-                </div>
-              )}
-            </div>
-            {s.phase === 'turn' && (
-              <div className="bb-callout">
-                <Emo e="🎤" size={90} /> {p.name}, you’re up!
-              </div>
-            )}
-            {s.phase === 'result' && (
-              <div className={'bb-stamp ' + (t.status === 'bust' ? 'bust' : 'bank')}>
-                {t.status === 'bust' ? 'BUST!' : t.auto ? `TIME’S UP · +${fmt(t.pts)}` : `BANKED +${fmt(t.pts)}`}
-              </div>
-            )}
-          </div>
-
-          {t.status === 'in' && t.cards.length > 0 && (
-            <div className="bb-risk">
-              <span>
-                Bust risk on the next card: <b style={{ color: riskColor(risk) }}>{t.charm ? 'shielded 🍀' : Math.round(risk * 100) + '%'}</b>
-              </span>
-              <div className="bar">
-                <div style={{ width: (t.charm ? 0 : Math.min(100, risk * 100)) + '%', background: riskColor(risk) }} />
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {s.phase !== 'standings' && (
-        <div className="bb-bottom">
-          <Crowd room={room} s={s} />
-          <Side room={room} s={s} />
-        </div>
-      )}
+      <Spot room={room} s={s} />
+      <Crowd room={room} s={s} />
+      <Table room={room} s={s} />
 
       {s.phase === 'standings' && <Standings room={room} s={s} secs={secs} />}
       {s.paused && <PausedOverlay />}
@@ -166,24 +157,140 @@ export function BustTv({ room, s }: { room: Room; s: BustState }) {
   );
 }
 
+function Spot({ room, s }: { room: Room; s: BustState }) {
+  const r = s.focus ? s.rows[s.focus] : undefined;
+  const p = s.focus ? room.ctx.player(s.focus) : undefined;
+  if (s.phase === 'deal' || !r || !p) {
+    return (
+      <div className="bb-spot bb-spot-deal">
+        <Emo e="🃏" size={150} className="wobble" />
+        <h2>Round {s.round}</h2>
+        <p>
+          {s.order.length} players · first to <b>{s.settings.target}</b>
+        </p>
+      </div>
+    );
+  }
+  const ev = s.ev && s.ev.pid === s.focus ? s.ev : null;
+  const pts = r.status === 'in' ? rowScore(r) : r.pts;
+  const risk = r.status === 'in' ? bustChance(r, s.pile) : 0;
+  const drawn = ev && DRAWN.indexOf(ev.k) >= 0 && ev.v !== undefined ? ev.v : undefined;
+  const flipping = s.phase === 'flip' && s.flip && s.flip.pid === s.focus;
+  const shown: { c: Card; cls?: string }[] = r.cards.map((c) => ({ c }));
+  if (drawn !== undefined) shown.push({ c: { v: drawn }, cls: 'drawn' });
+  const count = shown.length + (flipping ? 1 : 0);
+  const step = count <= 1 || count * (CARD_W + 12) - 12 <= ROW_W ? CARD_W + 12 : Math.max(CARD_W * 0.3, (ROW_W - CARD_W) / (count - 1));
+  const rowWidth = count ? (count - 1) * step + CARD_W : 0;
+  const dare = s.dare && s.dare.pid === s.focus ? s.dare : null;
+  const plus = plusTotal(r);
+
+  let stamp: ReactNode = null;
+  if (s.phase === 'shown' && ev) {
+    if (ev.k === 'bust') stamp = <div className="bb-stamp bust">BUST!</div>;
+    else if (ev.k === 'seven') stamp = <div className="bb-stamp bank">LUCKY 7!</div>;
+    else if (ev.k === 'bank') stamp = <div className="bb-stamp bank">{r.auto ? 'TIME’S UP' : 'BANKED'} +{fmt(r.pts)}</div>;
+    else if (ev.k === 'locked') stamp = <div className="bb-stamp lock">LOCKED IN +{fmt(r.pts)}</div>;
+    else if (ev.k === 'dared') stamp = <div className="bb-stamp dare">TRIPLE DARE!</div>;
+  }
+
+  let callout: ReactNode = null;
+  if (s.phase === 'target' && s.pick && s.pick.from === s.focus) {
+    const what = s.pick.card === 'lock' ? 'Who gets locked in?' : s.pick.card === 'dare' ? 'Who must flip 3 cards?' : 'Who gets the spare clover?';
+    callout = (
+      <div className="bb-callout small">
+        <Emo e={ACT_INFO[s.pick.card as Act].e} size={64} /> {what} {p.name} picks on their phone…
+      </div>
+    );
+  }
+
+  return (
+    <div className={'bb-spot st-' + r.status + ' ph-' + s.phase} style={{ borderColor: p.color }}>
+      <div className="bb-spot-top">
+        <Avatar p={p} size={130} />
+        <div className="bb-spot-who">
+          <h2 style={{ color: p.color }}>{p.name}</h2>
+          <span>
+            Total <b>{fmt(s.totals[r.pid] || 0)}</b> · {uniqueCount(r)} of 7 numbers
+          </span>
+        </div>
+        <div className="bb-spot-score">
+          <div className={'bb-big st-' + r.status}>
+            {r.status === 'bust' ? (
+              '💥 0'
+            ) : (
+              <>
+                {r.status === 'banked' && <Emo e="💰" size={76} />}
+                {r.status === 'locked' && <Emo e="🔒" size={76} />}
+                {fmt(pts)}
+                <small> pts</small>
+              </>
+            )}
+          </div>
+          <div className="bb-chips">
+            {s.phase === 'roundend' && <span className="bb-chip best">👑 Best this round</span>}
+            {r.seven && <span className="bb-chip seven">🎉 Lucky 7 +15</span>}
+            {dare && <span className="bb-chip dare">🎯 {dare.left} left</span>}
+            {r.clover && r.status === 'in' && <span className="bb-chip charm">🍀 Clover</span>}
+            {hasX2(r) && r.status !== 'bust' && <span className="bb-chip fire">×2</span>}
+            {plus > 0 && r.status !== 'bust' && <span className="bb-chip plus">+{plus}</span>}
+          </div>
+        </div>
+      </div>
+
+      <div className="bb-spot-cards">
+        <div className="bb-hand" style={{ width: rowWidth }}>
+          {shown.map((x, i) => (
+            <CardFace key={i + ':' + String(x.c.v)} c={x.c} w={CARD_W} cls={x.cls} style={{ left: i * step, zIndex: i }} />
+          ))}
+          {flipping && (
+            <div className="bb-back big shake" style={{ left: shown.length * step, zIndex: 40 }}>
+              ?
+            </div>
+          )}
+        </div>
+        {callout}
+        {stamp}
+      </div>
+
+      {r.status === 'in' && r.cards.length > 0 && (
+        <div className="bb-risk">
+          <span>
+            Bust risk on the next card: <b style={{ color: riskColor(risk) }}>{r.clover ? 'shielded 🍀' : Math.round(risk * 100) + '%'}</b>
+          </span>
+          <div className="bar">
+            <div style={{ width: (r.clover ? 0 : Math.min(100, risk * 100)) + '%', background: riskColor(risk) }} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Crowd({ room, s }: { room: Room; s: BustState }) {
   const c = crowd(s);
   const n = c.flip.length + c.bank.length;
+  const live = s.phase === 'decide';
   const bar = (label: ReactNode, ids: string[], cls: string) => (
     <div className={'bb-vote ' + cls}>
       <span className="bb-vote-label">{label}</span>
       <div className="bb-vote-bar">
-        <div style={{ width: (n ? (ids.length / n) * 100 : 0) + '%' }} />
+        <div style={{ width: (live && n ? (ids.length / n) * 100 : 0) + '%' }} />
         <span className="bb-vote-who">
-          {ids.slice(0, 12).map((id) => {
+          {(live ? ids : []).slice(0, 14).map((id) => {
             const p = room.ctx.player(id);
             return p ? <Emo key={id} e={p.avatar} size={40} /> : null;
           })}
         </span>
       </div>
-      <b>{ids.length}</b>
+      <b>{live ? ids.length : 0}</b>
     </div>
   );
+  let note = '';
+  if (live) note = n ? '' : 'Everyone else: shout FLIP IT or BANK IT from your phone!';
+  else if (s.phase === 'target') note = 'Waiting for a pick…';
+  else if (s.phase === 'deal' || (s.flip && s.flip.why === 'deal')) note = 'Dealing one card to everyone first';
+  else if (s.dare) note = `🎯 ${nameOf(room, s.dare.pid)} must flip ${s.dare.left} more`;
+  else if (s.phase === 'roundend') note = 'Scores are in!';
   return (
     <div className="bb-crowd">
       <h3>
@@ -191,75 +298,68 @@ function Crowd({ room, s }: { room: Room; s: BustState }) {
       </h3>
       {bar('🃏 FLIP IT', c.flip, 'flip')}
       {bar('💰 BANK IT', c.bank, 'bank')}
-      <p>
-        {s.phase === 'decide'
-          ? n
-            ? ''
-            : 'Everyone else: shout FLIP IT or BANK IT from your phone!'
-          : s.phase === 'flip'
-            ? 'Votes open when the next card lands'
-            : s.phase === 'turn'
-              ? 'Get ready to shout from your phone!'
-              : ''}
-      </p>
+      <p>{note}</p>
     </div>
   );
 }
 
-function Side({ room, s }: { room: Room; s: BustState }) {
-  const upNext = s.order.slice(s.ti + 1).filter((id) => room.ctx.player(id)).slice(0, 4);
-  const played = Object.keys(s.played).filter((id) => room.ctx.player(id));
-  const r = ranks(s.totals, played);
-  const top = played.slice().sort((a, b) => r[a] - r[b]).slice(0, 4);
+function Table({ room, s }: { room: Room; s: BustState }) {
+  const ids = s.order.filter((id) => s.rows[id] && room.ctx.player(id));
+  const n = ids.length || 1;
+  const rowH = Math.min(66, Math.floor(760 / n));
+  const cw = Math.max(14, Math.round(rowH * 0.5));
+  const space = 296;
+  const cur = decider(s);
+  const left = ids.filter((id) => s.rows[id].status === 'in').length;
   return (
-    <div className="bb-sidebox">
-      <div className="bb-next">
-        <h3>Up next</h3>
-        {upNext.length === 0 ? (
-          <p className="dim">{s.round >= s.settings.turns ? 'Last turn of the game!' : 'Last turn this round'}</p>
-        ) : (
-          upNext.map((id, i) => {
-            const p = room.ctx.player(id)!;
-            return (
-              <span key={id} className="bb-next-chip" style={{ borderColor: p.color, opacity: 1 - i * 0.15 }}>
-                <Emo e={p.avatar} size={36} /> {p.name}
-              </span>
-            );
-          })
-        )}
-      </div>
-      <div className="bb-mini">
-        <h3>Leaderboard</h3>
-        {top.length === 0 && <p className="dim">No points yet</p>}
-        {top.map((id) => {
-          const p = room.ctx.player(id)!;
-          return (
-            <div key={id} className="bb-mini-row">
-              <span className="bb-rank">{r[id]}</span>
-              <Emo e={p.avatar} size={36} />
-              <span className="bb-mini-name" style={{ color: p.color }}>
-                {p.name}
-              </span>
-              <b>{fmt(s.totals[id] || 0)}</b>
+    <div className="bb-table">
+      <h3>
+        This round <span>{left ? `${left} still in` : 'all done'}</span>
+      </h3>
+      {ids.map((id) => {
+        const r = s.rows[id];
+        const p = room.ctx.player(id)!;
+        const pts = r.status === 'in' ? rowScore(r) : r.pts;
+        const k = r.cards.length;
+        const step = k <= 1 ? cw + 3 : Math.min(cw + 3, (space - cw) / (k - 1));
+        const icon = r.status === 'bust' ? '💥' : r.status === 'locked' ? '🔒' : r.status === 'banked' ? '💰' : '';
+        return (
+          <div
+            key={id}
+            className={'bb-trow st-' + r.status + (id === cur ? ' cur' : '') + (id === s.focus ? ' focus' : '')}
+            style={{ height: rowH - 6, borderColor: id === cur || id === s.focus ? p.color : undefined }}
+          >
+            <Emo e={p.avatar} size={Math.round(rowH * 0.58)} />
+            <div className="bb-tname">
+              <b style={{ color: p.color }}>{p.name}</b>
+              {rowH >= 44 && <small>{fmt(s.totals[id] || 0)} total</small>}
             </div>
-          );
-        })}
-      </div>
+            <div className="bb-tcards" style={{ width: space }}>
+              {r.cards.map((c, i) => (
+                <CardFace key={i} c={c} w={cw} cls="mini" style={{ marginRight: i < k - 1 ? step - cw : 0 }} />
+              ))}
+            </div>
+            <span className="bb-tpts">
+              {icon && <Emo e={icon} size={Math.round(rowH * 0.42)} />}
+              {r.status === 'bust' ? '0' : fmt(pts)}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 function Standings({ room, s, secs }: { room: Room; s: BustState; secs: number }) {
-  const ids = Object.keys(s.totals).filter((id) => room.ctx.player(id) && (s.played[id] || s.order.indexOf(id) >= 0));
+  const ids = Object.keys(s.totals).filter((id) => room.ctx.player(id) && s.played[id]);
   const r = ranks(s.totals, ids);
   const sorted = ids.slice().sort((a, b) => r[a] - r[b]);
   const cols = sorted.length > 10 ? [sorted.slice(0, 10), sorted.slice(10, 20)] : [sorted];
   const best = s.best ? room.ctx.player(s.best.pid) : undefined;
-  const last = s.round + 1 >= s.settings.turns;
   return (
     <div className="bb-results">
       <h1>
-        <Emo e="📊" size={64} /> Round {s.round} standings
+        <Emo e="📊" size={64} /> Scores after round {s.round}
       </h1>
       <div className="bb-res-cols">
         {cols.map((col, ci) => (
@@ -267,6 +367,7 @@ function Standings({ room, s, secs }: { room: Room; s: BustState; secs: number }
             {col.map((id, i) => {
               const p = room.ctx.player(id)!;
               const got = (s.history[id] || [])[s.round - 1];
+              const tot = s.totals[id] || 0;
               return (
                 <div key={id} className="bb-res-row" style={{ animationDelay: (ci * 10 + i) * 0.05 + 's' }}>
                   <span className="bb-rank">{r[id]}</span>
@@ -275,7 +376,10 @@ function Standings({ room, s, secs }: { room: Room; s: BustState; secs: number }
                     {p.name}
                   </span>
                   <span className="bb-res-got">{got === undefined ? '' : got > 0 ? '+' + fmt(got) : '💥 0'}</span>
-                  <b>{fmt(s.totals[id] || 0)}</b>
+                  <span className="bb-res-bar">
+                    <span style={{ width: Math.min(100, (tot / s.settings.target) * 100) + '%', background: p.color }} />
+                  </span>
+                  <b>{fmt(tot)}</b>
                 </div>
               );
             })}
@@ -285,11 +389,11 @@ function Standings({ room, s, secs }: { room: Room; s: BustState; secs: number }
       <p className="bb-res-foot">
         {best && (
           <span>
-            🏆 Biggest bank: <b>{best.name}</b> +{fmt(s.best!.pts)}
+            🏆 Best round: <b>{best.name}</b> +{fmt(s.best!.pts)}
           </span>
         )}
         <span>
-          {last ? 'Final round' : `Round ${s.round + 1}`} in {secs}… lowest score goes first!
+          🏁 First to {s.settings.target} · round {s.round + 1} in {secs}…
         </span>
       </p>
     </div>
@@ -345,7 +449,7 @@ function BustFinal({ room, s }: { room: Room; s: BustState }) {
         )}
         {best && (
           <p className="final-hint">
-            🏆 Biggest bank of the game: <b style={{ color: best.color }}>{best.name}</b> +{fmt(s.best!.pts)}
+            🏆 Best round of the game: <b style={{ color: best.color }}>{best.name}</b> +{fmt(s.best!.pts)} · {s.round} rounds played
           </p>
         )}
         <p className="final-hint">Captain — pick the next game on your phone! (TV remote: OK = lobby)</p>

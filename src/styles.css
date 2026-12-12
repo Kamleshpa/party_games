@@ -1126,7 +1126,7 @@ body.is-tv {
 .bb-head h1 .emo { margin-right: 14px; }
 .bb-round { font-size: 34px; background: var(--card2); border-radius: 999px; padding: 4px 26px; margin-left: 26px; white-space: nowrap; }
 .bb-round b { color: var(--gold); }
-.bb-headline { flex: 1; text-align: center; font-size: 44px; font-weight: 800; margin: 0 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: popIn 0.35s ease-out both; }
+.bb-headline { flex: 1; text-align: center; font-size: 40px; font-weight: 800; margin: 0 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: popIn 0.35s ease-out both; }
 .bb-headline.boom { color: #ff8fab; }
 .bb-clock {
   width: 100px; height: 100px;
@@ -1146,7 +1146,7 @@ body.is-tv {
 
 /* the player in the spotlight */
 .bb-spot {
-  position: absolute; left: 60px; right: 60px; top: 176px; height: 520px;
+  position: absolute; left: 60px; width: 1120px; top: 176px; height: 520px;
   background: var(--card);
   border: 5px solid;
   border-radius: 36px;
@@ -1155,9 +1155,14 @@ body.is-tv {
 }
 .bb-spot.st-banked { background: rgba(255, 210, 63, 0.12); }
 .bb-spot.st-bust { background: rgba(239, 71, 111, 0.14); animation: shake 0.45s 2; }
+.bb-spot.st-locked { background: rgba(124, 200, 255, 0.12); }
+.bb-spot-deal { display: flex; flex-direction: column; align-items: center; justify-content: center; border-color: var(--card2); text-align: center; }
+.bb-spot-deal h2 { font-size: 96px; color: var(--gold); line-height: 1.1; margin-top: 10px; }
+.bb-spot-deal p { font-size: 40px; opacity: 0.85; }
+.bb-spot-deal b { color: var(--gold); }
 .bb-spot-top { display: flex; align-items: center; }
 .bb-spot-who { flex: 1; margin-left: 28px; min-width: 0; }
-.bb-spot-who h2 { font-size: 76px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-spot-who h2 { font-size: 64px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bb-spot-who span { font-size: 34px; opacity: 0.85; }
 .bb-spot-who b { color: var(--gold); }
 .bb-spot-score { text-align: right; }
@@ -1170,7 +1175,10 @@ body.is-tv {
 .bb-chip { font-size: 28px; font-weight: 800; border-radius: 999px; padding: 2px 18px; margin-left: 10px; color: var(--ink); white-space: nowrap; }
 .bb-chip.charm { background: #6ff0b8; }
 .bb-chip.fire { background: #ffa26b; }
-.bb-chip.straight { background: var(--sky); }
+.bb-chip.plus { background: #ffe066; }
+.bb-chip.dare { background: #c9a2ff; }
+.bb-chip.seven { background: var(--gold); }
+.bb-chip.best { background: var(--sky); }
 .bb-spot-cards { position: relative; height: 230px; margin-top: 14px; }
 .bb-hand { position: relative; height: 222px; margin: 0 auto; }
 .bb-hand .bb-card, .bb-hand .bb-back { position: absolute; top: 6px; }
@@ -1184,10 +1192,12 @@ body.is-tv {
   text-shadow: 0 5px 0 var(--depth);
 }
 .bb-callout .emo { margin-right: 20px; }
+.bb-callout.small { left: 0; right: 0; top: 30px; margin: 0 auto; transform: none; font-size: 40px; white-space: normal; width: 92%; justify-content: center; text-align: center; background: rgba(12, 18, 48, 0.85); border-radius: 26px; padding: 14px 24px; color: #fff; text-shadow: none; z-index: 50; }
+.bb-callout.small .emo { margin-right: 14px; }
 .bb-stamp {
   position: absolute; left: 50%; top: 50%;
-  font-size: 120px; font-weight: 800;
-  padding: 0 48px;
+  font-size: 100px; font-weight: 800;
+  padding: 0 44px;
   border: 10px solid;
   border-radius: 30px;
   background: rgba(12, 18, 48, 0.82);
@@ -1197,16 +1207,17 @@ body.is-tv {
 }
 .bb-stamp.bust { color: #ff5c7c; border-color: #ff5c7c; }
 .bb-stamp.bank { color: var(--gold); border-color: var(--gold); }
+.bb-stamp.lock { color: #8fd3ff; border-color: #8fd3ff; }
+.bb-stamp.dare { color: #c9a2ff; border-color: #c9a2ff; }
 .bb-risk { position: absolute; left: 36px; right: 36px; bottom: 18px; font-size: 30px; }
 .bb-risk b { font-size: 36px; }
 .bb-risk .bar { height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-top: 6px; }
 .bb-risk .bar div { height: 100%; border-radius: 999px; transition: width 0.4s; }
 
 /* the crowd and the queue */
-.bb-bottom { position: absolute; left: 60px; right: 60px; top: 716px; height: 290px; display: flex; justify-content: space-between; }
-.bb-crowd, .bb-sidebox { background: var(--card); border-radius: 30px; padding: 16px 28px; }
-.bb-crowd { width: 1010px; }
-.bb-crowd h3, .bb-sidebox h3 { font-size: 34px; display: flex; align-items: center; margin-bottom: 6px; }
+.bb-crowd, .bb-table { background: var(--card); border-radius: 30px; padding: 16px 28px; }
+.bb-crowd { position: absolute; left: 60px; top: 716px; width: 1120px; height: 290px; }
+.bb-crowd h3 { font-size: 34px; display: flex; align-items: center; margin-bottom: 6px; }
 .bb-crowd h3 .emo { margin-right: 12px; }
 .bb-crowd p { font-size: 26px; opacity: 0.75; margin-top: 4px; }
 .bb-vote { display: flex; align-items: center; margin-top: 10px; }
@@ -1218,15 +1229,23 @@ body.is-tv {
 .bb-vote-who { position: absolute; left: 14px; top: 11px; display: flex; }
 .bb-vote-who .emo { margin-right: 4px; }
 .bb-vote > b { width: 70px; text-align: right; font-size: 44px; }
-.bb-sidebox { width: 720px; display: flex; }
-.bb-next { width: 300px; margin-right: 24px; }
-.bb-next-chip { display: flex; align-items: center; font-size: 26px; font-weight: 700; border-left: 6px solid; background: var(--card2); border-radius: 14px; padding: 4px 12px; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bb-next-chip .emo { margin-right: 8px; }
-.bb-mini { flex: 1; min-width: 0; }
-.bb-mini-row { display: flex; align-items: center; font-size: 28px; margin-bottom: 8px; }
-.bb-mini-row .emo { margin-right: 10px; }
-.bb-mini-name { flex: 1; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bb-sidebox .dim { font-size: 26px; opacity: 0.6; }
+/* everyone's cards this round */
+.bb-table { position: absolute; left: 1210px; right: 60px; top: 176px; bottom: 74px; padding: 14px 18px; }
+.bb-table h3 { font-size: 30px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.bb-table h3 span { font-size: 22px; opacity: 0.7; }
+.bb-trow { display: flex; align-items: center; border: 3px solid transparent; border-radius: 14px; padding: 0 8px; margin-bottom: 6px; background: rgba(255, 255, 255, 0.04); overflow: hidden; }
+.bb-trow > .emo { margin-right: 8px; flex-shrink: 0; }
+.bb-trow.cur { background: rgba(255, 210, 63, 0.16); }
+.bb-trow.st-bust { opacity: 0.5; }
+.bb-trow.st-bust .bb-card { filter: grayscale(0.8); }
+.bb-trow.st-banked .bb-tpts { color: var(--gold); }
+.bb-trow.st-locked .bb-tpts { color: #8fd3ff; }
+.bb-tname { width: 140px; display: flex; flex-direction: column; min-width: 0; line-height: 1.05; flex-shrink: 0; }
+.bb-tname b { font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-tname small { font-size: 16px; opacity: 0.65; }
+.bb-tcards { display: flex; align-items: center; margin: 0 6px; flex-shrink: 0; }
+.bb-tpts { width: 84px; flex-shrink: 0; text-align: right; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; }
+.bb-tpts .emo { margin-right: 4px; }
 .bb-rank { width: 54px; font-weight: 800; color: var(--gold); flex-shrink: 0; }
 
 /* cards */
@@ -1240,9 +1259,15 @@ body.is-tv {
   flex-shrink: 0;
 }
 .bb-n { font-weight: 800; line-height: 1; margin-top: 8%; }
-.bb-card.sp-star { background: linear-gradient(160deg, #fff6c2, #ffd23f); }
-.bb-card.sp-charm { background: linear-gradient(160deg, #d9ffe9, #2ee6a0); }
-.bb-card.sp-fire { background: linear-gradient(160deg, #ffe3c9, #ff7a3d); }
+.bb-card.mod { background: linear-gradient(160deg, #fff6c2, #ffd23f); }
+.bb-card.mod-x2 { background: linear-gradient(160deg, #ffe3c9, #ff7a3d); }
+.bb-m { font-weight: 800; color: var(--ink); line-height: 1; }
+.bb-card.sp-clover { background: linear-gradient(160deg, #d9ffe9, #2ee6a0); }
+.bb-card.sp-lock { background: linear-gradient(160deg, #e3f4ff, #7cc8ff); }
+.bb-card.sp-dare { background: linear-gradient(160deg, #f1e4ff, #b48cff); }
+.bb-card.drawn { box-shadow: 0 0 0 6px var(--gold), 0 10px 30px rgba(0, 0, 0, 0.4); }
+.bb-card.mini { border-width: 1px; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.bb-card.mini .bb-x { top: -35%; right: -35%; }
 .bb-card.sp .emo { margin-bottom: 14%; }
 .bb-tag { position: absolute; bottom: 4%; left: 0; right: 0; text-align: center; font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.1; }
 .bb-hand .bb-tag { font-size: 30px; }
@@ -1283,6 +1308,8 @@ body.is-tv {
 .bb-res-row .emo { margin-right: 14px; }
 .bb-res-name { flex: 1; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bb-res-got { width: 140px; text-align: right; font-size: 30px; color: var(--teal); margin-right: 24px; white-space: nowrap; }
+.bb-res-bar { display: block; width: 160px; height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); margin-right: 20px; overflow: hidden; flex-shrink: 0; }
+.bb-res-bar span { display: block; height: 100%; border-radius: 999px; }
 .bb-res-row b { font-size: 38px; white-space: nowrap; width: 110px; text-align: right; }
 .bb-res-foot { margin-top: 12px; font-size: 32px; display: flex; }
 .bb-res-foot span { background: var(--card2); border-radius: 999px; padding: 4px 26px; margin: 0 10px; }
@@ -1303,6 +1330,25 @@ body.is-tv {
 .bbp-hand.st-bust .bb-card { filter: grayscale(0.8); opacity: 0.55; }
 .bbp-hand.st-bust .bb-card.x-bust { filter: none; opacity: 1; }
 .bbp-wait { opacity: 0.6; padding-bottom: 8px; }
+.bbp-badges { margin-top: 2px; line-height: 1.6; }
+.bbp-mine { background: var(--card); border-radius: 20px; padding: 6px 8px 10px; }
+.bbp-mine .bbp-hand { background: transparent; min-height: 70px; padding: 8px 4px 0; }
+.bbp-mine .bbp-pts { margin-top: 2px; }
+.bbp-status { text-align: center; font-weight: 800; font-size: 18px; margin-top: 10px; }
+.bbp-ev { text-align: center; font-size: 16px; opacity: 0.85; margin-top: 4px; }
+.bbp-other { margin-top: 10px; border: 3px solid; border-radius: 18px; padding: 8px; background: rgba(255, 255, 255, 0.04); }
+.bbp-other .bbp-watch { margin-bottom: 4px; background: transparent; border-left: 0; padding: 0; font-size: 18px; }
+.bbp-other .bbp-watch-av { width: 42px; height: 42px; font-size: 26px; }
+.bbp-other .bbp-hand { background: transparent; min-height: 56px; padding: 6px 4px 0; }
+.bbp-watch-pts { margin-left: auto; font-weight: 800; font-size: 24px; padding-left: 8px; }
+.bbp-picks { display: flex; flex-direction: column; margin-top: 10px; }
+.bbp-pick { display: flex; align-items: center; text-align: left; background: var(--card); border: 3px solid; border-radius: 16px; padding: 8px 12px; margin-bottom: 8px; font-family: inherit; color: inherit; }
+.bbp-pick:active { transform: translateY(2px); }
+.bbp-pick:disabled { opacity: 0.5; }
+.bbp-pick-av { font-size: 32px; margin-right: 12px; }
+.bbp-pick-name { display: flex; flex-direction: column; min-width: 0; }
+.bbp-pick-name b { font-size: 22px; }
+.bbp-pick-name small { font-size: 14px; opacity: 0.8; }
 .bbp-pts { text-align: center; font-size: 46px; font-weight: 800; line-height: 1.1; margin-top: 8px; }
 .bbp-pts small { font-size: 20px; opacity: 0.7; }
 .bbp-pts.st-banked { color: var(--gold); }
