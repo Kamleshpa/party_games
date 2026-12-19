@@ -284,7 +284,7 @@ export function BlurTv({ room, s }: { room: Room; s: BlurState }) {
             )}
           </div>
         )}
-        {s.phase === 'ready' && <div className="bl-result dim">Each reveal makes the picture clearer, and worth 1 point less</div>}
+        {s.phase === 'ready' && <div className="bl-result dim">Each reveal makes the picture clearer, and worth 2 points less</div>}
       </div>
 
       <p className="bl-tip">

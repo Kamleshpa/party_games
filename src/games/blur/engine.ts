@@ -1,6 +1,6 @@
 // "Picture Abhi Baaki Hai": a pixelated Bollywood movie still is revealed step by step on the TV.
 // Teams take turns. On its turn a team either tells the Quizmaster (the Captain, whose phone shows
-// the answer) its guess, or asks for the picture to be revealed more: 10 steps, worth 10 points down to 1.
+// the answer) its guess, or asks for the picture to be revealed more: 5 steps, worth 10, 8, 6, 4 and 2 points.
 // A wrong guess hands the same picture over to the other team.
 import type { GameCtx, GameModule } from '../types';
 import { freshFirst, pick, shuffle } from '../../lib/rand';
@@ -56,7 +56,7 @@ export interface BlurState {
   spares: Pic[];
   idx: number;
   teams: Team[];
-  /** Reveal step of the current picture, 1 (most pixelated, 10 points) to 10 (clear, 1 point). */
+  /** Reveal step of the current picture, 1 (most pixelated, 10 points) to 5 (clear, 2 points). */
   step: number;
   /** The team whose turn it is. */
   turn: number;
@@ -84,11 +84,11 @@ export const TEAM_INFO = [
 
 /** The TV itself (image loading reports, and judging with the remote). Phones can't use this id. */
 export const TV_PID = '#tv';
-export const STEPS = 10;
+export const STEPS = 5;
 /** Picture width in blocks at each reveal step (0 = the clear picture). */
-export const PIXELS = [20, 25, 31, 38, 46, 56, 68, 84, 110, 0];
+export const PIXELS = [46, 60, 80, 110, 0];
 /** From this step on, the TV shows the release year as a hint. */
-export const HINT_STEP = 6;
+export const HINT_STEP = 3;
 export const READY_MS = 3200;
 export const LOAD_WAIT_MS = 12000;
 /** The answer stays up this long unless the Quizmaster moves on sooner. */
@@ -105,14 +105,18 @@ export function hasStills(): boolean {
   return Object.keys(FILMS).length > 0;
 }
 
+/** A film can be played if it has at least one usable still (some have none: every still shows the title). */
+const playable = (f: { b: string[] } | undefined) => !!f && f.b.length > 0;
+
 /** TMDB image URL for a picture at a given width ('w300', 'w780', 'w1280'). */
 export function imgUrl(img: string, size = 'w1280'): string {
   return img.startsWith('/') ? `https://image.tmdb.org/t/p/${size}${img}` : img;
 }
 
-/** Points for a right answer at a reveal step: 10 at step 1, down to 1 at step 10. */
+/** Points for a right answer at a reveal step: 10 at step 1, then 8, 6, 4, and 2 when the picture is clear. */
 export function worthOf(step: number): number {
-  return Math.max(1, Math.min(STEPS, STEPS + 1 - step));
+  const s = Math.max(1, Math.min(STEPS, step));
+  return 12 - 2 * s;
 }
 
 export function buildPics(settings: BlurSettings, seen: string[] = [], films = FILMS): Pic[] {
@@ -120,7 +124,7 @@ export function buildPics(settings: BlurSettings, seen: string[] = [], films = F
   const pool = BLUR_MOVIES.filter((m) => {
     if (settings.era === 'old' && m.y >= 2000) return false;
     if (settings.era === 'new' && m.y < 2000) return false;
-    return useTest || !!films[movieId(m)];
+    return useTest || playable(films[movieId(m)]);
   });
   return shuffle(freshFirst(pool, movieId, seen, settings.rounds + SPARES)).map((m) => {
     const id = movieId(m);

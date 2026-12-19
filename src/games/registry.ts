@@ -213,7 +213,7 @@ export const GAME_META: Record<GameId, GameMeta> = {
     rules: [
       'Teams take turns with a pixelated Bollywood movie still on the TV',
       'On your turn, tell the Quizmaster (the Captain) the film — or ask to reveal more',
-      'Each reveal makes it clearer but worth less: 10 points down to 1',
+      'Each reveal makes it clearer but worth less: 10, 8, 6, 4, then 2 points',
       'Guess wrong and the other team takes over the same picture',
     ],
     options: [

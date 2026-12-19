@@ -14,7 +14,7 @@ import { TambolaTv } from '../games/tambola/Tv';
 import { QuizTv } from '../games/common/QuizTv';
 import { BustTv } from '../games/bust/Tv';
 import { BlurTv } from '../games/blur/Tv';
-import { worthOf } from '../games/blur/engine';
+import { STEPS, worthOf } from '../games/blur/engine';
 import { bustChance } from '../games/bust/engine';
 
 const RESUME_MS = 6 * 3600 * 1000;
@@ -247,7 +247,7 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
         const ph = g.phase;
         if (ph === 'show' && k === 'ArrowLeft') room.tvAct({ k: 'right' });
         else if (ph === 'show' && k === 'ArrowRight') room.tvAct({ k: 'wrong' });
-        else if (ph === 'show' && k === 'Enter') room.tvAct({ k: g.step < 10 ? 'more' : 'nobody' });
+        else if (ph === 'show' && k === 'Enter') room.tvAct({ k: g.step < STEPS ? 'more' : 'nobody' });
         else if (k === 'Enter' && (ph === 'teams' || ph === 'reveal')) room.tvAct({ k: 'next' });
         if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'Enter') {
           e.preventDefault();
@@ -283,7 +283,7 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
       } else if (st.gameId === 'blur') {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
         const w = g.phase === 'show' ? worthOf(g.step) : 10;
-        lvl = g.phase === 'show' ? (w <= 3 ? 2 : 1) : 0;
+        lvl = g.phase === 'show' ? (w <= 4 ? 2 : 1) : 0;
       } else {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
         lvl = g.phase === 'board' ? 2 : g.phase === 'reveal' ? 0 : 1;

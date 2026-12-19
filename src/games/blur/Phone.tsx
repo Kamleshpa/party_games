@@ -209,7 +209,7 @@ function Judge({ g, teams, act }: { g: any; teams: TeamV[]; act: (a: any) => voi
           ❌ Wrong → {other.emoji} {other.name}
         </button>
         <button className="blp-more" disabled={last} onClick={() => act({ k: 'more' })}>
-          {last ? '🖼️ Fully revealed' : `🔍 Reveal more → ${g.worth - 1} pts`}
+          {last ? '🖼️ Fully revealed' : `🔍 Reveal more → ${g.worth - 2} pts`}
         </button>
         <button className="btn blp-nobody" onClick={() => act({ k: 'nobody' })}>
           🙈 Nobody — show the answer

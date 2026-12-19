@@ -14,100 +14,120 @@
     "Dharmendra",
     "Amitabh Bachchan",
     "Sanjeev Kumar"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    2,
+    2
    ]
   },
   "deewaar-1975": {
    "tmdb": 22460,
    "b": [
     "/wHoRT3jemMh3TmnmSXD1UaNSmG4.jpg",
-    "/ulxoNgk9HYenfQKJ5nihMOVIiW7.jpg",
-    "/zs810TiXsadDRigpT8BxcpCP77Y.jpg",
-    "/lx94BR9gILXSGptjaUSUPveBjJu.jpg",
-    "/AaOlvzAYEKy9Z4zdQkbMDlwW8YT.jpg"
+    "/rILcD3pSOszUpTTx8W16duHo1zc.jpg",
+    "/bFAbPnopbuAvBQRvM9lSzsqnar.jpg",
+    "/dDvTx8PNltJXN8QzuMQ3qIsFpRp.jpg"
    ],
    "c": [
     "Shashi Kapoor",
     "Amitabh Bachchan",
     "Nirupa Roy"
+   ],
+   "p": [
+    3,
+    3,
+    3,
+    2
    ]
   },
   "amar-akbar-anthony-1977": {
    "tmdb": 38022,
    "b": [
     "/AgXZkCCFD11YUTYyTMheRFNgmlS.jpg",
-    "/j5HwSEW5j2Vj0NrCHa4992LpxdH.jpg",
-    "/wtgHk46U2imn9QsxEsMprGCECXG.jpg"
+    "/j5HwSEW5j2Vj0NrCHa4992LpxdH.jpg"
    ],
    "c": [
     "Vinod Khanna",
     "Rishi Kapoor",
     "Amitabh Bachchan"
+   ],
+   "p": [
+    4,
+    3
    ]
   },
   "don-1978": {
    "tmdb": 33104,
    "b": [
-    "/yzAgreMf3p3uZ4SymAxCv2u0piW.jpg",
     "/8D2kzxvnhaqyr2BjSlgfRbO8OGf.jpg",
     "/8UcIxiHnTIEPK3TXvE2hs9McCU2.jpg",
-    "/1jMZUfDCLY3ytKlziU88jqe9KLK.jpg",
-    "/xZ3aGFe1imSz9TnRGYIFvVSsF8F.jpg"
+    "/8Lrho3bZ38w5PKhzJ14i8nulHTB.jpg",
+    "/nMa897o7s4CFmhjO6zKp5Eg38I9.jpg",
+    "/tdOQ9r64V7rfW67u0uFtEJQiCUl.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Zeenat Aman",
     "Pran"
+   ],
+   "p": [
+    3,
+    5,
+    5,
+    2,
+    8
    ]
   },
   "disco-dancer-1982": {
    "tmdb": 19887,
    "b": [
-    "/3Wo62p2iVz5n6c1VesVv0NeRGQC.jpg",
-    "/wmuyJM1pDepfMfQnlnGJyHhaS9p.jpg",
-    "/5mzPqkesqAtL6o0yTPORJ02SrBn.jpg",
-    "/gQWpyONBg0kjVlrNokuDaBao2GM.jpg",
-    "/o2fjW1GVjyQNj0D1Y7jOHzG5ERp.jpg"
+    "/gQWpyONBg0kjVlrNokuDaBao2GM.jpg"
    ],
    "c": [
     "Mithun Chakraborty",
     "Kim",
     "Rajesh Khanna"
+   ],
+   "p": [
+    3
    ]
   },
   "mr-india-1987": {
    "tmdb": 41903,
    "b": [
-    "/m79LyVwnqbOWuGCZibqAmdDdfI9.jpg",
-    "/uM0yXriGYhPGiqLQF13PFKnlUjX.jpg"
+    "/m79LyVwnqbOWuGCZibqAmdDdfI9.jpg"
    ],
    "c": [
     "Anil Kapoor",
     "Sridevi",
     "Amrish Puri"
+   ],
+   "p": [
+    2
    ]
   },
   "qayamat-se-qayamat-tak-1988": {
    "tmdb": 27964,
-   "b": [
-    "/eDvVI9iMa1Y9XQF0TXu7YGUDyGO.jpg",
-    "/qKWRMKNJBuUYy1zqsWfSN3eisEY.jpg"
-   ],
+   "b": [],
    "c": [
     "Aamir Khan",
     "Juhi Chawla Mehta",
     "Dalip Tahil"
-   ]
+   ],
+   "p": []
   },
   "tezaab-1988": {
    "tmdb": 61271,
-   "b": [
-    "/opbsQApZHcXl6R2swKZC3sHJYXA.jpg"
-   ],
+   "b": [],
    "c": [
     "Anil Kapoor",
     "Madhuri Dixit",
     "Chunky Panday"
-   ]
+   ],
+   "p": []
   },
   "ram-lakhan-1989": {
    "tmdb": 72127,
@@ -118,12 +138,14 @@
     "Rakhee Gulzar",
     "Jackie Shroff",
     "Anil Kapoor"
+   ],
+   "p": [
+    3
    ]
   },
   "agneepath-1990": {
    "tmdb": 37403,
    "b": [
-    "/aYiCymYGLrSElxiK6qCxSqGKtmY.jpg",
     "/hMNyso2DYCjs0U8GdyHkhBk5zDi.jpg",
     "/3C4JrnMcA2XhWQLMV7bgPvkLFUD.jpg",
     "/A6ZrH0tQOyRKKuV53JrpmTNtVr5.jpg"
@@ -132,6 +154,11 @@
     "Amitabh Bachchan",
     "Mithun Chakraborty",
     "Danny Denzongpa"
+   ],
+   "p": [
+    3,
+    2,
+    2
    ]
   },
   "dil-1990": {
@@ -145,18 +172,25 @@
     "Aamir Khan",
     "Madhuri Dixit",
     "Saeed Jaffrey"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "aashiqui-1990": {
    "tmdb": 34369,
    "b": [
-    "/97s3czqmBGIyDvOH023oVLfYr4M.jpg",
-    "/z5ZXP9dBi2CUoHmXsQetp1oxXLr.jpg"
+    "/97s3czqmBGIyDvOH023oVLfYr4M.jpg"
    ],
    "c": [
     "Rahul Roy",
     "Anu Aggarwal",
     "Deepak Tijori"
+   ],
+   "p": [
+    2
    ]
   },
   "ghayal-1990": {
@@ -168,18 +202,23 @@
     "Sunny Deol",
     "Meenakshi Sheshadri",
     "Raj Babbar"
+   ],
+   "p": [
+    4
    ]
   },
   "saajan-1991": {
    "tmdb": 107745,
    "b": [
-    "/vAk1qSnupaCO0Q2tpJzYMygDQN3.jpg",
     "/779tuJDUqCRTCFaD9gE45jhYHiz.jpg"
    ],
    "c": [
     "Sanjay Dutt",
     "Salman Khan",
     "Madhuri Dixit"
+   ],
+   "p": [
+    3
    ]
   },
   "lamhe-1991": {
@@ -191,6 +230,9 @@
     "Anil Kapoor",
     "Sridevi",
     "Waheeda Rehman"
+   ],
+   "p": [
+    1
    ]
   },
   "hum-1991": {
@@ -198,14 +240,21 @@
    "b": [
     "/pqIZjQjprUVR094pP7TOcCRZkvP.jpg",
     "/uwYLrLT5ekdpUXgV9Mptp6psW4R.jpg",
-    "/nGDZZdnXvLS4BV4ow0BnVcHn0R2.jpg",
     "/rMQmEuyB61zB50n5L4KvZwos3cl.jpg",
-    "/7BtTf5BuxjLN3QVie6lsMjksWEm.jpg"
+    "/7BtTf5BuxjLN3QVie6lsMjksWEm.jpg",
+    "/oxN4j14qZduetkvN0PHhJWjGdn.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Rajinikanth",
     "Govinda"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    3,
+    6
    ]
   },
   "sadak-1991": {
@@ -217,6 +266,9 @@
     "Sanjay Dutt",
     "Pooja Bhatt",
     "Deepak Tijori"
+   ],
+   "p": [
+    2
    ]
   },
   "saudagar-1991": {
@@ -230,6 +282,11 @@
     "Dilip Kumar",
     "Raaj Kumar",
     "Vivek Mushran"
+   ],
+   "p": [
+    4,
+    2,
+    2
    ]
   },
   "beta-1992": {
@@ -241,18 +298,23 @@
     "Anil Kapoor",
     "Madhuri Dixit",
     "Aruna Irani"
+   ],
+   "p": [
+    2
    ]
   },
   "deewana-1992": {
    "tmdb": 45001,
    "b": [
-    "/8OFoHybzT7DbXkP1RmcuCjIHDZa.jpg",
     "/hQsqIWqJ8XwYErQOzSSPjNMKT7p.jpg"
    ],
    "c": [
     "Rishi Kapoor",
     "Shah Rukh Khan",
     "Divya Bharti"
+   ],
+   "p": [
+    2
    ]
   },
   "jo-jeeta-wohi-sikandar-1992": {
@@ -265,6 +327,10 @@
     "Aamir Khan",
     "Mamik Singh",
     "Ayesha Jhulka"
+   ],
+   "p": [
+    2,
+    3
    ]
   },
   "khiladi-1992": {
@@ -276,32 +342,33 @@
     "Akshay Kumar",
     "Ayesha Jhulka",
     "Deepak Tijori"
+   ],
+   "p": [
+    4
    ]
   },
   "raju-ban-gaya-gentleman-1992": {
    "tmdb": 45003,
-   "b": [
-    "/rWfjVkZoVBTJNM9EYenkGhZIT7.jpg",
-    "/qj0YPOK7vzkhBBdnnJiGT7xPYWF.jpg",
-    "/86tTfcG5xXd0aM0sdIdxWbOnjaT.jpg",
-    "/pvO6ngwDdOatk7HxSgDgmaYRmVd.jpg"
-   ],
+   "b": [],
    "c": [
     "Shah Rukh Khan",
     "Juhi Chawla Mehta",
     "Amrita Singh"
-   ]
+   ],
+   "p": []
   },
   "baazigar-1993": {
    "tmdb": 19657,
    "b": [
-    "/lPUrfzWb7icGC6X1z0AKnYRtHGu.jpg",
-    "/epu7y4RlGzku0Y9BFmnYrlotTLX.jpg"
+    "/lPUrfzWb7icGC6X1z0AKnYRtHGu.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Kajol",
     "Shilpa Shetty Kundra"
+   ],
+   "p": [
+    2
    ]
   },
   "darr-1993": {
@@ -309,27 +376,28 @@
    "b": [
     "/zOaTpg8Q91GNTfy3qt3PjxEM0uQ.jpg",
     "/fdGewDtvAMlA0jKzPFGV0QhSalV.jpg",
-    "/lF0VYQj0iU98Api8aEKZ1yLSoNF.jpg",
-    "/sEtfjjU0ChOg8plh3AeTReljvhp.jpg",
-    "/p9YIUE3HapcpeRYCVpctR9niT7E.jpg"
+    "/lF0VYQj0iU98Api8aEKZ1yLSoNF.jpg"
    ],
    "c": [
     "Sunny Deol",
     "Juhi Chawla Mehta",
     "Shah Rukh Khan"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "khalnayak-1993": {
    "tmdb": 32295,
-   "b": [
-    "/1t7cw6mrDHGPxrIB3o5VsunOLsR.jpg",
-    "/3KNVcmyOyOZeWTCVgW0LDCwP5na.jpg"
-   ],
+   "b": [],
    "c": [
     "Sanjay Dutt",
     "Madhuri Dixit",
     "Jackie Shroff"
-   ]
+   ],
+   "p": []
   },
   "damini-1993": {
    "tmdb": 138934,
@@ -340,18 +408,23 @@
     "Meenakshi Sheshadri",
     "Sunny Deol",
     "Rishi Kapoor"
+   ],
+   "p": [
+    2
    ]
   },
   "aankhen-1993": {
    "tmdb": 96147,
    "b": [
-    "/xLaGDBuiWgZ9grp69NbVISEDsXn.jpg",
     "/fZjzwhQ2u0m6sDQMwTB9PBGl4If.jpg"
    ],
    "c": [
     "Govinda",
     "Chunky Panday",
     "Shilpa Shirodkar"
+   ],
+   "p": [
+    8
    ]
   },
   "hum-hain-rahi-pyar-ke-1993": {
@@ -364,6 +437,10 @@
     "Aamir Khan",
     "Juhi Chawla Mehta",
     "Master Sharokh"
+   ],
+   "p": [
+    2,
+    5
    ]
   },
   "hum-aapke-hain-koun-1994": {
@@ -371,14 +448,21 @@
    "b": [
     "/gdBBX87B07equiE3UHfyx88Ep3w.jpg",
     "/hZB1ke21feNJ7yJRGiyVlnanvin.jpg",
-    "/xAhWwEXvJIPNSchwK8xBycp0DLW.jpg",
     "/ogpo5UVodDfYRZ0Ulg5pw2MqIl2.jpg",
-    "/oSCXsGVJMAOTtximNG2Y0m9AJZV.jpg"
+    "/oSCXsGVJMAOTtximNG2Y0m9AJZV.jpg",
+    "/smsgkm1nsonM7HS5CScbRphjkWK.jpg"
    ],
    "c": [
     "Salman Khan",
     "Madhuri Dixit",
     "Mohnish Behl"
+   ],
+   "p": [
+    2,
+    4,
+    9,
+    2,
+    2
    ]
   },
   "andaz-apna-apna-1994": {
@@ -388,12 +472,19 @@
     "/8YboYnoujBeWv4Galqnb7I0h9jf.jpg",
     "/dBwLj7vFPdujCxf0CdAhwpfBIk1.jpg",
     "/m5pYXU6RGE4PHjcy17YVVQiu3Ys.jpg",
-    "/u4DeNdbNOJWOiTlCPu7S3g6jtix.jpg"
+    "/w4ha9vYIS0MKkVL7fx7kARUTzhX.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Salman Khan",
     "Raveena Tandon"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    5,
+    2
    ]
   },
   "1942-a-love-story-1994": {
@@ -405,6 +496,9 @@
     "Anil Kapoor",
     "Manisha Koirala",
     "Jackie Shroff"
+   ],
+   "p": [
+    2
    ]
   },
   "mohra-1994": {
@@ -416,29 +510,30 @@
     "Akshay Kumar",
     "Suniel Shetty",
     "Raveena Tandon"
+   ],
+   "p": [
+    2
    ]
   },
   "main-khiladi-tu-anari-1994": {
    "tmdb": 46403,
-   "b": [
-    "/20xLKFRodYKx0KV6ZCtykvMEAJ0.jpg"
-   ],
+   "b": [],
    "c": [
     "Akshay Kumar",
     "Saif Ali Khan",
     "Shilpa Shetty Kundra"
-   ]
+   ],
+   "p": []
   },
   "krantiveer-1994": {
    "tmdb": 143980,
-   "b": [
-    "/qp9f05lAf96VtuxPe3O0WDjsBbT.jpg"
-   ],
+   "b": [],
    "c": [
     "Nana Patekar",
     "Dimple Kapadia",
     "Atul Agnihotri"
-   ]
+   ],
+   "p": []
   },
   "yeh-dillagi-1994": {
    "tmdb": 161447,
@@ -450,33 +545,46 @@
     "Akshay Kumar",
     "Kajol",
     "Saif Ali Khan"
+   ],
+   "p": [
+    3,
+    3
    ]
   },
   "dilwale-1994": {
    "tmdb": 159164,
    "b": [
-    "/hZXTZ2jNLStwv4JcpWiKvlUomm4.jpg",
-    "/gpfRDK24R85A7wKSNIx8lBSlsGE.jpg"
+    "/hZXTZ2jNLStwv4JcpWiKvlUomm4.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Suniel Shetty",
     "Raveena Tandon"
+   ],
+   "p": [
+    1
    ]
   },
   "dilwale-dulhania-le-jayenge-1995": {
    "tmdb": 19404,
    "b": [
-    "/90ez6ArvpO8bvpyIngBuwXOqJm5.jpg",
     "/84beTJf26mfhoasUlKSOiNSutyS.jpg",
     "/jHCfGKq7OlLuRYWVUsydg7YiU9u.jpg",
     "/aMAt84k2NxRZLwu4oybeD77xpDh.jpg",
-    "/5hNcsnMkwU2LknLoru73c76el3z.jpg"
+    "/5hNcsnMkwU2LknLoru73c76el3z.jpg",
+    "/fWhVy9ail1qH13CqqpWRH8wCEku.jpg"
    ],
    "c": [
     "Kajol",
     "Shah Rukh Khan",
     "Amrish Puri"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    2,
+    2
    ]
   },
   "karan-arjun-1995": {
@@ -490,14 +598,16 @@
     "Shah Rukh Khan",
     "Salman Khan",
     "Rakhee Gulzar"
+   ],
+   "p": [
+    3,
+    2,
+    2
    ]
   },
   "rangeela-1995": {
    "tmdb": 21570,
    "b": [
-    "/jx8FRwzpSxpPPoExmtwFChvCTnF.jpg",
-    "/na4Wmp6FBtA0ZM55daq2c7RzILp.jpg",
-    "/nplD76DJBqIlKLHaW9upASB6BeF.jpg",
     "/fd3aBqqVVccXUZfxcPRqdeN4x2I.jpg",
     "/m49olFoRJOG7jdWPziRNADJUiKu.jpg"
    ],
@@ -505,21 +615,32 @@
     "Urmila Matondkar",
     "Aamir Khan",
     "Jackie Shroff"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "coolie-no-1-1995": {
    "tmdb": 63345,
    "b": [
-    "/1atGn0u8OJAuWOxTO1gX5oIBxMM.jpg",
     "/k4pW8mTuQq8mdpOliiijubwX5zi.jpg",
     "/x2ubSRREb9tBfaAmxt6x9B79Z29.jpg",
     "/3YmPCYVVgLogf78q3IYB2tctUiw.jpg",
-    "/aM9JUyl7RiYaHoRsl4SB33CFfCX.jpg"
+    "/aM9JUyl7RiYaHoRsl4SB33CFfCX.jpg",
+    "/pc5gJFPJ3xwMeARTcz9ad6ylu4D.jpg"
    ],
    "c": [
     "Govinda",
     "Karisma Kapoor",
     "Kader Khan"
+   ],
+   "p": [
+    5,
+    2,
+    3,
+    2,
+    2
    ]
   },
   "akele-hum-akele-tum-1995": {
@@ -532,6 +653,10 @@
     "Aamir Khan",
     "Manisha Koirala",
     "Tanvi Azmi"
+   ],
+   "p": [
+    6,
+    2
    ]
   },
   "raja-hindustani-1996": {
@@ -543,32 +668,37 @@
     "Aamir Khan",
     "Karisma Kapoor",
     "Johny Lever"
+   ],
+   "p": [
+    2
    ]
   },
   "jeet-1996": {
    "tmdb": 141613,
-   "b": [
-    "/5GTon2hxub294b2IeUfPRqI4rHz.jpg"
-   ],
+   "b": [],
    "c": [
     "Sunny Deol",
     "Salman Khan",
     "Karisma Kapoor"
-   ]
+   ],
+   "p": []
   },
   "dil-to-pagal-hai-1997": {
    "tmdb": 13986,
    "b": [
     "/2hzAcCYXTYP29NEmnYQHqL9ksiZ.jpg",
-    "/79HcuwKjHx79SUs8wcInaPGLHfK.jpg",
-    "/fMBomXXooxUd1EC1WgU3sszDl16.jpg",
-    "/k9y6XJB1gie3EbAGoBp83HPAKBC.jpg",
-    "/4qKSTgzmTdk4s4gymQ2UMhB50F0.jpg"
+    "/kBFadm0gJjPDxVxfkOkOGhYhjBW.jpg",
+    "/b4fLrfr4DxcdznBt0fDXPcGcahg.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Madhuri Dixit",
     "Karisma Kapoor"
+   ],
+   "p": [
+    3,
+    3,
+    2
    ]
   },
   "border-1997": {
@@ -581,28 +711,32 @@
     "Sunny Deol",
     "Jackie Shroff",
     "Suniel Shetty"
+   ],
+   "p": [
+    6,
+    3
    ]
   },
   "pardes-1997": {
    "tmdb": 25519,
    "b": [
     "/4gmPddjaeA5I5nERgud5xQne2DT.jpg",
-    "/dO5jKBfPIdfohd1wobpngfPzpTv.jpg",
-    "/7sWZujYtXVnuFnxK9AOBOTNcvGE.jpg",
-    "/rSqRIACqL7JBCH4emL1fElGzGMC.jpg"
+    "/dO5jKBfPIdfohd1wobpngfPzpTv.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Amrish Puri",
     "Mahima Chaudhry"
+   ],
+   "p": [
+    3,
+    2
    ]
   },
   "ishq-1997": {
    "tmdb": 29988,
    "b": [
     "/yu73EhsOvLHTDpsZ005QERw7EPp.jpg",
-    "/eTK29cG3zyyYbody2QLMRstIcLc.jpg",
-    "/3vJXHoIvJclzjGdraTJ5f4agsZi.jpg",
     "/fPzF4y8P4fMusFdjsuyHEXpvrya.jpg",
     "/xEhvVRPcRWWyOrlijQFMywQGmHb.jpg"
    ],
@@ -610,17 +744,25 @@
     "Ajay Devgn",
     "Aamir Khan",
     "Kajol"
+   ],
+   "p": [
+    4,
+    6,
+    5
    ]
   },
   "hero-no-1-1997": {
    "tmdb": 30613,
    "b": [
-    "/ciuacABTErf6XEzxHAOWEvFvaYm.jpg"
+    "/pSuwR6UQcIf2PQn6b5umyKsdf3Q.jpg"
    ],
    "c": [
     "Govinda",
     "Karisma Kapoor",
     "Kader Khan"
+   ],
+   "p": [
+    1
    ]
   },
   "judwaa-1997": {
@@ -632,6 +774,9 @@
     "Salman Khan",
     "Karisma Kapoor",
     "Rambha"
+   ],
+   "p": [
+    3
    ]
   },
   "yes-boss-1997": {
@@ -643,29 +788,33 @@
     "Shah Rukh Khan",
     "Juhi Chawla Mehta",
     "Aditya Pancholi"
+   ],
+   "p": [
+    2
    ]
   },
   "virasat-1997": {
    "tmdb": 166259,
-   "b": [
-    "/gYqIjjMezPW2Jtv0kA0pyR1BbPb.jpg"
-   ],
+   "b": [],
    "c": [
     "Anil Kapoor",
     "Tabu",
     "Amrish Puri"
-   ]
+   ],
+   "p": []
   },
   "judaai-1997": {
    "tmdb": 108368,
    "b": [
-    "/bl0aRfeNSl3zw03rWEVYqstBUKL.jpg",
-    "/6JfNg9lQ4ZOkeqLgZVacIaWyaJy.jpg"
+    "/bl0aRfeNSl3zw03rWEVYqstBUKL.jpg"
    ],
    "c": [
     "Anil Kapoor",
     "Sridevi",
     "Urmila Matondkar"
+   ],
+   "p": [
+    3
    ]
   },
   "gupt-1997": {
@@ -677,21 +826,31 @@
     "Bobby Deol",
     "Kajol",
     "Manisha Koirala"
+   ],
+   "p": [
+    2
    ]
   },
   "kuch-kuch-hota-hai-1998": {
    "tmdb": 11854,
    "b": [
     "/eiFf7KGC4VK60mVKA5K4KvB39X4.jpg",
-    "/eleVtFXIQVGQjVRcpDuof2K1pOS.jpg",
     "/sAUzK71jVuh0RVA516GWrRkwSSB.jpg",
     "/gKuvFZJFgI8STwDqDtFIT4OfA6Z.jpg",
-    "/pRQ2g6lvT3xhCVZ6mrcztoUtltg.jpg"
+    "/iQJZMLr5cdn7Al2Av4V1VEzPDoQ.jpg",
+    "/rnxQ3QhQXeIV1YLZPS1mDbHIVVI.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Kajol",
     "Rani Mukerji"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    2,
+    2
    ]
   },
   "dil-se-1998": {
@@ -701,12 +860,19 @@
     "/s0iwRzi184LQRmsqBPt7570wdJm.jpg",
     "/uxw4SO2LDOZmkM2pZelSr51wiCk.jpg",
     "/glRkQvc9apu8H9BcUmnt2RW8zWJ.jpg",
-    "/7DU6kI7Qx9PNdIz0YJuUYUOcgkH.jpg"
+    "/qP5JjtVlk8ZBakYvm61MiaJH2xb.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Manisha Koirala",
     "Preity Zinta"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "bade-miyan-chote-miyan-1998": {
@@ -718,18 +884,25 @@
     "Amitabh Bachchan",
     "Govinda",
     "Raveena Tandon"
+   ],
+   "p": [
+    3
    ]
   },
   "ghulam-1998": {
    "tmdb": 51216,
    "b": [
-    "/eJD6RzWXN4iHeVLOfIPphczQiw9.jpg",
-    "/1H5JULNvDvKqXM0XAF3ppjWSQ4o.jpg"
+    "/1H5JULNvDvKqXM0XAF3ppjWSQ4o.jpg",
+    "/eJD6RzWXN4iHeVLOfIPphczQiw9.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Rani Mukerji",
     "Rajit Kapoor"
+   ],
+   "p": [
+    1,
+    1
    ]
   },
   "satya-1998": {
@@ -737,29 +910,37 @@
    "b": [
     "/gIOiXxDYK559QSkQcrEplkLZlh4.jpg",
     "/oVx0FhUDayBBSVbuTbWxoLOVFAk.jpg",
-    "/j5vcJbJvdLDuH1IaDYeKBYE6w4B.jpg",
     "/cPERb3FLN7PgNl5b66zA5X9zw0D.jpg",
-    "/uBs5g54xDijyVT3XBcnXarmV221.jpg"
+    "/6GLweU97DXwGPk4UZUOCTmqtaD8.jpg",
+    "/lfokeUMZxPAsgp3tkPdBNlhLRnc.jpg"
    ],
    "c": [
     "J. D. Chakravarthi",
     "Manoj Bajpayee",
     "Urmila Matondkar"
+   ],
+   "p": [
+    2,
+    3,
+    2,
+    2,
+    2
    ]
   },
   "soldier-1998": {
    "tmdb": 54959,
    "b": [
     "/ev9RSoKn4BqOOMMY8GyEnZuUfoV.jpg",
-    "/lPMnt8CAyavCF4aGRH4H0ZS08kO.jpg",
-    "/jn5oqHeFGLlNniRSerXe8BGTZEu.jpg",
-    "/vpInNZYjERmoo2hnfkKWL6oDGZo.jpg",
-    "/3ePe3aXoMf4pR9Yor9xvjluWgar.jpg"
+    "/lPMnt8CAyavCF4aGRH4H0ZS08kO.jpg"
    ],
    "c": [
     "Bobby Deol",
     "Preity Zinta",
     "Sharat Saxena"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "pyaar-to-hona-hi-tha-1998": {
@@ -771,12 +952,14 @@
     "Ajay Devgn",
     "Kajol",
     "Kashmera Shah"
+   ],
+   "p": [
+    2
    ]
   },
   "duplicate-1998": {
    "tmdb": 159090,
    "b": [
-    "/619PncDFvqD46w6RkoW2nRhZxc7.jpg",
     "/AV5146O4dgFiMOykGQ0GtzguSf.jpg",
     "/zzHgme97deRU3zsOcrK4jrv5lYa.jpg",
     "/1rDonUss3EukoNt4qRDCsEGzY7K.jpg"
@@ -785,57 +968,61 @@
     "Shah Rukh Khan",
     "Juhi Chawla Mehta",
     "Sonali Bendre"
+   ],
+   "p": [
+    2,
+    2,
+    3
    ]
   },
   "pyaar-kiya-to-darna-kya-1998": {
    "tmdb": 45533,
-   "b": [
-    "/tUGgVcWvSJOG9xXnUkijhbpSNwS.jpg"
-   ],
+   "b": [],
    "c": [
     "Dharmendra",
     "Salman Khan",
     "Kajol"
-   ]
+   ],
+   "p": []
   },
   "china-gate-1998": {
    "tmdb": 103048,
-   "b": [
-    "/kyZ3gfWFRYo1h0OLXRe9eQof0OD.jpg"
-   ],
+   "b": [],
    "c": [
     "Om Puri",
     "Naseeruddin Shah",
     "Danny Denzongpa"
-   ]
+   ],
+   "p": []
   },
   "hum-dil-de-chuke-sanam-1999": {
    "tmdb": 5319,
    "b": [
-    "/7m448YN6uk5fin60mAogtLTY6qG.jpg",
     "/30mTEjpRNJq1ZzzIS2y5dCKQd3J.jpg",
-    "/wEOnz2zzrc8XP3mXs6Ud64EuTWu.jpg",
-    "/8GzMSV5ABIfngiCXWjBeTomU8R1.jpg"
+    "/wEOnz2zzrc8XP3mXs6Ud64EuTWu.jpg"
    ],
    "c": [
     "Aishwarya Rai Bachchan",
     "Ajay Devgn",
     "Salman Khan"
+   ],
+   "p": [
+    2,
+    3
    ]
   },
   "taal-1999": {
    "tmdb": 20929,
    "b": [
-    "/amHXl0gpzMyYdUxpvHXEhKyOW3m.jpg",
-    "/jxWEfYv2luUAO3aIeCn3ZKXgy1y.jpg",
-    "/cA0OSV1zf94Oh4ayKLFWOzDYKDD.jpg",
-    "/iBmdCDUObW3N8MFAKPbHrftzIcz.jpg",
-    "/gXZ1flC2CI598ly4GapafvQRVK5.jpg"
+    "/iBmdCDUObW3N8MFAKPbHrftzIcz.jpg"
    ],
    "c": [
     "Aishwarya Rai Bachchan",
     "Anil Kapoor",
     "Akshaye Khanna"
+   ],
+   "p": [
+    2
    ]
   },
   "hum-saath-saath-hain-1999": {
@@ -851,55 +1038,64 @@
     "Mohnish Behl",
     "Salman Khan",
     "Saif Ali Khan"
+   ],
+   "p": [
+    2,
+    4,
+    16,
+    4,
+    3
    ]
   },
   "sarfarosh-1999": {
    "tmdb": 31524,
    "b": [
-    "/zQwmXzP0isT4qAKVu47X4HrSecA.jpg",
     "/dtgDPS4qoW7jWQ3sgqFQLEQSwta.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Naseeruddin Shah",
     "Sonali Bendre"
+   ],
+   "p": [
+    5
    ]
   },
   "biwi-no-1-1999": {
    "tmdb": 161226,
-   "b": [
-    "/jY9fTpIRIOi8DXs9sDHQpllWx3r.jpg"
-   ],
+   "b": [],
    "c": [
     "Salman Khan",
     "Anil Kapoor",
     "Karisma Kapoor"
-   ]
+   ],
+   "p": []
   },
   "baadshah-1999": {
    "tmdb": 41902,
    "b": [
     "/1Q8LkbawngAe81MkpIfUDTUUUvy.jpg",
-    "/d5e8wSbYMbJ32mNStPe5pnISdsn.jpg",
-    "/eTgCP1hXKx2shSHMYHtvvMmgSa6.jpg",
     "/bn8JqgZLcZNDwxXUXMfk4PkuGnQ.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Twinkle Khanna",
     "Rakhee Gulzar"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "haseena-maan-jaayegi-1999": {
    "tmdb": 30321,
-   "b": [
-    "/cZzuz3nbwh2126L0mFtngLNrNKd.jpg"
-   ],
+   "b": [],
    "c": [
     "Govinda",
     "Sanjay Dutt",
     "Karisma Kapoor"
-   ]
+   ],
+   "p": []
   },
   "mann-1999": {
    "tmdb": 159664,
@@ -910,6 +1106,9 @@
     "Aamir Khan",
     "Manisha Koirala",
     "Sharmila Tagore"
+   ],
+   "p": [
+    2
    ]
   },
   "vaastav-1999": {
@@ -921,45 +1120,55 @@
     "Sanjay Dutt",
     "Namrata Shirodkar",
     "Deepak Tijori"
+   ],
+   "p": [
+    2
    ]
   },
   "hum-aapke-dil-mein-rehte-hain-1999": {
    "tmdb": 52860,
-   "b": [
-    "/pCLC8KTruIod4TwkA4NQc5rvmEm.jpg"
-   ],
+   "b": [],
    "c": [
     "Anil Kapoor",
     "Kajol",
     "Anupam Kher"
-   ]
+   ],
+   "p": []
   },
   "sirf-tum-1999": {
    "tmdb": 166013,
    "b": [
-    "/v5n8DrD1nVxXaWCpBGu9K9ZaNlC.jpg",
-    "/oRWTfaJycizw401JnUKjIJkNCNk.jpg",
-    "/6XKe5vSIHytn06ZBR0CGNgSf9qj.jpg"
+    "/oRWTfaJycizw401JnUKjIJkNCNk.jpg"
    ],
    "c": [
     "Sanjay Kapoor",
     "Priya Gill",
     "Sushmita Sen"
+   ],
+   "p": [
+    2
    ]
   },
   "kaho-naa-pyaar-hai-2000": {
    "tmdb": 16987,
    "b": [
     "/cdhSX4PHnE3WEQsqlOt7qciaApV.jpg",
-    "/vPupzTsgySlCmWHBldoxgw5gKl0.jpg",
-    "/eEwbtPCIbtRZlSPCD881XixOJ7X.jpg",
-    "/u215AQMZQnizXT6KUN2IrB4zGNC.jpg",
-    "/8O6StuWhKRBrPlxWd1CwCn4CXCw.jpg"
+    "/dMYZJwzksHtJ17ov0Fg9HTaZl32.jpg",
+    "/5z73JXQjIR2DnScN6bLRNRMsojr.jpg",
+    "/i3EKXOnHd7Nv46SIKUjjPxW9F4P.jpg",
+    "/kL6SEXF2Xy5VaIj3cChbTo8AKG1.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Ameesha Patel",
     "Anupam Kher"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "mohabbatein-2000": {
@@ -968,13 +1177,20 @@
     "/niOqGpLXfJJOSzJy23oyvymY2vD.jpg",
     "/s9lYaXpKVcV6NC30tmB9ecDDoy7.jpg",
     "/s3IfP462ibiQkfU767D4YcMbKTt.jpg",
-    "/mz4t3Z1N8bpx63di0cy6hYliKz4.jpg",
-    "/oRJsDlrdrwS4UMfD5IkpYgd9FeG.jpg"
+    "/oRJsDlrdrwS4UMfD5IkpYgd9FeG.jpg",
+    "/gPHaYVL4zI7Peq3IwT93aa28y0O.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Shah Rukh Khan",
     "Uday Chopra"
+   ],
+   "p": [
+    2,
+    3,
+    4,
+    2,
+    3
    ]
   },
   "hera-pheri-2000": {
@@ -983,25 +1199,32 @@
     "/MXad5zDaqoV5rdHljOfxPvhit5.jpg",
     "/mIisDBJVAsugwReRoeAuWIDnc9S.jpg",
     "/AkfqKaD1KqfIqytxLvWlyKJRlEi.jpg",
-    "/6eDG0P80qXruGUUCVUxdqHmrLrm.jpg",
     "/dUGy2KcA4INhKQ3pRDbChIpWmgk.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Suniel Shetty",
     "Paresh Rawal"
+   ],
+   "p": [
+    3,
+    3,
+    3,
+    3
    ]
   },
   "josh-2000": {
    "tmdb": 131940,
    "b": [
-    "/moKRFO2pjDfMjEYDiS2QBqItWEL.jpg",
     "/5rzhWexgYVbGH4GcZcVCT4raArZ.jpg"
    ],
    "c": [
     "Chandrachur Singh",
     "Aishwarya Rai Bachchan",
     "Shah Rukh Khan"
+   ],
+   "p": [
+    4
    ]
   },
   "fiza-2000": {
@@ -1013,6 +1236,9 @@
     "Hrithik Roshan",
     "Karisma Kapoor",
     "Jaya Bachchan"
+   ],
+   "p": [
+    1
    ]
   },
   "kya-kehna-2000": {
@@ -1024,6 +1250,9 @@
     "Preity Zinta",
     "Saif Ali Khan",
     "Chandrachur Singh"
+   ],
+   "p": [
+    2
    ]
   },
   "phir-bhi-dil-hai-hindustani-2000": {
@@ -1035,6 +1264,9 @@
     "Shah Rukh Khan",
     "Juhi Chawla Mehta",
     "Johny Lever"
+   ],
+   "p": [
+    6
    ]
   },
   "mission-kashmir-2000": {
@@ -1047,6 +1279,10 @@
     "Sanjay Dutt",
     "Hrithik Roshan",
     "Preity Zinta"
+   ],
+   "p": [
+    2,
+    3
    ]
   },
   "kabhi-khushi-kabhie-gham-2001": {
@@ -1054,14 +1290,21 @@
    "b": [
     "/42vFebJ0VRnwdemaUOIr7c6Tjo1.jpg",
     "/fBfKjZ3xPQ9dgpd8XOcVtOLt17s.jpg",
-    "/sPMBiyjTco4JdKojlfGIz5Wd0jC.jpg",
     "/9u2sNT5m7I9vrR4y6HI1MulXRJ2.jpg",
-    "/sgDzryFVud6jn3veSlzGAzv4TsF.jpg"
+    "/sgDzryFVud6jn3veSlzGAzv4TsF.jpg",
+    "/d3OFJUEgWbqN4oARbNhhHSxmuAS.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Shah Rukh Khan",
     "Hrithik Roshan"
+   ],
+   "p": [
+    2,
+    6,
+    6,
+    11,
+    3
    ]
   },
   "lagaan-2001": {
@@ -1077,6 +1320,13 @@
     "Aamir Khan",
     "Gracy Singh",
     "Rachel Shelley"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    11,
+    2
    ]
   },
   "dil-chahta-hai-2001": {
@@ -1089,6 +1339,10 @@
     "Aamir Khan",
     "Akshaye Khanna",
     "Saif Ali Khan"
+   ],
+   "p": [
+    3,
+    3
    ]
   },
   "gadar-ek-prem-katha-2001": {
@@ -1102,6 +1356,11 @@
     "Sunny Deol",
     "Ameesha Patel",
     "Amrish Puri"
+   ],
+   "p": [
+    6,
+    2,
+    4
    ]
   },
   "ajnabee-2001": {
@@ -1113,6 +1372,9 @@
     "Bobby Deol",
     "Akshay Kumar",
     "Kareena Kapoor Khan"
+   ],
+   "p": [
+    2
    ]
   },
   "mujhe-kucch-kehna-hai-2001": {
@@ -1124,6 +1386,9 @@
     "Kareena Kapoor Khan",
     "Tusshar Kapoor",
     "Amrish Puri"
+   ],
+   "p": [
+    2
    ]
   },
   "asoka-2001": {
@@ -1132,13 +1397,18 @@
     "/jyGiG4wcr0BHpqIXiep5MRCQ7Kz.jpg",
     "/69sIXdPy87D6C897xXSxtdkR7yO.jpg",
     "/nQmno5jIfweGxBRZWXyWYwcKlWD.jpg",
-    "/nGjYFvCSVjrRG7DTHgQekETykFb.jpg",
-    "/1A7Rm6PIjsDfJKx5oOv2JjmcFSL.jpg"
+    "/nGjYFvCSVjrRG7DTHgQekETykFb.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Ajith Kumar",
     "Kareena Kapoor Khan"
+   ],
+   "p": [
+    2,
+    2,
+    6,
+    2
    ]
   },
   "devdas-2002": {
@@ -1146,14 +1416,21 @@
    "b": [
     "/iYawbkoQmHCdnyR5bVB9XBQS90j.jpg",
     "/aqIOQ5UrEGgRTq35BNbwgy7MIU2.jpg",
-    "/dqEooU9jIOlO3K6L4M0KKoj3lPQ.jpg",
-    "/3xTZOsTa08suThnp3HjgNojJdt.jpg",
-    "/r9PUps8E2viWucvhc6qbQVzXR6H.jpg"
+    "/rO9l5B2SAwcl13ZPC2O1dXGXwIL.jpg",
+    "/o751QgHHcO97If8EDEKyaEpgcVy.jpg",
+    "/ctEcxtk1ZJqmLap26ToJNIgheoP.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Aishwarya Rai Bachchan",
     "Madhuri Dixit"
+   ],
+   "p": [
+    2,
+    3,
+    2,
+    2,
+    2
    ]
   },
   "company-2002": {
@@ -1165,6 +1442,9 @@
     "Ajay Devgn",
     "Vivek Oberoi",
     "Mohanlal"
+   ],
+   "p": [
+    4
    ]
   },
   "humraaz-2002": {
@@ -1176,63 +1456,81 @@
     "Bobby Deol",
     "Akshaye Khanna",
     "Ameesha Patel"
+   ],
+   "p": [
+    3
    ]
   },
   "saathiya-2002": {
    "tmdb": 20656,
    "b": [
-    "/4q43NFnDpUlLjw6TKpDxMyEIF3G.jpg",
     "/cEdXnqOiPKwlKwIKVDUCnYk4WGt.jpg"
    ],
    "c": [
     "Vivek Oberoi",
     "Rani Mukerji",
     "Tanuja Samarth"
+   ],
+   "p": [
+    2
    ]
   },
   "koi-mil-gaya-2003": {
    "tmdb": 25516,
    "b": [
-    "/ytQ9bT5TuDbSIXgmOC1wy49dkpM.jpg",
-    "/4x1YABonZKPGIUdheXpmJv2miGd.jpg",
-    "/yS0WEQpL1RLgguvgj0PiRqSkISj.jpg",
-    "/raQxX8kw5lCOg6fmuE1VXHRbqxB.jpg",
-    "/75dB3JVo6TX27f9yDtwustdJMS0.jpg"
+    "/yS0WEQpL1RLgguvgj0PiRqSkISj.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Preity Zinta",
     "Rekha"
+   ],
+   "p": [
+    2
    ]
   },
   "kal-ho-naa-ho-2003": {
    "tmdb": 4254,
    "b": [
     "/ki5i4vy1mjnEB7u8Azhi8mQxlKA.jpg",
-    "/ebeXyvKt71teFUiqQ1f0Qi2pQio.jpg",
     "/2jwNSzZilFIlmA0AMjpKXVGL8RC.jpg",
     "/8VDStkDrSAdR4grFHBEzyBjJUhP.jpg",
-    "/b85OIEl6DE9z40Bo4QHGP7vxPRD.jpg"
+    "/1RbBMYsEkF4rk3pE6iCkJoAjTmk.jpg",
+    "/z0hXYfEOn0DXTIy7cBStxGdnNcR.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Preity Zinta",
     "Saif Ali Khan"
+   ],
+   "p": [
+    3,
+    7,
+    3,
+    2,
+    2
    ]
   },
   "munna-bhai-m-b-b-s-2003": {
    "tmdb": 19625,
    "b": [
     "/smaFFzbd1flJKUqDI2ylljQ8Pki.jpg",
-    "/f6cj0BBqc2Nt8Iak4wiJXmCtGnv.jpg",
-    "/dvrd68zxGVlyCBj6a3mQdivf5IO.jpg",
     "/zTKy4v6ZqGc6yaL1Vm3NaOfKkTE.jpg",
-    "/df0xzs315VqBXhfQgFmxRwymNKL.jpg"
+    "/df0xzs315VqBXhfQgFmxRwymNKL.jpg",
+    "/dp3QzOhVhDF9vb9iyMuriFiaM7P.jpg",
+    "/idIDE4wj4UGhog7cbNsvFH6B8F4.jpg"
    ],
    "c": [
     "Sanjay Dutt",
     "Arshad Warsi",
     "Boman Irani"
+   ],
+   "p": [
+    2,
+    4,
+    5,
+    2,
+    2
    ]
   },
   "chalte-chalte-2003": {
@@ -1240,14 +1538,21 @@
    "b": [
     "/to8rqdubR3IUCotrIz2xirwmgAb.jpg",
     "/vJacy8NSrU33kZzn1Vc5KTjZx6X.jpg",
-    "/kwIhh8LzTHBFHZd4U70iPkTNdri.jpg",
     "/8emp0Y55hQ0Zkbq8YSMvZ0ncNe5.jpg",
-    "/jiNxaIRbZ2RhgxQ4KTCAzIECIOJ.jpg"
+    "/jiNxaIRbZ2RhgxQ4KTCAzIECIOJ.jpg",
+    "/A7po7XHzXp9DTTcOLE499ZFy8ZG.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Rani Mukerji",
     "Jas Arora"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "hungama-2003": {
@@ -1262,127 +1567,168 @@
     "Akshaye Khanna",
     "Aftab Shivdasani",
     "Rimi Sen"
+   ],
+   "p": [
+    3,
+    5,
+    5,
+    5
    ]
   },
   "tere-naam-2003": {
    "tmdb": 56969,
    "b": [
-    "/gVZJoulxZqNfSgCUwGGoQx1BB3q.jpg",
     "/1abXEgtVEOcGJBmv8JhUVE31aGv.jpg"
    ],
    "c": [
     "Salman Khan",
     "Bhumika Chawla",
     "Sachin Khedekar"
+   ],
+   "p": [
+    2
    ]
   },
   "kuch-naa-kaho-2003": {
    "tmdb": 48923,
    "b": [
     "/gQpwrHblINKkh9Hq8ZidrLrkDHd.jpg",
-    "/kbNOE9kUFCxYkmC9quHQN3Zfzs3.jpg",
-    "/kDqUaWljSJPFRQr75TdyqDpIeeP.jpg"
+    "/kbNOE9kUFCxYkmC9quHQN3Zfzs3.jpg"
    ],
    "c": [
     "Aishwarya Rai Bachchan",
     "Abhishek Bachchan",
     "Satish Shah"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "main-hoon-na-2004": {
    "tmdb": 14134,
    "b": [
-    "/v9WuP3V5eeJudaqoDE870HEuYSk.jpg",
-    "/uekA0GPtfIfmsh3iZWmfgOaGVoU.jpg",
-    "/fej9m3yRrUZJUVyGucfDhHn2oGW.jpg",
     "/7GvADi3BBj2VFsm3u734z6mr6ks.jpg",
-    "/zBZJ7XKUrqh6sVflxVCZ46iqm3l.jpg"
+    "/re9G3ABlJAmvf5JgJO8EPNIYps1.jpg",
+    "/duG2O5g5Iz4qT1TpYALMFk4mBF2.jpg",
+    "/8HMF3PGsXUYRk2G0igNS6O8JXTY.jpg",
+    "/xKuxFZoYP50gl9A5ibh32lxk8qc.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Sushmita Sen",
     "Suniel Shetty"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    2,
+    2
    ]
   },
   "veer-zaara-2004": {
    "tmdb": 4251,
    "b": [
-    "/h6o60MNModPP9oISucVQcPfJyH9.jpg",
-    "/lJhFmVcLTy2i4gRfw9XtcuGYozM.jpg",
-    "/kStfrp6Q4sUsz4q2IktDGMqDZ8j.jpg",
     "/tID8mHaMGDwh9sNydvSo3U1fdxb.jpg",
-    "/emjsLzI7WwCfcEFty4yvA3Bm5AA.jpg"
+    "/emjsLzI7WwCfcEFty4yvA3Bm5AA.jpg",
+    "/h2X2TdpRkv9DHimVuFlaK2P1sKP.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Preity Zinta",
     "Rani Mukerji"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "dhoom-2004": {
    "tmdb": 17478,
    "b": [
     "/7XkAU2MTHV1ifbINbcSS3P1mwG2.jpg",
-    "/vLEMCjWpmogmixV4lJ3eZmbVnO7.jpg",
-    "/3DPoiUv9ESsKj8Fc2kh6QHtGNsP.jpg",
-    "/vmnpuUj68S1YrJRdaJLSUZXu3rY.jpg",
-    "/wUKg3DCVPs5Pj3Ehjt5ZRNEEONA.jpg"
+    "/wUKg3DCVPs5Pj3Ehjt5ZRNEEONA.jpg",
+    "/r1afn6nkvPC8ly6s87S9NwlVrRV.jpg",
+    "/cbID12M7byXf8bxB5kTw0hoO2yq.jpg"
    ],
    "c": [
     "John Abraham",
     "Abhishek Bachchan",
     "Esha Deol"
+   ],
+   "p": [
+    3,
+    2,
+    2,
+    2
    ]
   },
   "hum-tum-2004": {
    "tmdb": 4253,
    "b": [
-    "/71Pw2W2IfBOT5wOBRACfCJtm9XS.jpg",
-    "/fGxaC8xYB8xc33sGGzZfFM3nPq2.jpg"
+    "/fGxaC8xYB8xc33sGGzZfFM3nPq2.jpg",
+    "/71Pw2W2IfBOT5wOBRACfCJtm9XS.jpg"
    ],
    "c": [
     "Rani Mukerji",
     "Saif Ali Khan",
     "Kirron Kher"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "swades-2004": {
    "tmdb": 15774,
    "b": [
     "/AmRfsOyEXpVhnaYXZMoDlZd9Siq.jpg",
-    "/jwporqXE4NRyROq7Q94KEtiSITE.jpg",
     "/j1s2SI6XIlexCcPSgotBV3T2bKB.jpg",
-    "/iSZGBCJ0OkbhK21jjGdISAIzZkM.jpg",
-    "/dHSDy0QGPeU1EE0oa5FjBAFCnAs.jpg"
+    "/dHSDy0QGPeU1EE0oa5FjBAFCnAs.jpg",
+    "/eanQ267Fx3Gvxhl3K0LR3GTohuN.jpg",
+    "/gT8S2vuNWuynVErMsojbWUsz0Cp.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Gayatri Joshi",
     "Kishori Ballal"
+   ],
+   "p": [
+    3,
+    2,
+    5,
+    2,
+    2
    ]
   },
   "mujhse-shaadi-karogi-2004": {
    "tmdb": 20495,
    "b": [
-    "/h0ihknzGbE42QEk9ujUTMebFnDT.jpg",
     "/6LdzkEebqf9ElxFCAIUWzPuBW7g.jpg"
    ],
    "c": [
     "Salman Khan",
     "Priyanka Chopra Jonas",
     "Akshay Kumar"
+   ],
+   "p": [
+    4
    ]
   },
   "murder-2004": {
    "tmdb": 20534,
    "b": [
-    "/evcMcI8aNfU6Q5S3j5tHOP12Oek.jpg",
     "/zQwr1jezPpKkXE5uIqrzcVIjOH0.jpg"
    ],
    "c": [
     "Mallika Sherawat",
     "Emraan Hashmi",
     "Ashmit Patel"
+   ],
+   "p": [
+    2
    ]
   },
   "khakee-2004": {
@@ -1391,77 +1737,92 @@
     "/lbqlG7AmXjBW10f0ESj1oUrz1s7.jpg",
     "/xpCVaxnPhDZMTHrwLHksrO5FH1I.jpg",
     "/xkM4GxiLEal0iwTVoeBoaxnN1UT.jpg",
-    "/jxUA6hmK0uct0oOo5RBlWPFakr3.jpg",
-    "/9L2kIfL4dbsV6qdAulvrYtSKVXf.jpg"
+    "/9L2kIfL4dbsV6qdAulvrYtSKVXf.jpg",
+    "/gbqZRPVsYzH24bfEdD3hu7pZcvV.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Akshay Kumar",
     "Aishwarya Rai Bachchan"
+   ],
+   "p": [
+    3,
+    3,
+    3,
+    6,
+    3
    ]
   },
   "aitraaz-2004": {
    "tmdb": 22315,
    "b": [
     "/5qtWJ3qvxh2NZJ7Hph5Eg3E4DDg.jpg",
-    "/ApSuMM4dLcrc4cOiIzqf2KcPEyZ.jpg",
-    "/ietY8pVym0TOYsfdUs6BScQOcZn.jpg",
     "/yIjjedNVXf6FZizsHEvNRk4jRxa.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Kareena Kapoor Khan",
     "Priyanka Chopra Jonas"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "lakshya-2004": {
    "tmdb": 21175,
    "b": [
-    "/99J3jwjhmgyQdrnPnm1M2EiqRed.jpg",
-    "/aZKwuSGbiKhAOxGj2d0t2jtyChv.jpg",
-    "/fQfODknc07ro4uAYWurQIU3D4WU.jpg",
-    "/cSr3levpuGvqGktnbXnLE8f6OTt.jpg"
+    "/fQfODknc07ro4uAYWurQIU3D4WU.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Preity Zinta",
     "Amitabh Bachchan"
+   ],
+   "p": [
+    6
    ]
   },
   "black-2005": {
    "tmdb": 31977,
    "b": [
-    "/x2EwZsBJY0NxQl64JeNXI0xPLgQ.jpg",
-    "/c8Jpcdk6ROqqy9CSv1j9PLehyXi.jpg"
+    "/x2EwZsBJY0NxQl64JeNXI0xPLgQ.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Rani Mukerji",
     "Ayesha Kapoor"
+   ],
+   "p": [
+    2
    ]
   },
   "bunty-aur-babli-2005": {
    "tmdb": 11763,
    "b": [
-    "/x4cppAZNpyXTasHCEZYdL9wORt7.jpg",
-    "/pLAbssdUg6z7jcty7YlaLRLN8HQ.jpg"
+    "/x4cppAZNpyXTasHCEZYdL9wORt7.jpg"
    ],
    "c": [
     "Abhishek Bachchan",
     "Rani Mukerji",
     "Amitabh Bachchan"
+   ],
+   "p": [
+    2
    ]
   },
   "salaam-namaste-2005": {
    "tmdb": 15084,
    "b": [
-    "/5gsUoTh54NLaEJEXv7eNRWgR7Cl.jpg",
-    "/u3HoITpypMPKI4KiTNpTBDpcUp3.jpg"
+    "/5gsUoTh54NLaEJEXv7eNRWgR7Cl.jpg"
    ],
    "c": [
     "Saif Ali Khan",
     "Preity Zinta",
     "Arshad Warsi"
+   ],
+   "p": [
+    2
    ]
   },
   "garam-masala-2005": {
@@ -1473,6 +1834,9 @@
     "Akshay Kumar",
     "John Abraham",
     "Paresh Rawal"
+   ],
+   "p": [
+    2
    ]
   },
   "sarkar-2005": {
@@ -1484,19 +1848,25 @@
     "Amitabh Bachchan",
     "Abhishek Bachchan",
     "Kay Kay Menon"
+   ],
+   "p": [
+    1
    ]
   },
   "parineeta-2005": {
    "tmdb": 20651,
    "b": [
     "/cAoYF7mQnYd9UFATCOnk62DAdbp.jpg",
-    "/x1xOEGcxrK336CQzp0omBY03p23.jpg",
-    "/onJ3ZAX36xtADi8LfDOtXLqaDDY.jpg"
+    "/x1xOEGcxrK336CQzp0omBY03p23.jpg"
    ],
    "c": [
     "Saif Ali Khan",
     "Vidya Balan",
     "Sanjay Dutt"
+   ],
+   "p": [
+    3,
+    2
    ]
   },
   "rang-de-basanti-2006": {
@@ -1509,6 +1879,10 @@
     "Aamir Khan",
     "Siddharth",
     "Kunal Kapoor"
+   ],
+   "p": [
+    5,
+    4
    ]
   },
   "lage-raho-munna-bhai-2006": {
@@ -1521,36 +1895,40 @@
     "Sanjay Dutt",
     "Arshad Warsi",
     "Vidya Balan"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "krrish-2006": {
    "tmdb": 32740,
    "b": [
-    "/9MX00JWNffiowgi8OCdStq5ZhrP.jpg",
-    "/7yD0xhcx600Ng2XBElVE4eN4bE7.jpg",
-    "/13KatnxrbqDGjFjfyYM919uCw7B.jpg",
-    "/hSMbz4hdfwsVQh4axOESppUmgzm.jpg",
-    "/gRt7GBgdaCwZIKUPJ5HkzG9qGBQ.jpg"
+    "/13KatnxrbqDGjFjfyYM919uCw7B.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Priyanka Chopra Jonas",
     "Rekha"
+   ],
+   "p": [
+    2
    ]
   },
   "dhoom-2-2006": {
    "tmdb": 14194,
    "b": [
-    "/5vWEcjru7dUIuTgMbwOVfuGMU60.jpg",
     "/1HYCHXwingCDWcPbE9NIi5keHqD.jpg",
-    "/1NFNJJVcQdFilLyBqINlD5ezjm.jpg",
-    "/aTCQUtCrf6B7JytM3BYfYvbwq4y.jpg",
-    "/1Eb7FuTJsHeBqYHaewDiuqpSG6J.jpg"
+    "/tXqr7kJmuoMPqXs6bMk9RhEfYfC.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Abhishek Bachchan",
     "Aishwarya Rai Bachchan"
+   ],
+   "p": [
+    5,
+    5
    ]
   },
   "don-2006": {
@@ -1563,6 +1941,10 @@
     "Shah Rukh Khan",
     "Priyanka Chopra Jonas",
     "Arjun Rampal"
+   ],
+   "p": [
+    2,
+    3
    ]
   },
   "phir-hera-pheri-2006": {
@@ -1576,6 +1958,11 @@
     "Akshay Kumar",
     "Suniel Shetty",
     "Paresh Rawal"
+   ],
+   "p": [
+    3,
+    3,
+    2
    ]
   },
   "omkara-2006": {
@@ -1583,14 +1970,21 @@
    "b": [
     "/teqDcEN4mWsi6Qdc4vMQFC2Fugv.jpg",
     "/yv9lTe4Ix6iBLojCVecl8g3hVWP.jpg",
-    "/gVqaE2zavYB45ivgBXM6DncKDBP.jpg",
     "/e47tddbWobpTnGMOYQjbaxbedEi.jpg",
-    "/zVYBFBQavzt55znAB5lDsjctOZz.jpg"
+    "/zVYBFBQavzt55znAB5lDsjctOZz.jpg",
+    "/136AwtojXZDRQcJt0JTVAEjstxp.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Kareena Kapoor Khan",
     "Saif Ali Khan"
+   ],
+   "p": [
+    4,
+    2,
+    2,
+    2,
+    4
    ]
   },
   "fanaa-2006": {
@@ -1598,14 +1992,21 @@
    "b": [
     "/3mGqULd5aY3JphLIqt3LTQ1fQ2D.jpg",
     "/AnSkRgjRoJCfgpMgdqQm7qW9ps2.jpg",
-    "/sUwbC3UW7n1uEKEZYZJY4Jo1K5x.jpg",
-    "/7qk4iBrgetf2sMKW9Pm9mRACHyW.jpg",
-    "/7KkqIwaz5HiKFHp5f13GsZox2te.jpg"
+    "/O8F6VQwkgs02Ag9oAGxX5XdU5i.jpg",
+    "/r0gZkk6h3eXGv8l7dCy1HrzQwmd.jpg",
+    "/rCpOGZQaiVeNzCVJHqR4gH6fKDz.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Kajol",
     "Rishi Kapoor"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "kabhi-alvida-naa-kehna-2006": {
@@ -1617,6 +2018,9 @@
     "Shah Rukh Khan",
     "Rani Mukerji",
     "Abhishek Bachchan"
+   ],
+   "p": [
+    2
    ]
   },
   "vivah-2006": {
@@ -1624,13 +2028,17 @@
    "b": [
     "/iBIWEBAlDkDkjVF1kaCHcLfawkV.jpg",
     "/l8hUeUX87Q6Gl7ulvGjC5tHUldk.jpg",
-    "/apKVgdSMlb7h1VeaNYW0hgy5g5k.jpg",
-    "/akiIJOaNN0Ed3elmM8PPP43wgVW.jpg"
+    "/apKVgdSMlb7h1VeaNYW0hgy5g5k.jpg"
    ],
    "c": [
     "Shahid Kapoor",
     "Amrita Rao",
     "Anupam Kher"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "golmaal-fun-unlimited-2006": {
@@ -1642,21 +2050,25 @@
     "Ajay Devgn",
     "Arshad Warsi",
     "Sharman Joshi"
+   ],
+   "p": [
+    6
    ]
   },
   "gangster-2006": {
    "tmdb": 38440,
    "b": [
-    "/Afyi0GsowUlLs39yBStYHti03db.jpg",
-    "/6Toe448W3SMxMm6SVzWwJy9DkrX.jpg",
     "/fJVruK3KExRLQyKIzDMOMFbILWo.jpg",
-    "/vLl1ddizeTkZqStAkzNgOyLwcVM.jpg",
-    "/1WWTwp078gKR16RqtYhWGNeDLu4.jpg"
+    "/aXNPHb3OzwxTYJumr3H7qduyeyf.jpg"
    ],
    "c": [
     "Kangana Ranaut",
     "Emraan Hashmi",
     "Shiney Ahuja"
+   ],
+   "p": [
+    4,
+    3
    ]
   },
   "malamaal-weekly-2006": {
@@ -1669,6 +2081,10 @@
     "Paresh Rawal",
     "Om Puri",
     "Riteish Deshmukh"
+   ],
+   "p": [
+    7,
+    7
    ]
   },
   "bhagam-bhag-2006": {
@@ -1680,12 +2096,14 @@
     "Akshay Kumar",
     "Govinda",
     "Paresh Rawal"
+   ],
+   "p": [
+    3
    ]
   },
   "chak-de-india-2007": {
    "tmdb": 14163,
    "b": [
-    "/dRl7PCVhBgosXuivxRg4fCz5G7D.jpg",
     "/wvmxctQLD1vHZvsP1Rhe0mZLb26.jpg",
     "/mVibGawxPZooVvhlx4jrKr9HNv.jpg"
    ],
@@ -1693,21 +2111,32 @@
     "Shah Rukh Khan",
     "Vidya Malvade",
     "Sagarika Ghatge"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "om-shanti-om-2007": {
    "tmdb": 8079,
    "b": [
     "/4sRrO5evvhDWC8R9qBHm3ZDV8oI.jpg",
-    "/f3Ob7c8NhQdOxaObrJYHHrFT3Om.jpg",
     "/k6CjO0JQhfm3M0paWvnqkpzB0pL.jpg",
     "/jSQbHi3C2Vh0UHBwxQuDZ4wEPhZ.jpg",
-    "/vF0N3JtAnqOj1Gd8L1LeNIMGAGm.jpg"
+    "/vF0N3JtAnqOj1Gd8L1LeNIMGAGm.jpg",
+    "/mBdT7nvhXmvZKK1mieS261IApcI.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Deepika Padukone",
     "Arjun Rampal"
+   ],
+   "p": [
+    5,
+    5,
+    5,
+    3,
+    2
    ]
   },
   "jab-we-met-2007": {
@@ -1722,12 +2151,17 @@
     "Shahid Kapoor",
     "Kareena Kapoor Khan",
     "Tarun Arora"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2
    ]
   },
   "taare-zameen-par-2007": {
    "tmdb": 7508,
    "b": [
-    "/bPwdy3zaNnMdZ22u0WCcYu0xxgt.jpg",
     "/5dF4FNwM2qZIuF0WCUs5zvDGU2H.jpg",
     "/orBryJLjn55DlZ41zzDB01Z4mPA.jpg"
    ],
@@ -1735,21 +2169,24 @@
     "Darsheel Safary",
     "Aamir Khan",
     "Tisca Chopra"
+   ],
+   "p": [
+    14,
+    2
    ]
   },
   "bhool-bhulaiyaa-2007": {
    "tmdb": 19025,
    "b": [
-    "/yflnRLYid6ySzTaPzoZeZ7cpwkZ.jpg",
-    "/yeAnnWYklEEXlkDIbP6gI0AQne5.jpg",
-    "/3QO9abK49DVPQDYPSdGPROToKzs.jpg",
-    "/k12DkLmZ6oZcW0QsWwwtxIpsQnh.jpg",
-    "/u0lN02vMMzDh7nwhh51s82v7RNs.jpg"
+    "/yflnRLYid6ySzTaPzoZeZ7cpwkZ.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Shiney Ahuja",
     "Vidya Balan"
+   ],
+   "p": [
+    2
    ]
   },
   "welcome-2007": {
@@ -1763,6 +2200,11 @@
     "Akshay Kumar",
     "Katrina Kaif",
     "Nana Patekar"
+   ],
+   "p": [
+    3,
+    6,
+    2
    ]
   },
   "partner-2007": {
@@ -1775,6 +2217,10 @@
     "Salman Khan",
     "Govinda",
     "Lara Dutta"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "namastey-london-2007": {
@@ -1786,6 +2232,9 @@
     "Akshay Kumar",
     "Katrina Kaif",
     "Rishi Kapoor"
+   ],
+   "p": [
+    2
    ]
   },
   "heyy-babyy-2007": {
@@ -1797,19 +2246,25 @@
     "Akshay Kumar",
     "Riteish Deshmukh",
     "Fardeen Khan"
+   ],
+   "p": [
+    3
    ]
   },
   "guru-2007": {
    "tmdb": 15772,
    "b": [
     "/ueH61hVBpEAvztq568bVAMIgtL7.jpg",
-    "/kvPC6aN10MJVZh5L4BSzhB3iYh5.jpg",
-    "/kEaTLIJvnuKwDNJhqtMNy0JBkcE.jpg"
+    "/kvPC6aN10MJVZh5L4BSzhB3iYh5.jpg"
    ],
    "c": [
     "Abhishek Bachchan",
     "Aishwarya Rai Bachchan",
     "Mithun Chakraborty"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "cheeni-kum-2007": {
@@ -1817,19 +2272,22 @@
    "b": [
     "/nBHgWrFtySBrKAnCAyZpExHsBQ.jpg",
     "/iNzAWuJL6iIPVTbg0MZo8eCdsUT.jpg",
-    "/mfk1gtPftPLCgSiLr0YiSB9bFer.jpg",
-    "/soukhrqO74QNFcvuvH5dYkeaDeE.jpg"
+    "/mfk1gtPftPLCgSiLr0YiSB9bFer.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Tabu",
     "Paresh Rawal"
+   ],
+   "p": [
+    2,
+    2,
+    3
    ]
   },
   "jodhaa-akbar-2008": {
    "tmdb": 14073,
    "b": [
-    "/wpI5AcrJCulRiPfXW4YnR8mWaM4.jpg",
     "/5G8X5nxcooBLYgnBl5tW2pY6Gm3.jpg",
     "/n19pClzY673UkZvECNZMDO2ViMP.jpg",
     "/vM20jdLzju1bRrfHpGuXiwQpHj5.jpg",
@@ -1839,47 +2297,62 @@
     "Hrithik Roshan",
     "Aishwarya Rai Bachchan",
     "Sonu Sood"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2
    ]
   },
   "rab-ne-bana-di-jodi-2008": {
    "tmdb": 14072,
    "b": [
     "/AcLsfw3TVZGFFT8yRA5StPKk65y.jpg",
-    "/3FXPgJBX6EfsGZUmoAmctZrhZi1.jpg",
-    "/oUTrFNb2Ac3lwDYoHG7bo6cWkMI.jpg",
     "/2YMfz42MOXQldtWnfNoKFyuYbh8.jpg",
-    "/fjKA1GoKzXkbQH4GHUVbcUeTp8Q.jpg"
+    "/fjKA1GoKzXkbQH4GHUVbcUeTp8Q.jpg",
+    "/f7n1MCrC0fjayJ4kfXJBroZAkCT.jpg",
+    "/pTzSDupfpC7zRuzKyCOTtVL6wst.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Anushka Sharma",
     "Vinay Pathak"
+   ],
+   "p": [
+    2,
+    5,
+    3,
+    2,
+    2
    ]
   },
   "ghajini-2008": {
    "tmdb": 14070,
    "b": [
-    "/rwywuA4irKO1zoMLBhJJaiUHv3U.jpg",
-    "/zTT7ChHn4TWvfTz5EPAPAF1J9Hj.jpg",
     "/x4GWDjoeyfTMogQx4Y2zTLDpDSp.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Asin Thottumkal",
     "Jiah Khan"
+   ],
+   "p": [
+    2
    ]
   },
   "rock-on-2008": {
    "tmdb": 19672,
    "b": [
-    "/cjtiZ0sGJIsPJwjvZbIzgAaYZRL.jpg",
-    "/x4L43lrOtvrZuk1uv6gp1jdIEjj.jpg",
-    "/jen3Yab0Z720NazMPgaOlsedLs5.jpg"
+    "/cjtiZ0sGJIsPJwjvZbIzgAaYZRL.jpg"
    ],
    "c": [
     "Farhan Akhtar",
     "Arjun Rampal",
     "Purab Kohli"
+   ],
+   "p": [
+    4
    ]
   },
   "jaane-tu-ya-jaane-na-2008": {
@@ -1892,13 +2365,15 @@
     "Imran Khan",
     "Genelia D'Souza",
     "Manjari Fadnnis"
+   ],
+   "p": [
+    6,
+    4
    ]
   },
   "singh-is-kinng-2008": {
    "tmdb": 12273,
    "b": [
-    "/7rQSyfBE7WTRShRJQ8HRVfQzp2N.jpg",
-    "/l1hFKYKtyOjB9rYIoGqrybLtv5p.jpg",
     "/cJ4lSskY3aUxZljW2mPWLNTfe7m.jpg",
     "/o9h35ZqYGXMVL0nJ9j3mZbJYdRH.jpg"
    ],
@@ -1906,43 +2381,56 @@
     "Akshay Kumar",
     "Katrina Kaif",
     "Om Puri"
+   ],
+   "p": [
+    5,
+    2
    ]
   },
   "dostana-2008": {
    "tmdb": 14071,
    "b": [
     "/yxW0sz9kZS37g52JUp07kSdV1dv.jpg",
-    "/c4RSJ95KYDvbhrqlOZa9rDtrc5L.jpg",
     "/12Q0In4EjuJvW5go9QdOz2Qnz8X.jpg"
    ],
    "c": [
     "Abhishek Bachchan",
     "John Abraham",
     "Priyanka Chopra Jonas"
+   ],
+   "p": [
+    3,
+    3
    ]
   },
   "race-2008": {
    "tmdb": 19658,
    "b": [
-    "/adXrYSpn7enPPsKpe6YMRX5qQww.jpg",
-    "/lVuRi11IottZvKEdM47efZLK9l3.jpg"
+    "/lVuRi11IottZvKEdM47efZLK9l3.jpg",
+    "/adXrYSpn7enPPsKpe6YMRX5qQww.jpg"
    ],
    "c": [
     "Saif Ali Khan",
     "Akshaye Khanna",
     "Bipasha Basu"
+   ],
+   "p": [
+    2,
+    3
    ]
   },
   "a-wednesday-2008": {
    "tmdb": 19703,
    "b": [
-    "/tmbwscy8OvNMkg4CFOi8eEO523b.jpg",
     "/kStiW1xjCjevIDCTxKFXy0ra6JB.jpg"
    ],
    "c": [
     "Anupam Kher",
     "Naseeruddin Shah",
     "Jimmy Shergill"
+   ],
+   "p": [
+    3
    ]
   },
   "bachna-ae-haseeno-2008": {
@@ -1954,12 +2442,14 @@
     "Ranbir Kapoor",
     "Deepika Padukone",
     "Bipasha Basu"
+   ],
+   "p": [
+    3
    ]
   },
   "fashion-2008": {
    "tmdb": 19624,
    "b": [
-    "/tygBnhmgyZE2iEKzk2MMatteg0i.jpg",
     "/mTYd8acAX1hwHwnyyyydjYXz1lw.jpg",
     "/qDqxgGBs3rnBOLaCCqYDqIU5nKO.jpg"
    ],
@@ -1967,19 +2457,24 @@
     "Priyanka Chopra Jonas",
     "Kangana Ranaut",
     "Mugdha Godse"
+   ],
+   "p": [
+    3,
+    4
    ]
   },
   "golmaal-returns-2008": {
    "tmdb": 14546,
    "b": [
-    "/zeSJtqZXLqCVZ3D7G5wfIQYFCCk.jpg",
-    "/aXfzUiSKaZAK0EL1FFqITuIR1wB.jpg",
-    "/m9pVLoLOCaOAMsJZdUMHUPKKR0E.jpg"
+    "/aXfzUiSKaZAK0EL1FFqITuIR1wB.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Arshad Warsi",
     "Shreyas Talpade"
+   ],
+   "p": [
+    1
    ]
   },
   "3-idiots-2009": {
@@ -1987,111 +2482,145 @@
    "b": [
     "/u7kuUaySqXBVAtqEl9vkTkAzHV9.jpg",
     "/e0PVYBaGdKLtvyIp2uEUzT1JUO7.jpg",
-    "/6x00zPSgxcndnNvaFHdMtMT5Ytg.jpg",
     "/AdfnNPgO5NWbX6a8orbrSTcVd2e.jpg",
-    "/3Gm1BGAWkmldbEq5k0FpvSuYoLM.jpg"
+    "/75Pj6kox6LwmV29qBYUxws5FJkM.jpg"
    ],
    "c": [
     "Aamir Khan",
     "R. Madhavan",
     "Sharman Joshi"
+   ],
+   "p": [
+    3,
+    3,
+    3,
+    2
    ]
   },
   "love-aaj-kal-2009": {
    "tmdb": 19663,
    "b": [
-    "/1sENu0ofKLFpxPBWalNQHn0ZV58.jpg",
     "/mM4M6vNxyhhDwgMqF9OhO5fGGaF.jpg",
     "/xqTwftgpfxoUtOJ8jCmZB28P6C3.jpg",
-    "/vpCGx7IcYdezbVYlwHlbavVsVVA.jpg",
-    "/tQoSk6DjFRHmin7Ozyj3gSeecCf.jpg"
+    "/tQoSk6DjFRHmin7Ozyj3gSeecCf.jpg",
+    "/cCK10MUE0OntNTPCQ6FtFv1AX7e.jpg",
+    "/bw1pr3HQcAs2nZ7kTAa3JyQw3we.jpg"
    ],
    "c": [
     "Saif Ali Khan",
     "Deepika Padukone",
     "Rishi Kapoor"
+   ],
+   "p": [
+    4,
+    2,
+    2,
+    2,
+    3
    ]
   },
   "wanted-2009": {
    "tmdb": 22717,
    "b": [
-    "/hq20k3JFDJAdXpk80Tj563DyPwv.jpg",
     "/8JwuNABC8w5O1TN4edO63GeFJip.jpg",
-    "/q9fdcgGyloj5GjH8kSs4jG6RfdH.jpg",
     "/7zcdYuhR7xy3mbYqnPRKvq0RL2B.jpg",
-    "/pPvXyMjF7x5EMtxkURdbhpU4jGO.jpg"
+    "/tuFhAQoOdnJSk5n7oYDn2KbgtU4.jpg",
+    "/rYpkmTefpBevUdSgXGeZLka07zY.jpg",
+    "/856NA828VAprmL8MqYIhZ5ISmdC.jpg"
    ],
    "c": [
     "Salman Khan",
     "Vinod Khanna",
     "Ayesha Takia"
+   ],
+   "p": [
+    2,
+    2,
+    10,
+    10,
+    2
    ]
   },
   "ajab-prem-ki-ghazab-kahani-2009": {
    "tmdb": 24827,
    "b": [
     "/iracY0nh7yTQfOYIMFhq2ZgcT3f.jpg",
-    "/80O0cGj8WoAX9lVhmbkq0JCZyWd.jpg",
-    "/gZ2K1Ewx07gVTE3qwqPLmyEIXkv.jpg"
+    "/80O0cGj8WoAX9lVhmbkq0JCZyWd.jpg"
    ],
    "c": [
     "Ranbir Kapoor",
     "Katrina Kaif",
     "Upen Patel"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "paa-2009": {
    "tmdb": 26379,
    "b": [
-    "/hQ9y5qJyo4MHbAyBz0jvouEMZdy.jpg",
-    "/sMuzHkk7EfKm5JfEVi1VqCSiZVr.jpg"
+    "/hQ9y5qJyo4MHbAyBz0jvouEMZdy.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Abhishek Bachchan",
     "Vidya Balan"
+   ],
+   "p": [
+    2
    ]
   },
   "wake-up-sid-2009": {
    "tmdb": 21297,
    "b": [
-    "/bYlQaqn0eZGtYjzPyKHDn2QXDVp.jpg",
     "/xc935iSKIaoxnc8wzCcFGlJDqG2.jpg",
     "/qm9INhmPwJpH2pA0rdKKeZ3rsH2.jpg",
     "/vWaZUVCuie6ycRAR6V5n0DYuoH2.jpg",
-    "/uaYVc3k3kRpeYEibyRoHkASHzP9.jpg"
+    "/uaYVc3k3kRpeYEibyRoHkASHzP9.jpg",
+    "/5qDjQM2rbzKwiHzKYEMtMOXKEYP.jpg"
    ],
    "c": [
     "Ranbir Kapoor",
     "Konkona Sen Sharma",
     "Rahul Khanna"
+   ],
+   "p": [
+    4,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "new-york-2009": {
    "tmdb": 19616,
    "b": [
-    "/xUYIdye5PLXR1CKaVeIHxTNRVgx.jpg",
     "/gnmCFCX1JxFTRAoaTPESZb7zSQB.jpg"
    ],
    "c": [
     "John Abraham",
     "Neil Nitin Mukesh",
     "Katrina Kaif"
+   ],
+   "p": [
+    4
    ]
   },
   "kaminey-2009": {
    "tmdb": 20688,
    "b": [
     "/5De7MquOjdLbZa0pkFUBPpC5P7b.jpg",
-    "/w5q7CyH2H1e3AtV1EDwWrfdhlfR.jpg",
-    "/fIPznqfHROKTU2lNx6V6gIrD6EY.jpg",
-    "/qzKXbOQxMu1154WpmUSEdLJkYmo.jpg",
-    "/eFSo1QYTQFOHjyMDxk7WrHPBt5p.jpg"
+    "/qzKXbOQxMu1154WpmUSEdLJkYmo.jpg"
    ],
    "c": [
     "Shahid Kapoor",
     "Priyanka Chopra Jonas",
     "Amole Gupte"
+   ],
+   "p": [
+    3,
+    2
    ]
   },
   "all-the-best-2009": {
@@ -2103,19 +2632,25 @@
     "Ajay Devgn",
     "Sanjay Dutt",
     "Fardeen Khan"
+   ],
+   "p": [
+    6
    ]
   },
   "de-dana-dan-2009": {
    "tmdb": 25867,
    "b": [
     "/oGqm34dOutHl1FlSqHjSUbEgKRY.jpg",
-    "/5hJRhiRhTJvdfJE0ntdcoTS71jL.jpg",
-    "/nRv6NaJfEoi5LvxKAFhyBpDibK2.jpg"
+    "/5hJRhiRhTJvdfJE0ntdcoTS71jL.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Suniel Shetty",
     "Paresh Rawal"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "blue-2009": {
@@ -2128,21 +2663,30 @@
     "Sanjay Dutt",
     "Akshay Kumar",
     "Lara Dutta"
+   ],
+   "p": [
+    1,
+    1
    ]
   },
   "dabangg-2010": {
    "tmdb": 44425,
    "b": [
     "/j2WykRK5TvPtPN4v74xzO2DrdP.jpg",
-    "/ycIVa39dhbA55B4tbHgqN4urSBs.jpg",
-    "/zGTk8M9Wu07R7zzCu4Jgwl8sLuJ.jpg",
-    "/hLp1KMrzfqHjzHNTjWcidY2jfpO.jpg",
-    "/1LOgA6CVzzerJyH4vl0nG1aJYUN.jpg"
+    "/i5wCzfJCq71uCHN7qqlgf1dZCOS.jpg",
+    "/ztHaoPnOl3ZaTdhFHEqKkga5XME.jpg",
+    "/jhdqQd4R1oldI8rquy7EsiP57nC.jpg"
    ],
    "c": [
     "Salman Khan",
     "Sonakshi Sinha",
     "Arbaaz Khan"
+   ],
+   "p": [
+    2,
+    3,
+    3,
+    2
    ]
   },
   "my-name-is-khan-2010": {
@@ -2158,18 +2702,27 @@
     "Shah Rukh Khan",
     "Kajol",
     "Arjan Aujla"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "band-baaja-baaraat-2010": {
    "tmdb": 52696,
    "b": [
-    "/lmOFoZBxTEwc75N1TN91kqdAzxY.jpg",
-    "/8I08d5g4Df1icnZyoAZOpqIF2pc.jpg"
+    "/lmOFoZBxTEwc75N1TN91kqdAzxY.jpg"
    ],
    "c": [
     "Ranveer Singh",
     "Anushka Sharma",
     "Neeraj Sood"
+   ],
+   "p": [
+    2
    ]
   },
   "housefull-2010": {
@@ -2178,28 +2731,42 @@
     "/yI4bj7BkMjAkYi3T9Ww5AfzaySK.jpg",
     "/8ODibBEc0ETUGfJFkqEg7BXCM8o.jpg",
     "/o15XHYrHwJ4PhGGfG1HwiqKL522.jpg",
-    "/uqXxwpFg5f8jhs1zecnAsrPB0Dk.jpg",
-    "/7UMViYymDZPYIp8aDRrpCGZf3TI.jpg"
+    "/pehUXWfYT80DN58IKOetUTZ6Lil.jpg",
+    "/wGqInhWwiskCbDstwPgF4vtpY79.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Arjun Rampal",
     "Riteish Deshmukh"
+   ],
+   "p": [
+    3,
+    4,
+    2,
+    3,
+    2
    ]
   },
   "golmaal-3-2010": {
    "tmdb": 44978,
    "b": [
     "/A3hXRZxMzoZA2vxRLsGFJFZMR44.jpg",
-    "/6SolyDEFOgXvNMbxpMrOPXstfyZ.jpg",
     "/t4s0yoDv0nwsPBWDhNOE5iyu9Rv.jpg",
     "/edCro8ayEq5t0w1iFa8xSVUt6HS.jpg",
-    "/bgBr31rZjfsTOMP7BHnDHjdWYi5.jpg"
+    "/bgBr31rZjfsTOMP7BHnDHjdWYi5.jpg",
+    "/alYC9DEZzOjkds8URtkiTTqWwvl.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Arshad Warsi",
     "Shreyas Talpade"
+   ],
+   "p": [
+    9,
+    7,
+    4,
+    6,
+    5
    ]
   },
   "once-upon-a-time-in-mumbaai-2010": {
@@ -2211,46 +2778,57 @@
     "Ajay Devgn",
     "Emraan Hashmi",
     "Kangana Ranaut"
+   ],
+   "p": [
+    4
    ]
   },
   "raajneeti-2010": {
    "tmdb": 37951,
    "b": [
-    "/rFWMhQvv7J4ZFd55j0YXxROuJAX.jpg",
     "/gYR3PkACV8BDCnDQeLK2nkLWzF0.jpg",
     "/mCM7SluXjJMaSp74iqPzWiJciXm.jpg",
-    "/3IEYi764emAtq6y7tXl9H71PcOm.jpg",
     "/vKqqDIiTCETK0j0e5HHNi2S1hrR.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Nana Patekar",
     "Ranbir Kapoor"
+   ],
+   "p": [
+    10,
+    8,
+    3
    ]
   },
   "tees-maar-khan-2010": {
    "tmdb": 46040,
    "b": [
     "/s8l7HK396cXmCoxYf84VJBxxaOr.jpg",
-    "/6UwzF1yQ7wWuAIVPc56dBTgl4UD.jpg",
-    "/5ygriIjbMGh2DAm83by3pifJUnX.jpg"
+    "/6UwzF1yQ7wWuAIVPc56dBTgl4UD.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Katrina Kaif",
     "Akshaye Khanna"
+   ],
+   "p": [
+    4,
+    2
    ]
   },
   "udaan-2010": {
    "tmdb": 45316,
    "b": [
-    "/ddkcwMd6H7kGfgqntkt2Af52mgl.jpg",
-    "/hnLtS4sgwYKxWKv0CqsK4iEcvL7.jpg"
+    "/ddkcwMd6H7kGfgqntkt2Af52mgl.jpg"
    ],
    "c": [
     "Ronit Roy",
     "Rajat Barmecha",
     "Aayan Boradia"
+   ],
+   "p": [
+    2
    ]
   },
   "ishqiya-2010": {
@@ -2262,19 +2840,23 @@
     "Naseeruddin Shah",
     "Vidya Balan",
     "Arshad Warsi"
+   ],
+   "p": [
+    2
    ]
   },
   "i-hate-luv-storys-2010": {
    "tmdb": 40777,
    "b": [
-    "/eegkiTlXS47rMecPfkQOPllEm7y.jpg",
-    "/s7L7NXVcWxaOcylgxs7PQPNI6i8.jpg",
-    "/3cx1hPTshyMopsrh0NkFKxVjXKS.jpg"
+    "/s7L7NXVcWxaOcylgxs7PQPNI6i8.jpg"
    ],
    "c": [
     "Imran Khan",
     "Sonam Kapoor Ahuja",
     "Sammir Dattani"
+   ],
+   "p": [
+    2
    ]
   },
   "zindagi-na-milegi-dobara-2011": {
@@ -2283,55 +2865,62 @@
     "/n5l7LDbGWs3RZLlwuLJLAXMLh2m.jpg",
     "/z4k7b66jAHP8sQbEahxss6Ct8BW.jpg",
     "/xhEiFCL6CtCE2EHG7ufryFYcRs0.jpg",
-    "/8Tp16mMtGJSzlQxHcL17dUx8CtN.jpg",
     "/v8AmfO3BW4NT4SiNnsocKMzexOR.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Abhay Deol",
     "Farhan Akhtar"
+   ],
+   "p": [
+    3,
+    5,
+    5,
+    5
    ]
   },
   "bodyguard-2011": {
    "tmdb": 73582,
    "b": [
-    "/tQ8dmzqCKzOsRXxPqQd7B5DiqAL.jpg",
-    "/q2luENP1VlrRf29jSBIaMv0MMIK.jpg",
-    "/j972HTXhYWVrQKjearRz5no2nXc.jpg"
+    "/tQ8dmzqCKzOsRXxPqQd7B5DiqAL.jpg"
    ],
    "c": [
     "Salman Khan",
     "Kareena Kapoor Khan",
     "Hazel Keech"
+   ],
+   "p": [
+    2
    ]
   },
   "singham-2011": {
    "tmdb": 70590,
    "b": [
-    "/vyO5N1hHZGW2trIOwhrIjoaZrUw.jpg",
-    "/3HnYgndpXpZS0PInke1UYNOCe1r.jpg",
-    "/hEwPNUPLim6XxelWKkH4zGXdenx.jpg",
     "/29y7P8GsM1evR7NFkTDcIfRmMg.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Kajal Aggarwal",
     "Prakash Raj"
+   ],
+   "p": [
+    2
    ]
   },
   "rockstar-2011": {
    "tmdb": 79464,
    "b": [
     "/wHtqcdq7rEYBYhCzxpsvvoV0dMo.jpg",
-    "/3UseBwzKsUmMN37XcahJSVYRWkf.jpg",
-    "/auWqW0BMEytyMpwWvLXqQYTz1wn.jpg",
-    "/stD5DWstDJQmNAie5P1SnccE9Rl.jpg",
     "/dBzOOgg8m7QoH2a0cbvltbuLzS7.jpg"
    ],
    "c": [
     "Ranbir Kapoor",
     "Nargis Fakhri",
     "Shammi Kapoor"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "ra-one-2011": {
@@ -2339,7 +2928,6 @@
    "b": [
     "/lXI2fhjeoah5d5pxoR9GMogb6Q3.jpg",
     "/vN2mJ2tvk1TpMiA45ZHMnOCg7q1.jpg",
-    "/gumORuEhu6VaR81dB9tCdl7B9YS.jpg",
     "/nBXVFiUQGNbUdF6OF6JWae2XPqb.jpg",
     "/cKc0NujPGh2xwDTifjqSLOolCpD.jpg"
    ],
@@ -2347,26 +2935,33 @@
     "Shah Rukh Khan",
     "Arjun Rampal",
     "Kareena Kapoor Khan"
+   ],
+   "p": [
+    2,
+    6,
+    2,
+    3
    ]
   },
   "delhi-belly-2011": {
    "tmdb": 67109,
    "b": [
-    "/w2r6FIWHDRP3Eb1LQII1dGbHTrP.jpg",
     "/dhCELU5mnojP4bBieZXb8q61ot0.jpg",
-    "/3BRDyO68QpFrpzUJhTlvvNdP7lr.jpg",
-    "/bcIS6AYDBkxqhqDguOPnN1xLnpq.jpg"
+    "/3BRDyO68QpFrpzUJhTlvvNdP7lr.jpg"
    ],
    "c": [
     "Imran Khan",
     "Kunaal Roy Kapur",
     "Vir Das"
+   ],
+   "p": [
+    4,
+    2
    ]
   },
   "tanu-weds-manu-2011": {
    "tmdb": 58333,
    "b": [
-    "/wMEIoMjmn50NvpW1D56m7xE9U0d.jpg",
     "/jXZcHoSdAKahBczmUPXhepCl0yj.jpg",
     "/8QmGergTGYjIzAHVz5kNqsxp8KX.jpg"
    ],
@@ -2374,34 +2969,46 @@
     "R. Madhavan",
     "Kangana Ranaut",
     "Jimmy Shergill"
+   ],
+   "p": [
+    2,
+    3
    ]
   },
   "ready-2011": {
    "tmdb": 65946,
    "b": [
-    "/6Tev4whOsppkbMLJe2v2sI4YPf6.jpg",
-    "/gh9mRGlL41HPnyoakF6WZtCAhe0.jpg",
     "/bpfVvChI7B2ONP0LbLYBnsmMoAF.jpg",
     "/iLnEj93r101GkvmP3QL3pCwTO4O.jpg",
-    "/66hRujzsLZP7TnSNqZPAExBf34c.jpg"
+    "/yw1nwIz61Aenf15DwdwbwywEpsx.jpg",
+    "/q0Lt26B6VDwjQVAvUCSxNaWwIc0.jpg",
+    "/hBQw5SGreG7XRyV9Z9rxXs1PvuC.jpg"
    ],
    "c": [
     "Salman Khan",
     "Asin Thottumkal",
     "Paresh Rawal"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    3,
+    7
    ]
   },
   "don-2-2011": {
    "tmdb": 41109,
    "b": [
-    "/r4crDJeIpT2ZDLmptpA27Q67NZG.jpg",
-    "/t622NvjVq1uHHVcHaLO6edv4eYE.jpg",
-    "/a37mHwoVs2PZTPew3ydzcbZpT0B.jpg"
+    "/t622NvjVq1uHHVcHaLO6edv4eYE.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Priyanka Chopra Jonas",
     "Boman Irani"
+   ],
+   "p": [
+    2
    ]
   },
   "murder-2-2011": {
@@ -2410,13 +3017,18 @@
     "/1PHktCus4368o1eBG3DKmGJAqD.jpg",
     "/ajGq7EiL4ozERpCyRw1RtjD355t.jpg",
     "/tYRr09sL5mJDd49SqjZ8aYjq1RP.jpg",
-    "/aD9Ii1phYcg3oZgYWh8mApgrfix.jpg",
     "/yjTueuA4DnkzJgP0jVSRgSlZEvy.jpg"
    ],
    "c": [
     "Emraan Hashmi",
     "Jacqueline Fernandez",
     "Prashant Narayanan"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2
    ]
   },
   "mere-brother-ki-dulhan-2011": {
@@ -2424,13 +3036,17 @@
    "b": [
     "/uVmMIhggCAeMZa5H1b7OQSeW2IM.jpg",
     "/80s46qIuGUCjIhiPf1ilGRkOt1F.jpg",
-    "/9CUwneMxLrLijTz3ZGmxOzAWJcI.jpg",
     "/v32V5ALJNnjm6pqb1zC8qD7Jnww.jpg"
    ],
    "c": [
     "Ali Zafar",
     "Imran Khan",
     "Katrina Kaif"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "barfi-2012": {
@@ -2438,14 +3054,19 @@
    "b": [
     "/lnNEmbGoxcSoO69NeavliNUxT3O.jpg",
     "/dVUBKQMehxVnEQMpcOPw3OQqNMF.jpg",
-    "/75QjSn5fPemTnjzJTaDURcyU2V7.jpg",
-    "/581O5n2p5I7Zz0SgKjIucslHPTA.jpg",
-    "/mDI8lOZzlrww40O8FmQoTDRDMf2.jpg"
+    "/nyYPLwueDpzPYbK1vQbvK2BU4Kk.jpg",
+    "/7sVtvhkaeINXDGTSt4x0Jyy2mgY.jpg"
    ],
    "c": [
     "Ranbir Kapoor",
     "Priyanka Chopra Jonas",
     "Ileana D'Cruz"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2
    ]
   },
   "kahaani-2012": {
@@ -2457,21 +3078,27 @@
     "Vidya Balan",
     "Parambrata Chatterjee",
     "Saswata Chatterjee"
+   ],
+   "p": [
+    4
    ]
   },
   "english-vinglish-2012": {
    "tmdb": 118628,
    "b": [
-    "/5faqsJ8TMT0IhkZ1xgD6PEWm8xm.jpg",
     "/xKlD7JpdfHRpLwGjztrCe9RPjlP.jpg",
-    "/80m5LANI17Q7wOkt9rRDcpICCHE.jpg",
     "/9Vp2jUTxtmtVBPINLZMxsp1i7CZ.jpg",
-    "/7tqUU1KmhS5X2N2szJ5kDTUFs6e.jpg"
+    "/3xvNGGnNV1ABEqAlID14nDn7hTM.jpg"
    ],
    "c": [
     "Sridevi",
     "Mehdi Nebbou",
     "Sujata Kumar"
+   ],
+   "p": [
+    6,
+    2,
+    5
    ]
   },
   "ek-tha-tiger-2012": {
@@ -2487,36 +3114,53 @@
     "Salman Khan",
     "Katrina Kaif",
     "Girish Karnad"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "gangs-of-wasseypur-2012": {
    "tmdb": 117691,
    "b": [
-    "/eByyqLrrdYySwYjus5RVCgbCNOD.jpg",
     "/riwwiv2BMD9D6L3NM4sJjHCMVsm.jpg",
-    "/w9UC2XcCDQC2Rvwa9ARx3mHQVCi.jpg",
-    "/zPsubje2FyqfIm6Ox9kSNqFYV61.jpg",
-    "/qODi5dSf2dEYqA7BoktYdssC8GT.jpg"
+    "/qODi5dSf2dEYqA7BoktYdssC8GT.jpg",
+    "/nGRDsjtjUUChMqQhPGtl3g3pxsG.jpg"
    ],
    "c": [
     "Manoj Bajpayee",
     "Richa Chadha",
     "Tigmanshu Dhulia"
+   ],
+   "p": [
+    3,
+    3,
+    2
    ]
   },
   "agneepath-2012": {
    "tmdb": 84858,
    "b": [
     "/7PP7NLNYyLVymJPHX3HiYHgAtsh.jpg",
-    "/xAmWMGDDc6Ja7Gpn98OAWGMoWwa.jpg",
     "/gY6UEcptH0I98qAfQc53ZplfV54.jpg",
     "/pHfyFaqCpKJl3dDIrklBHcjD90F.jpg",
-    "/5giQX8UJcSfABcQCxFmJ46KWU01.jpg"
+    "/5giQX8UJcSfABcQCxFmJ46KWU01.jpg",
+    "/sWr6aexLFqB94VtmrjM9BeztIG1.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Sanjay Dutt",
     "Priyanka Chopra Jonas"
+   ],
+   "p": [
+    2,
+    2,
+    8,
+    2,
+    2
    ]
   },
   "jab-tak-hai-jaan-2012": {
@@ -2526,12 +3170,19 @@
     "/sgf60uAPn95lBAcSX9eQE8bKxTb.jpg",
     "/qlQMW4eU8L7h4OSxxtOysL8c8dx.jpg",
     "/nrCXg16u8WLZoOJX8mcCMiMUCkV.jpg",
-    "/325VDbDoMsDBInI2lfwIqlAZLaO.jpg"
+    "/nepqHF3c7Z1AJgv1vAjjPqfLdkS.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Katrina Kaif",
     "Anushka Sharma"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    2,
+    2
    ]
   },
   "omg-oh-my-god-2012": {
@@ -2543,19 +3194,25 @@
     "Paresh Rawal",
     "Akshay Kumar",
     "Mithun Chakraborty"
+   ],
+   "p": [
+    2
    ]
   },
   "rowdy-rathore-2012": {
    "tmdb": 102632,
    "b": [
-    "/eLInBavBIK0ssluoZYLvaNm9fXl.jpg",
-    "/os6e7Txe1IKhqrHsyPFcKDpNk1w.jpg",
-    "/5NBhKnGVAs6qIkuhlpPDijOHN48.jpg"
+    "/5NBhKnGVAs6qIkuhlpPDijOHN48.jpg",
+    "/eLInBavBIK0ssluoZYLvaNm9fXl.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Sonakshi Sinha",
     "Nassar"
+   ],
+   "p": [
+    8,
+    2
    ]
   },
   "student-of-the-year-2012": {
@@ -2571,6 +3228,13 @@
     "Sidharth Malhotra",
     "Varun Dhawan",
     "Alia Bhatt"
+   ],
+   "p": [
+    3,
+    3,
+    3,
+    2,
+    3
    ]
   },
   "bol-bachchan-2012": {
@@ -2582,6 +3246,9 @@
     "Abhishek Bachchan",
     "Ajay Devgn",
     "Asin Thottumkal"
+   ],
+   "p": [
+    3
    ]
   },
   "son-of-sardaar-2012": {
@@ -2593,19 +3260,25 @@
     "Ajay Devgn",
     "Sonakshi Sinha",
     "Sanjay Dutt"
+   ],
+   "p": [
+    11
    ]
   },
   "vicky-donor-2012": {
    "tmdb": 103243,
    "b": [
     "/gHDMBYpp5NZtkyFFPIRLJJUshFi.jpg",
-    "/rin0105I9UmfhE9hX20RASDTfJb.jpg",
     "/brwmhsKRnWXoMI3xjDJ7U8sG5vS.jpg"
    ],
    "c": [
     "Ayushmann Khurrana",
     "Yami Gautam Dhar",
     "Annu Kapoor"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "cocktail-2012": {
@@ -2618,18 +3291,24 @@
     "Deepika Padukone",
     "Diana Penty",
     "Saif Ali Khan"
+   ],
+   "p": [
+    3,
+    3
    ]
   },
   "dabangg-2-2012": {
    "tmdb": 147405,
    "b": [
-    "/laPlmzL89c4h89iZN1ZiTKvpO59.jpg",
     "/ro50gUFnNIt1iIEf9ABbcDUbJyk.jpg"
    ],
    "c": [
     "Salman Khan",
     "Sonakshi Sinha",
     "Arbaaz Khan"
+   ],
+   "p": [
+    9
    ]
   },
   "housefull-2-2012": {
@@ -2637,14 +3316,17 @@
    "b": [
     "/fyAOfkkxouFcxexrCWbTc66TmeV.jpg",
     "/dFWxntKbCML3lV1fOI3jkwpiyA1.jpg",
-    "/aMsXUCwa3WW3SAqh6xoycBkhtAC.jpg",
-    "/mjzYoUiAAGuW3BdKalLi3eSrtte.jpg",
-    "/6iZw7S2n84KyCgLjXfbQsp80ijU.jpg"
+    "/aMsXUCwa3WW3SAqh6xoycBkhtAC.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "John Abraham",
     "Riteish Deshmukh"
+   ],
+   "p": [
+    8,
+    8,
+    14
    ]
   },
   "talaash-2012": {
@@ -2652,14 +3334,17 @@
    "b": [
     "/aJIojufZhl5JG42rJ0H3LsMxId6.jpg",
     "/ewV29vI2FBu1TEbrK7CRIOCbNxh.jpg",
-    "/7yffEExNWEZc8Ykr8s5MAxcndil.jpg",
-    "/cfTh9kdO1RR8m5pr6DCVt5Gy7mC.jpg",
-    "/cwUTPF7cwwueEmBdlvkPjAVUYhx.jpg"
+    "/cfTh9kdO1RR8m5pr6DCVt5Gy7mC.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Kareena Kapoor Khan",
     "Rani Mukerji"
+   ],
+   "p": [
+    4,
+    2,
+    2
    ]
   },
   "yeh-jawaani-hai-deewani-2013": {
@@ -2675,54 +3360,70 @@
     "Ranbir Kapoor",
     "Deepika Padukone",
     "Aditya Roy Kapur"
+   ],
+   "p": [
+    4,
+    2,
+    4,
+    4,
+    4
    ]
   },
   "chennai-express-2013": {
    "tmdb": 205022,
    "b": [
-    "/6JpbbREGqdEtePnCwxJRcTNX2jZ.jpg",
     "/wReIzdhpW3bkVa93mduwaBUY1Wh.jpg",
     "/nUAYfjNTalDUuXLGkwEV631SujF.jpg",
     "/fJYOYfwfbkvo5JgHG41RL6Heddx.jpg",
-    "/ivGsPLi0EuxgpdsB25GvmgHahrE.jpg"
+    "/ksD5wDjOYyvXL9XcVHkcRACxlaT.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Deepika Padukone",
     "Nikitin Dheer"
+   ],
+   "p": [
+    2,
+    4,
+    5,
+    12
    ]
   },
   "bhaag-milkha-bhaag-2013": {
    "tmdb": 206324,
    "b": [
-    "/jp9qQXJTHczGOSar2pNntv5lEUJ.jpg",
-    "/eryhpwnyvEWnsDapQ9jwbam8itA.jpg"
+    "/jp9qQXJTHczGOSar2pNntv5lEUJ.jpg"
    ],
    "c": [
     "Farhan Akhtar",
     "Sonam Kapoor Ahuja",
     "Divya Dutta"
+   ],
+   "p": [
+    3
    ]
   },
   "krrish-3-2013": {
    "tmdb": 204435,
    "b": [
     "/rG2pFglPrNS1H0UmFu5z5KTTPtJ.jpg",
-    "/aX92akK7qyghXkR6t8Qe8XEWZVa.jpg",
-    "/hPc9LExfkbn0XHfIKaYxeoiSCWP.jpg",
-    "/4cy5EOTl6bP1WCMTHyT96ZFBUDZ.jpg",
-    "/5iLmF2UkIQ39M1rqThXGRwUF9xe.jpg"
+    "/c98ouUunUqypiOTDZxkKkD48Qzt.jpg",
+    "/jq2J3w5Yykh6EkwCNYjPgCM5gLQ.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Priyanka Chopra Jonas",
     "Vivek Oberoi"
+   ],
+   "p": [
+    3,
+    4,
+    2
    ]
   },
   "dhoom-3-2013": {
    "tmdb": 44977,
    "b": [
-    "/asmCFd6BnqPkwIj0jHzcJXgNJvi.jpg",
     "/3SmbEb7T2Ypg5vBwLflLeVXkkQ1.jpg",
     "/afWgwncq3pKVw1eJjPlYXbP1G8t.jpg"
    ],
@@ -2730,6 +3431,10 @@
     "Aamir Khan",
     "Abhishek Bachchan",
     "Katrina Kaif"
+   ],
+   "p": [
+    4,
+    6
    ]
   },
   "ram-leela-2013": {
@@ -2739,12 +3444,19 @@
     "/lkjD3wgad9bJyGsVREYjmVbfX9S.jpg",
     "/bn9cTVjTchNIIitMFpcVoYocU8x.jpg",
     "/paYzpJxzR6GNZhBpFPYgJen3LKn.jpg",
-    "/g14pYtVRoimlTBRF2osMnxHW8g3.jpg"
+    "/2wVvI965k2DFa1OkV3YTcHjkPWY.jpg"
    ],
    "c": [
     "Ranveer Singh",
     "Deepika Padukone",
     "Richa Chadha"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    10,
+    2
    ]
   },
   "aashiqui-2-2013": {
@@ -2753,13 +3465,20 @@
     "/hj7Vnb3YT7fLLcaxkFoTpm9VhsD.jpg",
     "/hkuN8K3S3OlVtDYxTJhuhdw26jJ.jpg",
     "/cpMszrx8BFVfmq3ZBrL6RVQvO2V.jpg",
-    "/aZIO2OVBEmGIi11fmxX9xZsnA9C.jpg",
-    "/pmXWpNM7pvkUGURWcC2rfbnoW3W.jpg"
+    "/pmXWpNM7pvkUGURWcC2rfbnoW3W.jpg",
+    "/mHGbBIijkJg3QfiIdebqpLSlH84.jpg"
    ],
    "c": [
     "Aditya Roy Kapur",
     "Shraddha Kapoor",
     "Shaad Randhawa"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "kai-po-che-2013": {
@@ -2773,6 +3492,11 @@
     "Sushant Singh Rajput",
     "Rajkummar Rao",
     "Amit Sadh"
+   ],
+   "p": [
+    3,
+    7,
+    7
    ]
   },
   "special-26-2013": {
@@ -2785,6 +3509,10 @@
     "Akshay Kumar",
     "Anupam Kher",
     "Manoj Bajpayee"
+   ],
+   "p": [
+    4,
+    5
    ]
   },
   "fukrey-2013": {
@@ -2796,21 +3524,31 @@
     "Pulkit Samrat",
     "Varun Sharma",
     "Manjot Singh"
+   ],
+   "p": [
+    4
    ]
   },
   "raanjhanaa-2013": {
    "tmdb": 191121,
    "b": [
-    "/iZbLaQuPNACDXb9xci9VsYnc0uV.jpg",
-    "/9Ws6Ayncx7OhKuC9tLU786Va52U.jpg",
     "/Otu2W303Mzj5LMKsLFEwkds0NX.jpg",
     "/lnB3JiuzIjaHIwvsF0O7pVsTFro.jpg",
-    "/5z7tOgTqoMB3s15lxO7ElDcyat6.jpg"
+    "/gVQcvDLtrADCb9XvHluwCulzjL.jpg",
+    "/oIRLvuTdrL7NrWdxFOxIYUMbJT8.jpg",
+    "/uXS36c4447ncEqmdILcty83C0I4.jpg"
    ],
    "c": [
     "Dhanush",
     "Sonam Kapoor Ahuja",
     "Abhay Deol"
+   ],
+   "p": [
+    2,
+    3,
+    2,
+    2,
+    4
    ]
   },
   "go-goa-gone-2013": {
@@ -2824,21 +3562,29 @@
     "Kunal Kemmu",
     "Anand Tiwari",
     "Vir Das"
+   ],
+   "p": [
+    3,
+    3,
+    4
    ]
   },
   "queen-2014": {
    "tmdb": 247645,
    "b": [
     "/laKTtxs7jq64sDHzvbjeT7V2oBa.jpg",
-    "/hY4ip6MemJ1Gm1BBgYpyOAcLxul.jpg",
-    "/joruxd7hLz00dyA6CxtLrycIWUa.jpg",
-    "/80o9QMsKOqULTcnQGumwlZrlnBW.jpg",
-    "/sKaL8AYLaj8nNAwN16x0qg8UiSc.jpg"
+    "/86TFi8RhHbWvzmge4Nvs93vAEle.jpg",
+    "/mZheXsLCukvyq6pguObEJFRJVey.jpg"
    ],
    "c": [
     "Kangana Ranaut",
     "Rajkummar Rao",
     "Lisa Haydon"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "pk-2014": {
@@ -2847,28 +3593,34 @@
     "/gxfvtq5eYiClS2X7hxAAPBNrbWA.jpg",
     "/dYlQupV93uGiaNccgNUhliHpSKf.jpg",
     "/qkKTcxKoZnlTwFQT8lL7OroYNeG.jpg",
-    "/nrnFleTpwwsyGUp6p5czj81hVGi.jpg",
-    "/72hbPhoC05h4XcYFpdkSDmnjFzn.jpg"
+    "/72hbPhoC05h4XcYFpdkSDmnjFzn.jpg",
+    "/cG1rORYv6ExUh1z86i4fazUOLO0.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Anushka Sharma",
     "Saurabh Shukla"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    4,
+    2
    ]
   },
   "haider-2014": {
    "tmdb": 280795,
    "b": [
-    "/tiyqwRBKVyLgKwVNicKjKvjaLXf.jpg",
-    "/kOjl1eGMjvEivfcAUnfwTtTouMb.jpg",
-    "/61c3BnixSvbHejc5vG2yDjNAekC.jpg",
-    "/kZuNsU43Tm5OMP3UX9M5GY98W8k.jpg",
-    "/bbd3XvJfY5MppOoYKl447HKjKXp.jpg"
+    "/5cKvDZrsAwlBlTLQVGkEfD5hxNG.jpg"
    ],
    "c": [
     "Shahid Kapoor",
     "Tabu",
     "Kay Kay Menon"
+   ],
+   "p": [
+    3
    ]
   },
   "2-states-2014": {
@@ -2877,13 +3629,20 @@
     "/ko21gTfAYegiLXKAZ9K5JGRJtWz.jpg",
     "/dLNbqq5YHJALCdQiEK0agiDfbNF.jpg",
     "/zA4V14Lz5UCeQ8EsDqutsu3Df8D.jpg",
-    "/7TrdbI0ef0KXe6raLyiV8Uk2o9t.jpg",
-    "/bMnT3srk5lJL8dLadvQMUhc5WLz.jpg"
+    "/bMnT3srk5lJL8dLadvQMUhc5WLz.jpg",
+    "/mwczRHU9fpP60rzUH7sNSscilp3.jpg"
    ],
    "c": [
     "Alia Bhatt",
     "Arjun Kapoor",
     "Amrita Singh"
+   ],
+   "p": [
+    2,
+    2,
+    6,
+    2,
+    3
    ]
   },
   "kick-2014": {
@@ -2891,14 +3650,21 @@
    "b": [
     "/3uHa0RPqnPdz9ruouzkNtn9Oo38.jpg",
     "/f69L2DrMAigsah65Yd818TG9Vvw.jpg",
-    "/vXiUaEqFMRyNAUlu1ZEnfXQcwDC.jpg",
-    "/kKV1bzmCsOMngstJP8bWKmgNiHK.jpg",
-    "/y0pUUKr52ywgvE84PcDqKgx2TOR.jpg"
+    "/23KVzjojgxxCbqkYQ2ErQgttq7d.jpg",
+    "/zjirSuPL5IETfcyOiXeFsrRkHCz.jpg",
+    "/Abp0sBYGrEqsJyO1VKOI16oLJIz.jpg"
    ],
    "c": [
     "Salman Khan",
     "Jacqueline Fernandez",
     "Randeep Hooda"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    3,
+    2
    ]
   },
   "happy-new-year-2014": {
@@ -2906,14 +3672,21 @@
    "b": [
     "/7M0zRtYljRVFqrDdFeiq30evjgH.jpg",
     "/sQrKFUj4vRKgsPwJN2hwTWezpWX.jpg",
-    "/n5OFaiFO0ENrPOT2nonqcyMtlq3.jpg",
     "/9DG57xNrXmqxmqqxyzQk1HXI5i5.jpg",
-    "/k3OfhFR2ej3RC4Ec5xOjVJz9Hta.jpg"
+    "/k3OfhFR2ej3RC4Ec5xOjVJz9Hta.jpg",
+    "/zWvk2URFlvrZzlBhiHPueCYqfyw.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Deepika Padukone",
     "Abhishek Bachchan"
+   ],
+   "p": [
+    6,
+    6,
+    2,
+    7,
+    5
    ]
   },
   "mary-kom-2014": {
@@ -2925,21 +3698,25 @@
     "Priyanka Chopra Jonas",
     "Darshan Kumaar",
     "Shishir Sharma"
+   ],
+   "p": [
+    3
    ]
   },
   "highway-2014": {
    "tmdb": 252841,
    "b": [
     "/bSEzTc9K5m5F5Son7A3ze3z29se.jpg",
-    "/95C5KI644zDEahW56oNvpWaZOXR.jpg",
-    "/wVEuoftSFyWLAy9cGULZCQdRyzM.jpg",
-    "/t0XcXdGiiX5vLDX8odvmmvDjXnq.jpg",
-    "/56752OeofmRkhs0Ad2WbV5IYvJo.jpg"
+    "/wVEuoftSFyWLAy9cGULZCQdRyzM.jpg"
    ],
    "c": [
     "Alia Bhatt",
     "Randeep Hooda",
     "Durgesh Kumar"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "humpty-sharma-ki-dulhania-2014": {
@@ -2952,6 +3729,10 @@
     "Varun Dhawan",
     "Alia Bhatt",
     "Ashutosh Rana"
+   ],
+   "p": [
+    3,
+    5
    ]
   },
   "hasee-toh-phasee-2014": {
@@ -2965,6 +3746,11 @@
     "Sidharth Malhotra",
     "Parineeti Chopra",
     "Adah Sharma"
+   ],
+   "p": [
+    3,
+    2,
+    2
    ]
   },
   "singham-returns-2014": {
@@ -2976,34 +3762,49 @@
     "Ajay Devgn",
     "Kareena Kapoor Khan",
     "Amole Gupte"
+   ],
+   "p": [
+    1
    ]
   },
   "bang-bang-2014": {
    "tmdb": 283589,
    "b": [
-    "/bcNcuocvcfYmc3iirLLrktIj7KV.jpg",
     "/elnKkScRxjM1SBG76Lcf0jEBVFx.jpg",
     "/ck5vu7Htqgu02nbb0LuV55aH0RN.jpg",
     "/kmQxQT2MzqwSkXIlVN1uygXk5fC.jpg",
-    "/rIm7D7PrQoEmnCx9YSPTdSYr35g.jpg"
+    "/rIm7D7PrQoEmnCx9YSPTdSYr35g.jpg",
+    "/gW7NE6tNFMrryEiR4JEAXQKDuf1.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Katrina Kaif",
     "Danny Denzongpa"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "holiday-2014": {
    "tmdb": 273886,
    "b": [
-    "/a0VJS0LhBTqUoCbaIrEXfcaIDzK.jpg",
+    "/tmM5FKI4RUBgRmy6nujwtdyvd4A.jpg",
     "/ejo3zXblHPdwtAuk8jI2SZZph6N.jpg",
-    "/tmM5FKI4RUBgRmy6nujwtdyvd4A.jpg"
+    "/a0VJS0LhBTqUoCbaIrEXfcaIDzK.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Sonakshi Sinha",
     "Freddy Daruwala"
+   ],
+   "p": [
+    0,
+    1,
+    1
    ]
   },
   "ek-villain-2014": {
@@ -3011,13 +3812,17 @@
    "b": [
     "/pbi3oXsERjuTZ32XFJDjkslQGl9.jpg",
     "/kOVfiFVeRPxMpgMagBcj16KmK8q.jpg",
-    "/8wRTUjQGwCNmVcgnShmhf8MrAKy.jpg",
-    "/mI09w1iT9XkFEJR47QliH0TTcCS.jpg"
+    "/8wRTUjQGwCNmVcgnShmhf8MrAKy.jpg"
    ],
    "c": [
     "Sidharth Malhotra",
     "Shraddha Kapoor",
     "Riteish Deshmukh"
+   ],
+   "p": [
+    2,
+    3,
+    2
    ]
   },
   "bajrangi-bhaijaan-2015": {
@@ -3033,21 +3838,27 @@
     "Salman Khan",
     "Harshaali Malthotra",
     "Nawazuddin Siddiqui"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "bajirao-mastani-2015": {
    "tmdb": 362045,
    "b": [
-    "/zXAPdxRrORrZbCjNvkGZXjS5oPw.jpg",
-    "/3AzXdOm4Ul4Q9rmge4Otu5hcXZ1.jpg",
-    "/wqe6GXolmOtRTYxImtZQkKH35EA.jpg",
-    "/aoHMVuly4VrwoT2OKv7ZbYIaCY0.jpg",
-    "/hBFrzaIAnSo7Rz6F6Z2n29tVzK2.jpg"
+    "/aoHMVuly4VrwoT2OKv7ZbYIaCY0.jpg"
    ],
    "c": [
     "Ranveer Singh",
     "Deepika Padukone",
     "Priyanka Chopra Jonas"
+   ],
+   "p": [
+    2
    ]
   },
   "piku-2015": {
@@ -3055,14 +3866,21 @@
    "b": [
     "/j7GxWXWMLWhC2qofij7ycooxGro.jpg",
     "/uTyXPP72WPqqYnA9PjxApmFM3ux.jpg",
-    "/ysPvKsHW1bsUtuEanouwTOzwro4.jpg",
     "/ciwm4nO2sPmjaIZBSKWkNhV7RnR.jpg",
-    "/sxUyKulpOqvVfWTO5nPwZTHXATC.jpg"
+    "/sxUyKulpOqvVfWTO5nPwZTHXATC.jpg",
+    "/dUR7WzCEQjC8lbKc5r40Bqd8cEI.jpg"
    ],
    "c": [
     "Deepika Padukone",
     "Amitabh Bachchan",
     "Irrfan Khan"
+   ],
+   "p": [
+    2,
+    3,
+    3,
+    3,
+    2
    ]
   },
   "dilwale-2015": {
@@ -3070,20 +3888,23 @@
    "b": [
     "/axCqDdiznyQxmTO2hjYjDPYHZvO.jpg",
     "/reJytSoTEqD9wJCbTQGTxp6aTFA.jpg",
-    "/iF7XBuFDj5x3on2YfwiBxyQYiGI.jpg",
     "/tlQIqQzG03FpcMOY3iYE5hCDAUo.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Kajol",
     "Varun Dhawan"
+   ],
+   "p": [
+    2,
+    2,
+    3
    ]
   },
   "tanu-weds-manu-returns-2015": {
    "tmdb": 336211,
    "b": [
     "/p9129KXaes7Y8f6on3seG2ntAov.jpg",
-    "/xZbereNXjKCxKUvoaLafnRSKWgy.jpg",
     "/94lsw8JnmAPkTyuEBrrqTAGLGXL.jpg",
     "/wWdzbPTDqj81CUgrYkqXHzeWmAI.jpg",
     "/kp46CT79wxtjyRnkI4qvVHFl6xu.jpg"
@@ -3092,63 +3913,92 @@
     "Kangana Ranaut",
     "R. Madhavan",
     "Jimmy Shergill"
+   ],
+   "p": [
+    3,
+    3,
+    3,
+    2
    ]
   },
   "drishyam-2015": {
    "tmdb": 352173,
    "b": [
     "/8xnjsw3Oh3zrT6Pu1WVp8dQYatT.jpg",
-    "/3nmoKoDK18u9acEusVsKanyQ1dL.jpg",
     "/5jxesZtbjNtsDitSBvK1amtd7o2.jpg",
     "/jMHTxJqPxV4h21YpFpzIaPJLf43.jpg",
-    "/fbaGp5k5hqUyGumQl4wf7MgpSK8.jpg"
+    "/fbaGp5k5hqUyGumQl4wf7MgpSK8.jpg",
+    "/cZrEGmxvHwxvGiFYkoFr56x5h6.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Tabu",
     "Shriya Saran"
+   ],
+   "p": [
+    4,
+    4,
+    2,
+    3,
+    2
    ]
   },
   "dil-dhadakne-do-2015": {
    "tmdb": 338065,
    "b": [
-    "/cqMeVC9fvb2iUDVSUvAzq3kBMEY.jpg",
-    "/sDeMu67OcMBwxsjfDlUSPCcai5L.jpg",
     "/8YQS9IQluLxxYJALWnhJodbDmy5.jpg",
     "/lKHV7I0vBOctPFvfztAO5qf1I4S.jpg",
-    "/tvu5xHWiq1jTQjlCDpMKw8NpPiN.jpg"
+    "/tvu5xHWiq1jTQjlCDpMKw8NpPiN.jpg",
+    "/uy36sa09j0N3dyaOE2xEEKlr7Vj.jpg",
+    "/vZbgikGaGbx16rZ5f9ykYwA0d4S.jpg"
    ],
    "c": [
     "Ranveer Singh",
     "Anil Kapoor",
     "Shefali Shah"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    2,
+    4
    ]
   },
   "baby-2015": {
    "tmdb": 314389,
    "b": [
-    "/pbxGT9CLQz6PsRXKaoolD45XAxS.jpg",
-    "/39kYR86XoJId5RBtuYjZzkNQty1.jpg",
     "/A87mtobgM8W7HeR9Yj90I0hYsWM.jpg",
     "/w94ZL3AcTZpebSLyhKuYfdeeuV6.jpg",
+    "/39kYR86XoJId5RBtuYjZzkNQty1.jpg",
+    "/a7Th7Qa1Nd91HfdLaHQheLDtLgi.jpg",
     "/po4KKEvcMvLLwGQAx3960WZUKo8.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Anupam Kher",
     "Kay Kay Menon"
+   ],
+   "p": [
+    1,
+    1,
+    1,
+    1,
+    1
    ]
   },
   "prem-ratan-dhan-payo-2015": {
    "tmdb": 362136,
    "b": [
-    "/3VtmfgtiIO4w8HPSY7xL0sSOCHj.jpg",
     "/wGfRPuSE633OLJnHpoYusq4SzhF.jpg"
    ],
    "c": [
     "Salman Khan",
     "Sonam Kapoor Ahuja",
     "Neil Nitin Mukesh"
+   ],
+   "p": [
+    2
    ]
   },
   "abcd-2-2015": {
@@ -3157,13 +4007,18 @@
     "/aLrx2d1JT2LnhdHp0Nm8sF9KiaN.jpg",
     "/hlxtErEvEe3kpd8ifyUnOTejkM2.jpg",
     "/lDLLdl4Phf0CnCe8TBFRii38nQy.jpg",
-    "/wPXrx7POoweZOAEOoW3QeWWuOkL.jpg",
-    "/mv6e6fhmjHwcCjeqCRQByl5WzXN.jpg"
+    "/wPXrx7POoweZOAEOoW3QeWWuOkL.jpg"
    ],
    "c": [
     "Prabhu Deva",
     "Varun Dhawan",
     "Shraddha Kapoor"
+   ],
+   "p": [
+    4,
+    5,
+    3,
+    5
    ]
   },
   "badlapur-2015": {
@@ -3176,56 +4031,60 @@
     "Varun Dhawan",
     "Nawazuddin Siddiqui",
     "Huma Qureshi"
+   ],
+   "p": [
+    1,
+    1
    ]
   },
   "dangal-2016": {
    "tmdb": 360814,
    "b": [
-    "/5qjbu7po6eqLNd4kUPAyIpFRwQK.jpg",
-    "/nUObVoksSWpBUlX80wN1PNq8iiK.jpg",
-    "/fJqEpNyq0GipM3YvXarfuX6NjaO.jpg",
-    "/3NExq1nUemxHx4oyoiv4t8e5J1f.jpg",
-    "/cKtSX9xTPNMkjoA7XAlgonmd2G5.jpg"
+    "/eCkQEWMXk2uzWSVk8cpktYuuD9n.jpg",
+    "/l0fNAHLOFReQJsxCOmGWvJDnimn.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Fatima Sana Shaikh",
     "Sanya Malhotra"
+   ],
+   "p": [
+    6,
+    5
    ]
   },
   "sultan-2016": {
    "tmdb": 376812,
    "b": [
-    "/74bUfGDD0kJ53M334vQcbJRzsI8.jpg",
-    "/zevBAAJjUpQTsrRVx2CRTvNXi9r.jpg",
-    "/47jrTNZodKtfoCbgqczmSVYw2PB.jpg"
+    "/74bUfGDD0kJ53M334vQcbJRzsI8.jpg"
    ],
    "c": [
     "Salman Khan",
     "Anushka Sharma",
     "Randeep Hooda"
+   ],
+   "p": [
+    2
    ]
   },
   "neerja-2016": {
    "tmdb": 376869,
    "b": [
-    "/dqsfaex2abk3lvWwIfsdfcOF3fx.jpg",
-    "/pLzuD92mCb5o4Pcnpk5dathwChW.jpg",
-    "/jRGqzkU7rZ0aXoD2sxtWoyp7Fr4.jpg",
-    "/b1Qx4rAwyT4OVIJKxoXCbr9nJK6.jpg"
+    "/pLzuD92mCb5o4Pcnpk5dathwChW.jpg"
    ],
    "c": [
     "Sonam Kapoor Ahuja",
     "Shabana Azmi",
     "Shekhar Ravjiani"
+   ],
+   "p": [
+    3
    ]
   },
   "airlift-2016": {
    "tmdb": 375290,
    "b": [
     "/wpqsqeiFa7hLBtEIQYtvARiSSDI.jpg",
-    "/e978yskNMNfQTiOY4tu0a0Vf8l9.jpg",
-    "/nUbgxr4J856WO0s8wHNZhH2JCMY.jpg",
     "/81gh1HaUqpQ7iExD0ySN74LdasY.jpg",
     "/4dwGiIWlXiHIfjmCuZR6owCHEuU.jpg"
    ],
@@ -3233,26 +4092,31 @@
     "Akshay Kumar",
     "Nimrat Kaur",
     "Inaamulhaq"
+   ],
+   "p": [
+    2,
+    2,
+    4
    ]
   },
   "m-s-dhoni-the-untold-story-2016": {
    "tmdb": 388333,
    "b": [
-    "/oQCrHuAqqQCJ5H2gvAbsXd0T4Sw.jpg",
-    "/bdDRw5hOpJOsUvd5PX9QmGlbgx2.jpg",
-    "/clG0lESkEYd0cc9W9AeiqKUUz0z.jpg"
+    "/oQCrHuAqqQCJ5H2gvAbsXd0T4Sw.jpg"
    ],
    "c": [
     "Sushant Singh Rajput",
     "Anupam Kher",
     "Disha Patani"
+   ],
+   "p": [
+    3
    ]
   },
   "ae-dil-hai-mushkil-2016": {
    "tmdb": 393445,
    "b": [
     "/YmrlTsqhmFsWo50QawaKTHOql7.jpg",
-    "/8RUoLbeGUISeriavIifx4oGet7A.jpg",
     "/wAtrSPjTjdpGRDudIaoeIUPJKoK.jpg",
     "/gUvRiEoytNmS7FAmijDBZe4fE89.jpg",
     "/oU09JO2p0YO0yUrY0mLmRrTB2YF.jpg"
@@ -3261,6 +4125,12 @@
     "Ranbir Kapoor",
     "Anushka Sharma",
     "Aishwarya Rai Bachchan"
+   ],
+   "p": [
+    2,
+    2,
+    4,
+    3
    ]
   },
   "dear-zindagi-2016": {
@@ -3269,125 +4139,156 @@
     "/iiKl1dtPLHDiu2r27g32b8Skr0f.jpg",
     "/d2plahqbICvNTAvhk2lM0HojJGG.jpg",
     "/awoUbrkD5C0fYVHuwRlGPxO26NS.jpg",
-    "/xzxqNw2Xq6J6c8xlUA4LyuTMIXi.jpg",
-    "/ahQXjM5TCletMFnbGfYUJyqwGCN.jpg"
+    "/ahQXjM5TCletMFnbGfYUJyqwGCN.jpg",
+    "/jJbM8TeRlVRMzQVqIbUxLdUClp4.jpg"
    ],
    "c": [
     "Alia Bhatt",
     "Shah Rukh Khan",
     "Kunal Kapoor"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    3
    ]
   },
   "kapoor-sons-2016": {
    "tmdb": 374173,
    "b": [
-    "/A1TQEghkN2QuHQTwrziA5ttfqib.jpg",
-    "/bDvnsJvZUAp9kAGHmUnDwcvuxsm.jpg",
     "/xuF6qhtc7Q79Fh2aJxRJAX3YgbE.jpg",
     "/iUgYOGzlMaFRUNZWlaiVeactNiz.jpg",
-    "/sKqqgF4ULC4f8ZDEaGI83S5dP1y.jpg"
+    "/sKqqgF4ULC4f8ZDEaGI83S5dP1y.jpg",
+    "/yAhefiXg8n5lgUDc7r7vF6tw7m9.jpg",
+    "/vujwMENzYlYCGMfn8h7kpFrmkfL.jpg"
    ],
    "c": [
     "Sidharth Malhotra",
     "Fawad Khan",
     "Alia Bhatt"
+   ],
+   "p": [
+    8,
+    3,
+    2,
+    2,
+    2
    ]
   },
   "pink-2016": {
    "tmdb": 415358,
    "b": [
-    "/kNXGRVVzJCtfAVWNqqn2INpp4wK.jpg",
     "/cbzpBT9hAFcBfArUIinaRau93UP.jpg",
     "/bUgj5zx6MGHleT37HJJErlP3Zc6.jpg",
     "/v2zQinU6ue6StybK899tHxklgX2.jpg",
-    "/aGZVJCUrBbQFOfYNHxEEW631sNh.jpg"
+    "/zM1C063pNiZsVZUILPjMS7yx4Dn.jpg"
    ],
    "c": [
     "Amitabh Bachchan",
     "Taapsee Pannu",
     "Kirti Kulhari"
+   ],
+   "p": [
+    2,
+    3,
+    4,
+    2
    ]
   },
   "rustom-2016": {
    "tmdb": 392572,
    "b": [
-    "/a7sHhxRbIt2TXS2HS2R1FFIXog6.jpg",
-    "/nENWLY37QDx3dEHT3bX6sEYdzZQ.jpg",
-    "/7qUXH2rsD5ldXq6DTESKMI8Ekxy.jpg"
+    "/nENWLY37QDx3dEHT3bX6sEYdzZQ.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Ileana D'Cruz",
     "Esha Gupta"
+   ],
+   "p": [
+    3
    ]
   },
   "housefull-3-2016": {
    "tmdb": 391779,
    "b": [
-    "/p18H6kQKlPajCUI5lGJICBHxVqJ.jpg",
     "/A7Uju5g9rcZnKKeDN2Q4zwGSACB.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Abhishek Bachchan",
     "Riteish Deshmukh"
+   ],
+   "p": [
+    6
    ]
   },
   "baaghi-2016": {
    "tmdb": 391629,
    "b": [
-    "/sM6P9HR36glkzk02A9vGfr3x1Qs.jpg",
     "/5VKTBTheoNKGlMWcJVdYZLPJW9q.jpg"
    ],
    "c": [
     "Tiger Shroff",
     "Shraddha Kapoor",
     "Sunil Grover"
+   ],
+   "p": [
+    2
    ]
   },
   "udta-punjab-2016": {
    "tmdb": 398535,
    "b": [
-    "/1gffQ8ofNXZQtaY1GNPHlyoBUrV.jpg",
-    "/1y4krc1zQf1R7qXiioHZsg9EsBw.jpg",
-    "/gaNk6ebqs7YgbJJbsvPEt0YIa8I.jpg",
     "/6R57zX0zBLaPbH1MhNo5uPzRAip.jpg",
-    "/3uWd16h7ZUR3ccHCbZ81YAyDPVk.jpg"
+    "/hIb6xW6UHqkTyunQxs7yd2R5siV.jpg"
    ],
    "c": [
     "Shahid Kapoor",
     "Alia Bhatt",
     "Kareena Kapoor Khan"
+   ],
+   "p": [
+    2,
+    6
    ]
   },
   "fan-2016": {
    "tmdb": 377985,
    "b": [
-    "/3jsXJRxDr2rDItjeOtFcVcSvaHH.jpg",
-    "/3H73lwajun0ZcKVcm8m9XJSMIhy.jpg",
-    "/9yF1ILcahIc3oj7MP3j3KttYYJR.jpg",
-    "/kDNvdxpJBJQ98vcT5REBMptTRSI.jpg",
     "/2to4joHnmZPO2Hujf9OAFwn4HKh.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Deepika Amin",
     "Yogendra Tiku"
+   ],
+   "p": [
+    2
    ]
   },
   "toilet-ek-prem-katha-2017": {
    "tmdb": 441875,
    "b": [
-    "/bDnyCpHeO9SDODn2Fcsrtm4cM0A.jpg",
     "/2dbbPwh5Nb7FV4tqAJTg8FDbpm.jpg",
-    "/5FqE5tttmO2T1IxG5RXZXrpEoZM.jpg",
     "/m9KKUbwYkFPXICsMAGi61cpDLsQ.jpg",
-    "/gcaMf69uz09d117MNOfTkPZmRVh.jpg"
+    "/gcaMf69uz09d117MNOfTkPZmRVh.jpg",
+    "/wrG6HnGcpmzuPELSwlPYhDxhU6k.jpg",
+    "/hL9MIFcj8IW4Do1H4XNFZN7EP05.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Bhumi Pednekar",
     "Anupam Kher"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    4,
+    2
    ]
   },
   "hindi-medium-2017": {
@@ -3403,21 +4304,35 @@
     "Irrfan Khan",
     "Saba Qamar",
     "Sanjana Sanghi"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    3,
+    2
    ]
   },
   "tiger-zinda-hai-2017": {
    "tmdb": 441909,
    "b": [
     "/enSG6SDVjZOktOQbcPk2r2Jy4ND.jpg",
-    "/iYAwoF0BzgrqLfyy3G7n0LZEGTU.jpg",
-    "/n4DUwNeElag0sALmJm1VKSU3TCx.jpg",
     "/piVeENS5v0LShDxugtwzfwf1u3B.jpg",
-    "/385zdI1HKmwsYloYBPlSKlOylU4.jpg"
+    "/385zdI1HKmwsYloYBPlSKlOylU4.jpg",
+    "/nPvPDinnow4O6RpZO6bbcto7MYU.jpg",
+    "/uyDtCLisdSymOzD74BeKss7lvds.jpg"
    ],
    "c": [
     "Salman Khan",
     "Katrina Kaif",
     "Girish Karnad"
+   ],
+   "p": [
+    2,
+    3,
+    2,
+    2,
+    3
    ]
   },
   "golmaal-again-2017": {
@@ -3425,14 +4340,21 @@
    "b": [
     "/2JTqYozAkCUga9LSq64gI9CJ8Bm.jpg",
     "/cGxtmOAXPT4frwb23HH8VEM7sZa.jpg",
-    "/5pknLCMzo6qAwXGYtvAmkEDuWrT.jpg",
-    "/5tlpgVyR5v2uOlmm6wiZb7CI5q3.jpg",
-    "/vgo8L24gDPAKqFAXeQ5Cbqcw6cm.jpg"
+    "/ejN2px1DXyZCPZ4yLRK7xIwZezJ.jpg",
+    "/294rhQ0kAP7D0k1vMJ6XC0QTNfi.jpg",
+    "/bjvKEnVvZYYAp80I8DV1Co7yUu7.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Arshad Warsi",
     "Tusshar Kapoor"
+   ],
+   "p": [
+    5,
+    7,
+    3,
+    4,
+    4
    ]
   },
   "badrinath-ki-dulhania-2017": {
@@ -3448,6 +4370,13 @@
     "Varun Dhawan",
     "Alia Bhatt",
     "Shweta Basu Prasad"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "raees-2017": {
@@ -3455,27 +4384,37 @@
    "b": [
     "/9Ll7wDWDDCkHCRBYLI0rqjlQu2Y.jpg",
     "/ApIIXIAjjFS91VfFW2eveE5VFnO.jpg",
-    "/mZ7lqi6kPkPcN5WsueNalsiomU3.jpg",
-    "/4TokZi5JxyBiUoxhlaQgNXqBkm0.jpg",
-    "/iYVuiLTW05lKjOqtHYOM7iisszz.jpg"
+    "/iYVuiLTW05lKjOqtHYOM7iisszz.jpg",
+    "/m7ONHxlCgWC0JGcaSyb52Zjo489.jpg",
+    "/exXfaKAhVhoaCYbRKwlJHWVQKdJ.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Mahira Khan",
     "Nawazuddin Siddiqui"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    6
    ]
   },
   "jolly-llb-2-2017": {
    "tmdb": 412090,
    "b": [
     "/drftWVvyrLXQt859NEuR1jbGys7.jpg",
-    "/qXWNHWxWoSz6FNFlSKAtZIKPyy6.jpg",
-    "/68RimLRmPDq5QpsuNw838nQuaO7.jpg"
+    "/qXWNHWxWoSz6FNFlSKAtZIKPyy6.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Annu Kapoor",
     "Saurabh Shukla"
+   ],
+   "p": [
+    4,
+    8
    ]
   },
   "judwaa-2-2017": {
@@ -3483,29 +4422,35 @@
    "b": [
     "/u7XZEBUfDzupLbNItn6EEta8gzA.jpg",
     "/pbmJOOAZmX1NzROxDwT7ufALrOA.jpg",
-    "/xY1YlSARE1TxKCnjuEeWCnJGTr1.jpg",
     "/qDkpHh2Gwr34KQ2BvPVpRfP2lMZ.jpg",
-    "/AbgQ5sYGOj5pJlL7gWVYD9Lqc40.jpg"
+    "/AbgQ5sYGOj5pJlL7gWVYD9Lqc40.jpg",
+    "/vz6ox6139uWx3MLNuVYN9v3tb2e.jpg"
    ],
    "c": [
     "Varun Dhawan",
     "Jacqueline Fernandez",
     "Taapsee Pannu"
+   ],
+   "p": [
+    6,
+    4,
+    2,
+    2,
+    2
    ]
   },
   "secret-superstar-2017": {
    "tmdb": 441889,
    "b": [
-    "/yrQTyiJpki9dCuIU0bGhGXBu7Zh.jpg",
-    "/oKm6SfttPskPzfuMV28buFP4FQ6.jpg",
-    "/awkgUMnxD0oNjPOM43QBVpLJRQA.jpg",
-    "/kvjdaQpbcfGBETe0QTGqkZWxeY5.jpg",
-    "/xMsyJ1uYOLSPmDgn3SBJaKqMlhP.jpg"
+    "/l8kYToZj7niZtttF39PvPgjryRj.jpg"
    ],
    "c": [
     "Zaira Wasim",
     "Aamir Khan",
     "Meher Vij"
+   ],
+   "p": [
+    2
    ]
   },
   "bareilly-ki-barfi-2017": {
@@ -3514,43 +4459,58 @@
     "/vfWLVazXexMkpX8RBdYg6I6Lwvq.jpg",
     "/mthx2fkTwfphd93nsuwJ7Efx09K.jpg",
     "/dOY32Cqe2BMYyuK962O5G2SJ4Lq.jpg",
-    "/e5DSKghrz3QrDRxOJ9BshKSm57E.jpg",
-    "/8qB6lLXLVoQrvZsFOrli0sy4gBX.jpg"
+    "/8qB6lLXLVoQrvZsFOrli0sy4gBX.jpg",
+    "/ylA98Vhb6idxYXz1ZWH5PD6jKsP.jpg"
    ],
    "c": [
     "Kriti Sanon",
     "Ayushmann Khurrana",
     "Rajkummar Rao"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    3,
+    2
    ]
   },
   "padmaavat-2018": {
    "tmdb": 432527,
    "b": [
     "/50reJgWrWTXK3fvGh8idw71gxAO.jpg",
-    "/1UK6EZNqdRo8qafwXedM6F3VUVW.jpg",
-    "/7gi5hRQjQo72b2KKVEvewKogOrK.jpg",
-    "/ArQ6hVRT4Mr5Mnin9QRAu46u3nc.jpg",
-    "/nfkEtT7dFSXhgAXATyZT2B357KU.jpg"
+    "/y3jPWzJYXPHFzfdEaOrGfiKZTPF.jpg"
    ],
    "c": [
     "Deepika Padukone",
     "Shahid Kapoor",
     "Ranveer Singh"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "sanju-2018": {
    "tmdb": 496328,
    "b": [
-    "/XeJhxScCrZyoCVRLG3eUWbCyOz.jpg",
     "/bRIThcdwxPM8uRDWbvsHmwY2cnQ.jpg",
-    "/tNIYmBFGENlDH7nF3bDWUBmcbvf.jpg",
     "/pJgSJSMrwg1MOJnYNeQKsJvc39r.jpg",
-    "/3gCW9kwMs8OPLzJEPQikgv980m6.jpg"
+    "/3gCW9kwMs8OPLzJEPQikgv980m6.jpg",
+    "/oFxZXIX4NFllKGalnW3kzErRLCH.jpg",
+    "/mT2VlOhdKM83domggZrHfDHKole.jpg"
    ],
    "c": [
     "Ranbir Kapoor",
     "Paresh Rawal",
     "Vicky Kaushal"
+   ],
+   "p": [
+    2,
+    5,
+    5,
+    2,
+    2
    ]
   },
   "andhadhun-2018": {
@@ -3566,6 +4526,13 @@
     "Ayushmann Khurrana",
     "Tabu",
     "Radhika Apte"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "stree-2018": {
@@ -3581,6 +4548,13 @@
     "Shraddha Kapoor",
     "Rajkummar Rao",
     "Aparshakti Khurana"
+   ],
+   "p": [
+    4,
+    2,
+    5,
+    5,
+    2
    ]
   },
   "raazi-2018": {
@@ -3589,13 +4563,18 @@
     "/gsKNlRSAjR7oZQyvGBfU110VeC2.jpg",
     "/d4Muk8ONJPdnSy80tv2LYBxIiOw.jpg",
     "/fRxMZj88ImU80Gzlv2tFXg8X4I4.jpg",
-    "/ndGFl0LSI035uv9FiSuCqPCl9YO.jpg",
     "/rEZKGJcxeggKperSUhevjt6a0KY.jpg"
    ],
    "c": [
     "Alia Bhatt",
     "Vicky Kaushal",
     "Rajit Kapoor"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    2
    ]
   },
   "badhaai-ho-2018": {
@@ -3604,28 +4583,36 @@
     "/wFOgP3PX907fhfVpeP3YItmPQtS.jpg",
     "/tlef3Dp0bBefRrydyxje1ceBFUh.jpg",
     "/hpMt1JotGdcxUlxFjzMCgBmsbZz.jpg",
-    "/w9mv31gBIpHDT4hdnldKVCxXD2u.jpg",
-    "/vlE4xUP5xSuQnczeqgjOv3NMt39.jpg"
+    "/vlE4xUP5xSuQnczeqgjOv3NMt39.jpg",
+    "/oZRdA04fLeMMVe2bK0cmtQ0wTPF.jpg"
    ],
    "c": [
     "Ayushmann Khurrana",
     "Neena Gupta",
     "Gajraj Rao"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    2,
+    2
    ]
   },
   "simmba-2018": {
    "tmdb": 496524,
    "b": [
     "/1oEBCKVKC49By9RBTbsae8RO9Nh.jpg",
-    "/fGYTO7BJzKdgLB2CSjNvYISjZtE.jpg",
-    "/zCtXF4IGzXj0W50uGZQfnx1ErtF.jpg",
-    "/evOSUKiGwPdkASa3Np2PHwVcs9o.jpg",
-    "/nJrOFvqMBk7xUilxa2oH5y9CIjY.jpg"
+    "/f0jvFH5hIn7RWhpehQ4L4pnqJoA.jpg"
    ],
    "c": [
     "Ranveer Singh",
     "Sara Ali Khan",
     "Sonu Sood"
+   ],
+   "p": [
+    6,
+    5
    ]
   },
   "sonu-ke-titu-ki-sweety-2018": {
@@ -3633,74 +4620,105 @@
    "b": [
     "/wAWVeeFCtLIGEOnUiMTFiMqlXgS.jpg",
     "/DlFS2GYB684TGnf2yp6ZQwsYG1.jpg",
-    "/f96WkAl8KzOJKy1ABq4NNZYruzE.jpg",
-    "/c6apJcCHsMgTG3MoVx8eHbrqaSd.jpg",
-    "/oLVndjLl34uzI8q5rOrM4mmLWp1.jpg"
+    "/oLVndjLl34uzI8q5rOrM4mmLWp1.jpg",
+    "/2WoNi3MOahEFXajvKaNDYg0osYz.jpg",
+    "/c2X5BVlOKmvtrqNSjoEcHJVa3rY.jpg"
    ],
    "c": [
     "Kartik Aaryan",
     "Nushrratt Bharuccha",
     "Sunny Singh"
+   ],
+   "p": [
+    3,
+    4,
+    2,
+    5,
+    3
    ]
   },
   "veere-di-wedding-2018": {
    "tmdb": 483189,
    "b": [
     "/A6m01QHo92gaM7VCbOyNNBsgjFT.jpg",
-    "/g94XZsm9YCU50hszWAzX2V9RsH6.jpg",
     "/7sJYlKRmPBmRaG4bU54vNNJpSf8.jpg",
     "/maoaY9lH4fqiAl4TmqYPiVUaGYC.jpg",
-    "/dJuz1f5rWNXYi6zJCQoXNm0Rrxs.jpg"
+    "/dJuz1f5rWNXYi6zJCQoXNm0Rrxs.jpg",
+    "/7PpIjQS5a8eiwoqp22M4Iim2Sxk.jpg"
    ],
    "c": [
     "Kareena Kapoor Khan",
     "Sonam Kapoor Ahuja",
     "Swara Bhasker"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    4,
+    4
    ]
   },
   "pad-man-2018": {
    "tmdb": 447856,
    "b": [
     "/A3xIs6QYgOOiOK0vqT7boxlAJll.jpg",
-    "/aV8h8QBX1lOpZITqbjnO2KvqNj6.jpg",
-    "/6KkjAW3kfFuCgUwp5Log92zjJFa.jpg",
-    "/tMhLTBJfAR6M0bOabMSdAXObaV0.jpg",
-    "/vhggVFflmvombWUZzwsnYaJcFNP.jpg"
+    "/vhggVFflmvombWUZzwsnYaJcFNP.jpg",
+    "/vEZMcRpUHQlU2JaM21oNGiewAQ5.jpg",
+    "/irvP6P02E7V5FUbrYBFAsNFEV05.jpg",
+    "/x3wYhS7x0bKzJDtctedA05s9a9b.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Radhika Apte",
     "Sonam Kapoor Ahuja"
+   ],
+   "p": [
+    4,
+    2,
+    2,
+    10,
+    2
    ]
   },
   "race-3-2018": {
    "tmdb": 496320,
    "b": [
     "/348FFQQU0wj7mMXshgBrYwrNgWZ.jpg",
-    "/4XHjwauS5MC5tvkrNYWBxtw3Twn.jpg",
-    "/1H2UnaGjJpwLWJBccEFoZxNm53Y.jpg",
     "/7dRqlZQJ4QaC1q7VJssDVadOfJp.jpg",
-    "/yN6TgNqUN0dkiOhqj7ZbPcf8t1D.jpg"
+    "/jKlpW4a48vxdKbNVkRbxpPrf1QC.jpg"
    ],
    "c": [
     "Salman Khan",
     "Anil Kapoor",
     "Bobby Deol"
+   ],
+   "p": [
+    8,
+    2,
+    2
    ]
   },
   "baaghi-2-2018": {
    "tmdb": 496316,
    "b": [
-    "/vwBVoaqBeiHRw5qvGuhAA2gk7y5.jpg",
     "/ihCUYxDOPzJEM1AyKl8NOVB3XXP.jpg",
-    "/ctxvLFsRe5NjWESl3zza2Pu3z9l.jpg",
-    "/tco0PfL5VU40W9oNjrQGD3fuOZq.jpg",
-    "/3j7SUkSxDTQ922tp5o7EldNi7Pn.jpg"
+    "/3j7SUkSxDTQ922tp5o7EldNi7Pn.jpg",
+    "/rVKBv8OQ272zsANGyHNM84ayBS5.jpg",
+    "/q2vidA6ZNE0rRGfClyPPw2JYEZR.jpg",
+    "/InoJ6tKqtACxsxi4kgYHsiSVbN.jpg"
    ],
    "c": [
     "Tiger Shroff",
     "Disha Patani",
     "Manoj Bajpayee"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    4,
+    3
    ]
   },
   "zero-2018": {
@@ -3716,21 +4734,27 @@
     "Shah Rukh Khan",
     "Anushka Sharma",
     "Katrina Kaif"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    5,
+    2
    ]
   },
   "uri-the-surgical-strike-2019": {
    "tmdb": 554600,
    "b": [
-    "/gEDzACsdPbsHZQ0I80FLYFCf2nt.jpg",
-    "/wDVAbEB1gUMXzpVKyAqv6rOOY2R.jpg",
-    "/S3EIcOUQYxgd3QzjOo2rZJ2MN8.jpg",
-    "/byB5eBTQepTAaAYHq5QbLLU9iTS.jpg",
-    "/c5Ebgs6syHBoRMFVQ6O3BpDD8jR.jpg"
+    "/byB5eBTQepTAaAYHq5QbLLU9iTS.jpg"
    ],
    "c": [
     "Vicky Kaushal",
     "Paresh Rawal",
     "Yami Gautam Dhar"
+   ],
+   "p": [
+    2
    ]
   },
   "gully-boy-2019": {
@@ -3742,6 +4766,9 @@
     "Ranveer Singh",
     "Alia Bhatt",
     "Siddhant Chaturvedi"
+   ],
+   "p": [
+    1
    ]
   },
   "war-2019": {
@@ -3750,43 +4777,58 @@
     "/aOSDKvqglKVa3SYy4CPXYUAfDlf.jpg",
     "/5Tw0isY4Fs08burneYsa6JvHbER.jpg",
     "/pRuNvUpDmCjHkMuaMHETOjTKUCB.jpg",
-    "/sctaugGZjp7pnBEYKp9Z6pCBpsA.jpg",
-    "/dZKkem9xjlRa6krfHhSOksz0OpQ.jpg"
+    "/4HZ6WCIILCnqU2x4PDXVVTDWI9Y.jpg",
+    "/x3tuXmsAIPPM7fqV8r2lX8pOK8w.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Tiger Shroff",
     "Vaani Kapoor"
+   ],
+   "p": [
+    2,
+    5,
+    2,
+    3,
+    2
    ]
   },
   "kabir-singh-2019": {
    "tmdb": 577328,
    "b": [
     "/tRuZbvmuuLG8NpbsmKsqGuHgP3v.jpg",
-    "/f8u5L4LLhWPoLunhnsrlHjBlI4l.jpg",
-    "/yFwn006ETsYVykpI8OKocgY0Bi3.jpg",
-    "/tIz6cyckPf1mL1eWcNwm0WTljer.jpg",
-    "/2rO3rRUgxkdnMsTxFw7Hxssb0WP.jpg"
+    "/gxpMnpMK6e4Gacvj5hIKqJXoKFW.jpg"
    ],
    "c": [
     "Shahid Kapoor",
     "Kiara Advani",
     "Arjan Bajwa"
+   ],
+   "p": [
+    2,
+    4
    ]
   },
   "super-30-2019": {
    "tmdb": 534075,
    "b": [
-    "/sEACj18R38zDPhyU7xWmLByDcwq.jpg",
-    "/3a4fKBnZpTjBW2PPN2mRYjtBYIQ.jpg",
-    "/2JZqgWY4g48EwIOPOSHFsEXtfwQ.jpg",
     "/siBaWM1DoDmLTKmSEUD0gklEDQV.jpg",
-    "/xbPEUwYXAmd0N2CXBe21D5tAlrN.jpg"
+    "/xbPEUwYXAmd0N2CXBe21D5tAlrN.jpg",
+    "/o3Zvv6osoaM6qHqFF6WyR60eHN3.jpg",
+    "/2DkUN566bsWCoGjcBruewjRyMrl.jpg",
+    "/pQy0cslBRrDtuFxaZJ2O4vHOkvi.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Mrunal Thakur",
     "Veerendra Saxena"
+   ],
+   "p": [
+    7,
+    6,
+    2,
+    6,
+    2
    ]
   },
   "chhichhore-2019": {
@@ -3802,13 +4844,18 @@
     "Sushant Singh Rajput",
     "Shraddha Kapoor",
     "Tahir Raj Bhasin"
+   ],
+   "p": [
+    6,
+    2,
+    2,
+    24,
+    8
    ]
   },
   "dream-girl-2019": {
    "tmdb": 579224,
    "b": [
-    "/cu5kiXz4u35uHho7nen5OAvOUYE.jpg",
-    "/1mz4gm5dxwjbR0QSOXgDbaHnlx6.jpg",
     "/bIvfg4wyQgyCnsjPFVJRpeQFOvo.jpg",
     "/1iSQXL6DNOxUUZAElO850lDichc.jpg"
    ],
@@ -3816,6 +4863,10 @@
     "Ayushmann Khurrana",
     "Nushrratt Bharuccha",
     "Annu Kapoor"
+   ],
+   "p": [
+    3,
+    2
    ]
   },
   "housefull-4-2019": {
@@ -3828,18 +4879,24 @@
     "Akshay Kumar",
     "Bobby Deol",
     "Riteish Deshmukh"
+   ],
+   "p": [
+    6,
+    5
    ]
   },
   "kesari-2019": {
    "tmdb": 498448,
    "b": [
-    "/notcxmT6RN93g43BnRI8GvRktZ.jpg",
-    "/x50oguLBgoGk413bzCBILT6loP4.jpg"
+    "/notcxmT6RN93g43BnRI8GvRktZ.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Parineeti Chopra",
     "Mir Sarwar"
+   ],
+   "p": [
+    14
    ]
   },
   "mission-mangal-2019": {
@@ -3847,44 +4904,57 @@
    "b": [
     "/2VjCD42B5vwfLlvIBSgvq8NkVtO.jpg",
     "/5p38BElzTB4ltpJ2hMqept3Sfzh.jpg",
-    "/geEdU5r8tMULDWnWfjlqhpZHrLc.jpg",
-    "/1Ug85sRwqKJA3p7h0oj5tj3zY1r.jpg",
-    "/rKPS7bui9xWIjPK5X6jnbLdxTSC.jpg"
+    "/wjIRvbJUZW8QWMuVNRGkwr6Vz6k.jpg"
    ],
    "c": [
     "Vidya Balan",
     "Akshay Kumar",
     "Taapsee Pannu"
+   ],
+   "p": [
+    9,
+    11,
+    4
    ]
   },
   "article-15-2019": {
    "tmdb": 597089,
    "b": [
-    "/wN5e6gMVBTEihohzFkuGyZGbDOw.jpg",
-    "/ckYEBmXATsXovZP1KCmPE7reZGZ.jpg",
     "/gTz8FDG6boPS80EiVfrXLkBVvWN.jpg",
-    "/pdq7cSWICIwTQUuczPXFMZXDYFi.jpg",
-    "/ksHFxVyTTY4L9viHgDKC1SXeVsi.jpg"
+    "/x8ONkvqI8SkveBqtNx1UhYogvHz.jpg",
+    "/DkFOKjso8NKvHbwKOH9gK0sVUE.jpg",
+    "/5DNRg2tjp8CkHtd8UzKBtzlK7Rh.jpg"
    ],
    "c": [
     "Ayushmann Khurrana",
     "Isha Talwar",
     "Sayani Gupta"
+   ],
+   "p": [
+    2,
+    4,
+    4,
+    2
    ]
   },
   "good-newwz-2019": {
    "tmdb": 643534,
    "b": [
-    "/pioDOFsyYEPB9cPRyGl6zqUDYGW.jpg",
-    "/48Uvy8xBD18nNaKePizQSJVyXxk.jpg",
     "/uh20sr2rIrDyyh4qaYs3jhQFU8J.jpg",
-    "/pd9moxRQaOsERovMUCpc1RYG4zV.jpg",
-    "/g1ureCBR1XOoYp7w76uJX6yuZfz.jpg"
+    "/iHrcuEUvRZek4uKhE6vMEWdxi7V.jpg",
+    "/AqYfTEwg1yr1QTNoI4wjA25eER0.jpg",
+    "/u0eTUoBSPY3zImdZeJ3XUrBjLpv.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Diljit Dosanjh",
     "Kareena Kapoor Khan"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2
    ]
   },
   "bharat-2019": {
@@ -3893,50 +4963,63 @@
     "/rihEfVj8cAsiGTpW5HcGEogSEoJ.jpg",
     "/cXoH9BPImDNthvTv5OReDh8p6m9.jpg",
     "/cSt2AlCCjYSgP0BllojFxKG2S3P.jpg",
-    "/1CpOFqgxOFOL2MxTWcIRfg6axy4.jpg",
-    "/gZ4ACNGqjX1Eryi7xiTmIAf7CTa.jpg"
+    "/6p7c9wTlEp7tt6WEWDbCe9GnAR7.jpg"
    ],
    "c": [
     "Salman Khan",
     "Katrina Kaif",
     "Disha Patani"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    2
    ]
   },
   "kalank-2019": {
    "tmdb": 556271,
    "b": [
-    "/dcoqmFVrcPw2lTcuJOxsAmZOG9n.jpg",
     "/wBFZ352qF1jLYx3fYVTJrMEbBjO.jpg",
     "/nP8hPdFv7DBn1PNo10DSPfb5jR4.jpg",
-    "/vdtF5j77FWmhLrGRHo5qg7SAqpa.jpg",
-    "/31cJlGCydwTNgqZ5gZFdunVLZW0.jpg"
+    "/bCJJmmjopzwmiQV3o0bR1vGPykA.jpg",
+    "/wqEPLcwnNwP7lxvJ78TSsNFjFJT.jpg",
+    "/dIE3jDP4Il9LwcITS2AyGIgIMz7.jpg"
    ],
    "c": [
     "Alia Bhatt",
     "Varun Dhawan",
     "Aditya Roy Kapur"
+   ],
+   "p": [
+    4,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "tanhaji-2020": {
    "tmdb": 584850,
    "b": [
-    "/tLdcFrsniNWrGCwkwcRcH79WAVh.jpg",
-    "/1f2XmkKYkHZj0nQ5ZN6b4FKXTO9.jpg",
-    "/eNuO5lx8SaifxFFwc66oF7bUo7N.jpg",
     "/hhnWya3OdDvlX1sFqJSFamqwHvy.jpg",
-    "/yU9avGkQoZZOSjUCZMdiIxa2hQA.jpg"
+    "/dKhijGA8XBbb9uwm6EZbmWr0EuX.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Saif Ali Khan",
     "Kajol"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "thappad-2020": {
    "tmdb": 668435,
    "b": [
-    "/4CGBZuEfG2VmxDb2mNtQdHwPurq.jpg",
     "/pTOryBBMDml9L7DWvcVnp2SnsBg.jpg",
+    "/4CGBZuEfG2VmxDb2mNtQdHwPurq.jpg",
     "/obfcV9fOlu0x456bCctKhuhYnO2.jpg",
     "/e2eXOmR2QnCm6Qx0v001xoyBwhP.jpg"
    ],
@@ -3944,6 +5027,12 @@
     "Taapsee Pannu",
     "Pavail Gulati",
     "Kumud Mishra"
+   ],
+   "p": [
+    1,
+    1,
+    1,
+    1
    ]
   },
   "ludo-2020": {
@@ -3952,50 +5041,61 @@
     "/8C8EsEClcgBT1NGGTwiRBbsF5HV.jpg",
     "/1vwG1kzZphSx6p0mb3s3Me4nYoF.jpg",
     "/41OpRg2VZAwzETbwrWtzyF5vACi.jpg",
-    "/gSEfNnQHSi5sMf3RqnXfyCPWnAE.jpg",
-    "/vjr6YZr1FufruvDRMOU8gA6uZOk.jpg"
+    "/dxNaTkfuQnfKhGEnS6Gn6D1aC32.jpg",
+    "/gckoDouK30PJvYUGnmcUw8YnRVZ.jpg"
    ],
    "c": [
     "Pankaj Tripathi",
     "Abhishek Bachchan",
     "Inayat Verma"
+   ],
+   "p": [
+    5,
+    6,
+    2,
+    2,
+    3
    ]
   },
   "angrezi-medium-2020": {
    "tmdb": 606717,
    "b": [
-    "/b7KaTQgoiicSC6bTU9xax8b9tz9.jpg",
-    "/xozT0Eq1I6bdMuT8nkxh4NCqJEc.jpg",
-    "/bvzDyTLoyMPGbaG0xWB1NgCN4gi.jpg",
     "/qMzQb14J4G9dxBcaGJP94b0cXvC.jpg",
-    "/ymqJC7d9Z0qrJgS0JKFggja98m6.jpg"
+    "/ymqJC7d9Z0qrJgS0JKFggja98m6.jpg",
+    "/12OEWTimmP7YjFxdbnCmS2kAR2c.jpg"
    ],
    "c": [
     "Irrfan Khan",
     "Radhikka Madan",
     "Kareena Kapoor Khan"
+   ],
+   "p": [
+    2,
+    3,
+    2
    ]
   },
   "shershaah-2021": {
    "tmdb": 599925,
    "b": [
     "/AguDwIJdqUFEUXlmXyixotE0WnT.jpg",
-    "/3ykHalpYiq1hAdTv4Ffgvzna0eB.jpg",
     "/lzbrzuvpTQwmvL9dOHLUkgotGE3.jpg",
-    "/esXNxjZVg0FTMsCVwn4rXQSd7Am.jpg",
-    "/e8SNxSUFoB59RwLrURbGcXgvIBK.jpg"
+    "/esXNxjZVg0FTMsCVwn4rXQSd7Am.jpg"
    ],
    "c": [
     "Sidharth Malhotra",
     "Kiara Advani",
     "Shataf Figar"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "sooryavanshi-2021": {
    "tmdb": 592508,
    "b": [
-    "/7w06baRS9VPm5RYz8lawTCLiR4j.jpg",
-    "/gg2w8QYf6o5elN95RHtikQaVIsc.jpg",
     "/hkWEoo1DJwYmYPPNt5K0Z9eXSzs.jpg",
     "/1iOB0xEwf6WfRziFGqElOBYUnth.jpg",
     "/3rsWLmXaLpTLyV2uR9hG3GJx2tb.jpg"
@@ -4004,6 +5104,11 @@
     "Akshay Kumar",
     "Katrina Kaif",
     "Javed Jaffrey"
+   ],
+   "p": [
+    6,
+    3,
+    3
    ]
   },
   "83-2021": {
@@ -4011,115 +5116,151 @@
    "b": [
     "/ixFFc3yzqjcDxvYKVSskRas2px0.jpg",
     "/ziBtDlzSGxBqv8hvOzNQCeJVJRW.jpg",
-    "/h2mMP0V8HSbVKYgCWZlhGRtL3aP.jpg",
-    "/k7ZpJMjgitReaoqA7LABMqeGaim.jpg",
-    "/r8DqGmnCaO5IrH9aAXHm0v0ftMg.jpg"
+    "/r8DqGmnCaO5IrH9aAXHm0v0ftMg.jpg",
+    "/iYOstudmtgGOwpHZ3ovNuBTb4v7.jpg",
+    "/VpwK15OThEmThDYetpgFPMDVm7.jpg"
    ],
    "c": [
     "Ranveer Singh",
     "Pankaj Tripathi",
     "Tahir Raj Bhasin"
+   ],
+   "p": [
+    9,
+    9,
+    4,
+    21,
+    2
    ]
   },
   "mimi-2021": {
    "tmdb": 653457,
    "b": [
-    "/nZUIFepKU3QYwdnfMPN7Oqv6KYX.jpg",
-    "/nkpcnsPoYQ4XkhB0qqdzog6LWmt.jpg",
-    "/2rEKlVBqUoKGwjIRJsCrEluuIoH.jpg"
+    "/nZUIFepKU3QYwdnfMPN7Oqv6KYX.jpg"
    ],
    "c": [
     "Kriti Sanon",
     "Pankaj Tripathi",
     "Sai Tamhankar"
+   ],
+   "p": [
+    2
    ]
   },
   "bell-bottom-2021": {
    "tmdb": 721048,
    "b": [
-    "/pL4HULSTKFvncr0YClBFRE5vVqq.jpg",
-    "/8dY8iGyA6hHnEX6LRIlKRCWmPox.jpg",
-    "/5Dkde1Jh0JDttOaDhZNLodyFtd1.jpg"
+    "/pL4HULSTKFvncr0YClBFRE5vVqq.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Huma Qureshi",
     "Adil Hussain"
+   ],
+   "p": [
+    3
    ]
   },
   "gangubai-kathiawadi-2022": {
    "tmdb": 664332,
    "b": [
-    "/gjOBTQ61WkF6Ge4lELqKvGylBBi.jpg",
-    "/xGCSjz0w3Rrw0F2kFa2XpTwWdid.jpg",
-    "/49czdTl4eA6YHrE7hqKUvzgWi5W.jpg",
-    "/lLjN84hP45ALqZaOLz8mcFTJp3b.jpg",
-    "/9JmNAgGrn9mMu24Na3U41ESA3KQ.jpg"
+    "/9JmNAgGrn9mMu24Na3U41ESA3KQ.jpg",
+    "/a7NyNVk53T0S0rRbYFzIqThqoRI.jpg",
+    "/cRKEt7vyLOQAM15rzAnZo609YG4.jpg"
    ],
    "c": [
     "Alia Bhatt",
     "Ajay Devgn",
     "Shantanu Maheshwari"
+   ],
+   "p": [
+    2,
+    2,
+    2
    ]
   },
   "brahmastra-2022": {
    "tmdb": 496331,
    "b": [
-    "/i1K9Bmq8oO0mkUJRNW7mXIWkzcn.jpg",
-    "/ff4wDbIBCLCFOKN0B0ENhuIdNoo.jpg",
-    "/rBINWYnecAHfpjYiAYaK0jlsXtp.jpg",
-    "/jeU3xN3tCknqwgqWr9TIuhWtZBu.jpg",
-    "/5l1HxhP40RCRX7fdJTkDI3J31SI.jpg"
+    "/5l1HxhP40RCRX7fdJTkDI3J31SI.jpg",
+    "/6xTC4iFXnfqzmqrnTOsToyvPHOk.jpg",
+    "/9oAqll65ytlOBLzZwUwkmo5RwIK.jpg",
+    "/taO8sigYptyNSlW11I9HPO9CXeS.jpg",
+    "/lKoV2hNpuuTZWCWXYx7ypaQkPJX.jpg"
    ],
    "c": [
     "Ranbir Kapoor",
     "Alia Bhatt",
     "Mouni Roy"
+   ],
+   "p": [
+    4,
+    2,
+    2,
+    5,
+    2
    ]
   },
   "bhool-bhulaiyaa-2-2022": {
    "tmdb": 695962,
    "b": [
     "/bJcD8d58JWUpHB2tZl7ykDohtJB.jpg",
-    "/taZyq2TpBMHl6gQn1ZUHpzSajvF.jpg",
     "/mq5e40eaKqLf4GbKW7uJplkiBQE.jpg",
     "/5IP1dwSmq2fJP5y3CIzmSFoA3DM.jpg",
-    "/kQJP4bubPZLqw0756I6Ns2tCXyO.jpg"
+    "/yuOyrZyY9OvwQeLY5H8sq9KltP8.jpg",
+    "/2r7pSAZZmbD2FPO1WbfCjY2ud4M.jpg"
    ],
    "c": [
     "Kartik Aaryan",
     "Kiara Advani",
     "Tabu"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    3,
+    2
    ]
   },
   "drishyam-2-2022": {
    "tmdb": 1029827,
    "b": [
-    "/b0omVIe88I2gPIPmX87VYScMsx5.jpg",
-    "/zfS6OVeKeuV2ocMSEJ2WuMQX1nR.jpg",
-    "/71gt2Q1bclyQe8OjshEpfPh96ds.jpg",
-    "/2FzlNpaWeKet5yH0PwivoDUpKvX.jpg",
-    "/ydgJ44XRS1QkGzBxw4oABzx4Py5.jpg"
+    "/498aYGlnvjvoiqXYhCNHrZERi4l.jpg",
+    "/x7iT9Xf1Qkz9LTN4TGazdX7fuhX.jpg",
+    "/L3cso1lpEr7ozSJuqDsO5vFeUA.jpg",
+    "/gaGE8tGF5UHLM0clMD0fVHD3utI.jpg",
+    "/kS3sQr3M79AtU6IH2FGdS5B441x.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Akshaye Khanna",
     "Tabu"
+   ],
+   "p": [
+    2,
+    3,
+    2,
+    5,
+    2
    ]
   },
   "the-kashmir-files-2022": {
    "tmdb": 900783,
    "b": [
     "/o0lQnIaYo5N05mfsltdl3ZCAXpa.jpg",
-    "/fGIrwBpsouzVYQKcOii88lA1MXY.jpg",
-    "/tiauwW8cSxUBUXkSvs5Y0A5Fad7.jpg",
-    "/23hkVuXrxQSN2RZhDGEhjIbOP5h.jpg",
-    "/eWYrbTrfT75rozBQMt4O0MQLtgk.jpg"
+    "/xoK7GmdGD8jBEBGfsTaIZxMmZ8H.jpg",
+    "/7Qa90jIPN99bi0b8LoFHLaqTTeV.jpg"
    ],
    "c": [
     "Mithun Chakraborty",
     "Anupam Kher",
     "Darshan Kumaar"
+   ],
+   "p": [
+    7,
+    2,
+    3
    ]
   },
   "jugjugg-jeeyo-2022": {
@@ -4135,21 +5276,35 @@
     "Varun Dhawan",
     "Kiara Advani",
     "Anil Kapoor"
+   ],
+   "p": [
+    2,
+    3,
+    5,
+    4,
+    5
    ]
   },
   "vikram-vedha-2022": {
    "tmdb": 851783,
    "b": [
-    "/4FItBxXvg5CM2WbsJ7oXIf3cX56.jpg",
     "/iOWXSdxNDCCTrJh2Pyst3SgRsfG.jpg",
-    "/l4FXTjeosNT3gIvhAucOT00i1Ig.jpg",
     "/b6er6NU7vtXTEBiBPcE98aSNhnb.jpg",
-    "/prZbs0mKlRYqVd4wuWvUnqU1Rnr.jpg"
+    "/uZsBUGVec4lOwHzdRzb1YdYDPDR.jpg",
+    "/frFjJ7zOAFWHwxyqvyMFnsSHsW2.jpg",
+    "/uMESNelaDFiOLfWQRorxDJxrcuO.jpg"
    ],
    "c": [
     "Saif Ali Khan",
     "Hrithik Roshan",
     "Radhika Apte"
+   ],
+   "p": [
+    2,
+    3,
+    3,
+    6,
+    3
    ]
   },
   "pathaan-2023": {
@@ -4165,21 +5320,33 @@
     "Shah Rukh Khan",
     "Deepika Padukone",
     "John Abraham"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    3
    ]
   },
   "jawan-2023": {
    "tmdb": 872906,
    "b": [
-    "/28er4p7B5zMSxUDQKPF1hBsgnys.jpg",
-    "/1oX1hspiRzF5aN6ey3GyuMdLHum.jpg",
-    "/5LtSjMNw6j3LkG29Oa4O0iY5U8.jpg",
-    "/2I61Va97jDgHgT3quKfWaznccFp.jpg",
-    "/ftHTEll5lxXavjYhUa18kl1ebE1.jpg"
+    "/1ZshuZaykSdyaBOxDJxGOucAzp3.jpg",
+    "/hO9WUuMcJZdsCOr9QWQxi7FP3pK.jpg",
+    "/iSKtiZ7walndyWRYHSX7mVcJal1.jpg",
+    "/Ag11HhrGZQzArJ7Ve4lZbPquA5e.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Nayanthara",
     "Vijay Sethupathi"
+   ],
+   "p": [
+    2,
+    9,
+    2,
+    8
    ]
   },
   "rocky-aur-rani-kii-prem-kahaani-2023": {
@@ -4195,6 +5362,13 @@
     "Alia Bhatt",
     "Ranveer Singh",
     "Jaya Bachchan"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    4
    ]
   },
   "gadar-2-2023": {
@@ -4202,29 +5376,43 @@
    "b": [
     "/WyGsyzSwGN4ZY9ZG2SJzGM4UPe.jpg",
     "/4G3LZs2EfvJw31LTPruvIyQwCDY.jpg",
-    "/51jVHbIvlRhX6BaMq4YTZKN5DXe.jpg",
-    "/gWzoHKxkJy2fqYbsYrg6vd4BcaQ.jpg",
-    "/vzuRd2atVFfoMCcDJeeeruysJSu.jpg"
+    "/vzuRd2atVFfoMCcDJeeeruysJSu.jpg",
+    "/sFUnt9f41FzEJm53TV2vwFvneVh.jpg",
+    "/iN51BkeHpGKA0vfsJhebqYUe7nx.jpg"
    ],
    "c": [
     "Sunny Deol",
     "Utkarsh Sharma",
     "Ameesha Patel"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "animal-2023": {
    "tmdb": 781732,
    "b": [
-    "/pwBtk8ngoMtqn0qv8j1feSFTKUn.jpg",
     "/lprsAHkwMxk2iC6VZxNmV0H7g1t.jpg",
-    "/13QFKJa7ZPY3VN0L6sxKuNoLHFf.jpg",
     "/1Km2zPN4TJwJ4HWugO4lJVOunZL.jpg",
-    "/tDgDiYXgUBSnDdBJMgmdVb52KpN.jpg"
+    "/9PqAThugqGpzcVAqgj6NX5pv9Jz.jpg",
+    "/s4lPHoRcpEnboDkE3j8dSZexCOZ.jpg",
+    "/ot77kKm4O8NIQHIjfjInXoiElVa.jpg"
    ],
    "c": [
     "Ranbir Kapoor",
     "Rashmika Mandanna",
     "Anil Kapoor"
+   ],
+   "p": [
+    2,
+    4,
+    2,
+    2,
+    2
    ]
   },
   "12th-fail-2023": {
@@ -4233,73 +5421,106 @@
     "/4njfDPI3VeNPyHwWYYdPruU9MDk.jpg",
     "/a7u1CU5wb05PSd1IWuP57rSx8zt.jpg",
     "/6RV2o8PBCEyw9ylOWViV1CtULIF.jpg",
-    "/3CWQrYYn0EMlnoDEHHmBP9pwBKu.jpg",
-    "/8bbROu6jbvlS1u9Njen6kYX7gR6.jpg"
+    "/8bbROu6jbvlS1u9Njen6kYX7gR6.jpg",
+    "/3tnCgcxAi9YvayfgmNJbOB1Uv4T.jpg"
    ],
    "c": [
     "Vikrant Massey",
     "Medha Shankr",
     "Anant Joshi"
+   ],
+   "p": [
+    13,
+    2,
+    7,
+    8,
+    5
    ]
   },
   "dunki-2023": {
    "tmdb": 960876,
    "b": [
-    "/5R19VzUX3unBGgWAMmCJKLcOsbo.jpg",
-    "/npUfK8RuTqabJlOzWu8Ye4or2jn.jpg",
     "/eNIomcp8puhvoUHTVWfwKmjCGwD.jpg",
     "/uHiDj0SksrbCwuuu6D0eLwhzIe0.jpg",
-    "/3GnSb19ePZSqpoS4jFfCm5gf054.jpg"
+    "/3GnSb19ePZSqpoS4jFfCm5gf054.jpg",
+    "/uuw0PRR4sgGi1IV4CYYpEYtez9y.jpg",
+    "/yFbOzsyWFY9AS0TlkKxUCOyHfcy.jpg"
    ],
    "c": [
     "Shah Rukh Khan",
     "Taapsee Pannu",
     "Vikram Kochhar"
+   ],
+   "p": [
+    4,
+    2,
+    4,
+    5,
+    4
    ]
   },
   "tiger-3-2023": {
    "tmdb": 720557,
    "b": [
     "/eRBHNRdnmKbxEqjMn1KnjPFzNIC.jpg",
-    "/t7H5Rlv3lpF9dCDsCQd4rEHtgbl.jpg",
     "/msz9gMYUQd5PzFH9BfKHEi4fLYv.jpg",
     "/u0aR3X8QHmrjxsNBuaXo2jr03lt.jpg",
-    "/eOdn6EJqhvdh08V9gLhuWCmd59T.jpg"
+    "/eOdn6EJqhvdh08V9gLhuWCmd59T.jpg",
+    "/gwtwjhikFumL8Xf8l6HwTQ1SjMt.jpg"
    ],
    "c": [
     "Salman Khan",
     "Katrina Kaif",
     "Emraan Hashmi"
+   ],
+   "p": [
+    2,
+    3,
+    3,
+    3,
+    2
    ]
   },
   "satyaprem-ki-katha-2023": {
    "tmdb": 1020376,
    "b": [
     "/ohKz3nyYMlJzqr3G0RkDbnLepxi.jpg",
-    "/ktmWj9fW2X94vvhzHu9eio2Rlnp.jpg",
     "/6WvAE1Mtc2NYKvrBhSyVHAXz6aW.jpg",
     "/qpMctVEFn7pEhhZdcsSEvAuJ8MY.jpg",
-    "/hXg4n8inrPa4HGMQV98CGnRU3Av.jpg"
+    "/hXg4n8inrPa4HGMQV98CGnRU3Av.jpg",
+    "/u2W6JjjX46T67XatH3ge8qMEAV4.jpg"
    ],
    "c": [
     "Kartik Aaryan",
     "Kiara Advani",
     "Gajraj Rao"
+   ],
+   "p": [
+    9,
+    2,
+    6,
+    2,
+    2
    ]
   },
   "omg-2-2023": {
    "tmdb": 888710,
    "b": [
-    "/9wmSV9Nk3j7GIEBQghJIGI0U2Nk.jpg",
     "/nynkjVZTT4CpI5gCMA8uvuQheuU.jpg",
-    "/lQyzzTC3BM3fTXrBhmYwe9w6O4K.jpg",
     "/c9OMwlBPuGR812BV35E68xruoGQ.jpg",
-    "/n8Z2Rnk8etHmmKZgYZsrzst6Zfp.jpg"
+    "/yD2ek89O9xy53ZpOGycfogCSnVr.jpg",
+    "/ecF6u0w800ytwbMXdR9q9QZjBG6.jpg"
    ],
    "c": [
     "Pankaj Tripathi",
     "Akshay Kumar",
     "Yami Gautam Dhar"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    7
    ]
   },
   "zara-hatke-zara-bachke-2023": {
@@ -4312,6 +5533,10 @@
     "Vicky Kaushal",
     "Sara Ali Khan",
     "Rakesh Bedi"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "tu-jhoothi-main-makkaar-2023": {
@@ -4327,154 +5552,211 @@
     "Ranbir Kapoor",
     "Shraddha Kapoor",
     "Anubhav Singh Bassi"
+   ],
+   "p": [
+    4,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "stree-2-2024": {
    "tmdb": 1112426,
    "b": [
-    "/jDxqjLUBpOVeKhLPJFKSyneKwF7.jpg",
     "/2GfzwzwYrqnMJ7HEHCPV7zmWuoH.jpg",
     "/v0zWNLExxNzeqvAkaINtYE4o5rM.jpg",
     "/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
-    "/fboF3MtfAqbxj35jepWeZnGaItm.jpg"
+    "/fboF3MtfAqbxj35jepWeZnGaItm.jpg",
+    "/bB5HuM18te1WiVcyc5cCYjJxFPV.jpg"
    ],
    "c": [
     "Shraddha Kapoor",
     "Rajkummar Rao",
     "Aparshakti Khurana"
+   ],
+   "p": [
+    5,
+    3,
+    5,
+    2,
+    2
    ]
   },
   "laapataa-ladies-2024": {
    "tmdb": 1163194,
    "b": [
-    "/uUVXEEyMsyWxrcbmAppUCYg6egV.jpg",
     "/5WCBIEWVFD7QJOuiYr1lF5oqV3F.jpg",
     "/N4A3xXJIdeBuyqmspWyuX6uHEN.jpg",
     "/jC0OptepLgtAMcn2X56CiJ7UyyM.jpg",
-    "/2RFqtvq1j2JR3V0xJc617ETVFVD.jpg"
+    "/2RFqtvq1j2JR3V0xJc617ETVFVD.jpg",
+    "/j7O5re1fDBIxDV2z1BpBKTfqLZO.jpg"
    ],
    "c": [
     "Nitanshi Goel",
     "Pratibha Ranta",
     "Sparsh Shrivastava"
+   ],
+   "p": [
+    4,
+    3,
+    2,
+    3,
+    2
    ]
   },
   "fighter-2024": {
    "tmdb": 784651,
    "b": [
-    "/qQCNoibm9yz3IyFhdvbDTROZeZd.jpg",
     "/yTvkNQlzuPX7TTmygeEvBT5iGKL.jpg",
     "/hObu7eQdEzqh8sxv6QUmI7ZZepU.jpg",
     "/keVfqCMKmJ55nHzmqR2Q5K7LwJt.jpg",
-    "/DdKUzrGuVgiqQj9s9UiTgNHhvk.jpg"
+    "/vcc6NDwsMwNrwHgVuI9lGdWJLB8.jpg",
+    "/1chT2aPS3mgiGm5UhTNJs9V4TbL.jpg"
    ],
    "c": [
     "Hrithik Roshan",
     "Deepika Padukone",
     "Anil Kapoor"
+   ],
+   "p": [
+    2,
+    3,
+    3,
+    3,
+    2
    ]
   },
   "crew-2024": {
    "tmdb": 1045931,
    "b": [
     "/fAMUZbFs9tDqOCzqaa7tTEoqQwG.jpg",
-    "/84KArxjpTpTJcBNw6srXKpZjldJ.jpg",
-    "/buoQADoaTLqTEGtPQc2uPORDyqG.jpg",
     "/4kX80Ea98cEy2Ahy0LSMYtFvJDG.jpg",
-    "/oEYtdr3W1QjeuMucfoU3RRhAvPg.jpg"
+    "/7Metc5HUMSUAGv1r97kMimVXpvz.jpg",
+    "/jJHLBe4ddOZMnilAim0IB4np4o.jpg",
+    "/jvvyulMKCl2arXUloVA972pbCmn.jpg"
    ],
    "c": [
     "Tabu",
     "Kareena Kapoor Khan",
     "Kriti Sanon"
+   ],
+   "p": [
+    3,
+    3,
+    3,
+    2,
+    3
    ]
   },
   "bhool-bhulaiyaa-3-2024": {
    "tmdb": 980599,
    "b": [
-    "/1TdCtQaAqZhKRSOSbPi1EPToJxN.jpg",
     "/8JyMB2DQ61ow7wgRg09h1znjcRY.jpg",
     "/fRdw01rpmP2pENEhXXwYCPHtmhH.jpg",
-    "/alM620V3kSVIDv00LWTTHfAnt4G.jpg",
     "/2OQs4wNDjRF0844H74kyU9jCjgk.jpg"
    ],
    "c": [
     "Kartik Aaryan",
     "Vidya Balan",
     "Madhuri Dixit"
+   ],
+   "p": [
+    2,
+    4,
+    2
    ]
   },
   "singham-again-2024": {
    "tmdb": 1014214,
    "b": [
     "/yLKkuYMcibmNEvb97I4t6eDSSwk.jpg",
-    "/lexEx0B4WDOXGfqPTj4R8FCrE7H.jpg",
-    "/zy79NtjzPiuTVhlnZhLfgd2UW0X.jpg",
-    "/dCDlzVHNwmdLpz7xp9kR7PXDhcI.jpg",
-    "/sOmH9arV16ABeYkKZzwWqwsL69L.jpg"
+    "/sOmH9arV16ABeYkKZzwWqwsL69L.jpg",
+    "/fhPjx1kA1fGPb4HrpR5nsnR2ovi.jpg",
+    "/kd2Yguel1ceojuCCDRJfePEztNR.jpg"
    ],
    "c": [
     "Ajay Devgn",
     "Akshay Kumar",
     "Ranveer Singh"
+   ],
+   "p": [
+    2,
+    2,
+    3,
+    2
    ]
   },
   "teri-baaton-mein-aisa-uljha-jiya-2024": {
    "tmdb": 1110390,
    "b": [
-    "/nB0RD9EYTX8QNUQ85OtK22DYi0D.jpg",
     "/2yB3YygbaMZrTrnARbTrryZexr7.jpg",
     "/mqeNO0PhAMVh4W8UTRlVju16yjG.jpg",
     "/hGWJTjDLh1eiyNwapXwXSA3Zc19.jpg",
-    "/vSYU8tAWFczOtRsVfvGEPNiYdtl.jpg"
+    "/vSYU8tAWFczOtRsVfvGEPNiYdtl.jpg",
+    "/fD0Nsuee0varoVeBEQ8GL7iiJJD.jpg"
    ],
    "c": [
     "Shahid Kapoor",
     "Kriti Sanon",
     "Dimple Kapadia"
+   ],
+   "p": [
+    7,
+    2,
+    2,
+    5,
+    7
    ]
   },
   "munjya-2024": {
    "tmdb": 1187058,
    "b": [
-    "/r1prcDoTsFDePj4W10eHLYX0xwK.jpg",
-    "/tjmE6ZzJqfGynRvTYa55IM5e7Xc.jpg",
-    "/4Yr1efAiQ55YdV9R7N4WOntpmZ5.jpg"
+    "/r1prcDoTsFDePj4W10eHLYX0xwK.jpg"
    ],
    "c": [
     "Abhay Verma",
     "Sharvari",
     "Ayush Ulagadde"
+   ],
+   "p": [
+    2
    ]
   },
   "bad-newz-2024": {
    "tmdb": 984101,
    "b": [
     "/dRot2ng1pN6uJpLPikxDrbkngmu.jpg",
-    "/2RUMOiRMJlHoRSzzDyfac8GYbrE.jpg",
     "/6ZFLzqmofr4TprVUkhddvFKdaoW.jpg",
     "/za7tovfM7y2B26cThgTkcsK5HEY.jpg",
-    "/oB7OcvOmlH4dQmuBC7dSubXK7lB.jpg"
+    "/oB7OcvOmlH4dQmuBC7dSubXK7lB.jpg",
+    "/xWKm6eIwVS6IjHeykNlocKpTZU1.jpg"
    ],
    "c": [
     "Vicky Kaushal",
     "Triptii Dimri",
     "Ammy Virk"
+   ],
+   "p": [
+    2,
+    3,
+    2,
+    3,
+    2
    ]
   },
   "chhaava-2025": {
    "tmdb": 1196943,
    "b": [
-    "/s37s21YPqS7txyB0x0TRel24vgi.jpg",
-    "/kKOV3Y3FlWVNzbM7cXKKeN4ZbfW.jpg",
-    "/olAir52NSCG8Jktn7ED3NPJJ2Cr.jpg",
-    "/k9yv9ITsJdPuhjkFd9xTqxrPrMn.jpg",
-    "/9dAmrcvRfFyvoLF9FNVTlWaWKWY.jpg"
+    "/ekiFUUV1c0sCJmWE3UGwYt6XHKW.jpg"
    ],
    "c": [
     "Vicky Kaushal",
     "Rashmika Mandanna",
     "Akshaye Khanna"
+   ],
+   "p": [
+    3
    ]
   },
   "saiyaara-2025": {
@@ -4490,48 +5772,65 @@
     "Ahaan Panday",
     "Aneet Padda",
     "Alam Khan"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    2,
+    2
    ]
   },
   "sky-force-2025": {
    "tmdb": 1143407,
    "b": [
     "/pwfXx2O3eFXi5dtWCV5XJPQJgqN.jpg",
-    "/phvSRkhDlngRx3t9IsUiOUt6Unx.jpg",
-    "/nWB5BjwF1fqLQj1MBnZpUljQqUC.jpg",
-    "/yaCbogUockfK9fqWZpRmdGzQuDa.jpg"
+    "/phvSRkhDlngRx3t9IsUiOUt6Unx.jpg"
    ],
    "c": [
     "Veer Pahariya",
     "Akshay Kumar",
     "Nimrat Kaur"
+   ],
+   "p": [
+    2,
+    2
    ]
   },
   "sitaare-zameen-par-2025": {
    "tmdb": 1190511,
    "b": [
-    "/pdbML7ol4HvsI1xWX0s9LZpUGfL.jpg",
-    "/wHAAMQUuXvq3Ju6Kl23FGmcyqyS.jpg",
-    "/utV5dob7syF096RB5fiV4st6FK.jpg"
+    "/wHAAMQUuXvq3Ju6Kl23FGmcyqyS.jpg"
    ],
    "c": [
     "Aamir Khan",
     "Genelia D'Souza",
     "Dolly Ahluwalia"
+   ],
+   "p": [
+    2
    ]
   },
   "housefull-5-2025": {
    "tmdb": 1146210,
    "b": [
     "/8lNbxRsGKzWdtLk6hKdB1z11pjE.jpg",
-    "/5DGn5HwIvTyY2bfv6V12dasN9GW.jpg",
-    "/8cdyb8c5fFr1192L7AEbVpMxcV0.jpg",
     "/8HkOAYKNW6owYyyOITGoaCE0V16.jpg",
-    "/bglYDBThfBvjw2nFs8A0uw634s9.jpg"
+    "/bglYDBThfBvjw2nFs8A0uw634s9.jpg",
+    "/1b5IHEPHNrPRc8khi3CpUJj81Ss.jpg",
+    "/4KRSwFwhLLR9kaaprx2jLFxwMPr.jpg"
    ],
    "c": [
     "Akshay Kumar",
     "Abhishek Bachchan",
     "Riteish Deshmukh"
+   ],
+   "p": [
+    11,
+    4,
+    11,
+    2,
+    10
    ]
   },
   "war-2-2025": {
@@ -4539,14 +5838,19 @@
    "b": [
     "/pKIRUTnwY3YYU9urSdsuobdcliP.jpg",
     "/A6aMb8HZIR4Xvri3LXAeNrL6IWs.jpg",
-    "/i7qArgoTogtdW690F3QGYtfNM1J.jpg",
-    "/lVWU99Zsta4qDtYvqpLiLXyLnI.jpg",
-    "/rtqryvnfscmAsb2F9jsDCoWEVyK.jpg"
+    "/9bN9Dk3w9h9aaxnV9Yr280pk16I.jpg",
+    "/r4DMJLS6dhhmMvbt0AsnCY3cSjj.jpg"
    ],
    "c": [
     "N.T. Rama Rao Jr.",
     "Hrithik Roshan",
     "Kiara Advani"
+   ],
+   "p": [
+    2,
+    2,
+    2,
+    3
    ]
   }
  }
