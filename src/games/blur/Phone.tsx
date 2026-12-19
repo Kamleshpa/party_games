@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PlayerView } from '../../shared/types';
 import type { PlayerClient } from '../../phone/client';
-import { useNow } from '../../lib/hooks';
+import { vibrate } from '../../lib/sfx';
 import { FinalButtons } from '../../phone/common';
-import { MAX_PTS, worthAt } from './engine';
+import { STEPS } from './engine';
 
 interface TeamV {
   name: string;
@@ -20,11 +20,16 @@ interface Answer {
 }
 
 export function BlurPhone({ client, v, g }: { client: PlayerClient; v: PlayerView; g: any }) {
-  const now = useNow(200, client.offset);
-  const t = g.paused ? g.pausedAt : now;
-  const worth: number = g.phase === 'show' ? worthAt(t - g.startedAt, g.secs) : MAX_PTS;
   const teams: TeamV[] = g.teams;
   const act = (a: any) => client.game(a);
+
+  // buzz when it becomes my team's turn
+  const myTurn = g.phase === 'show' && g.myTeam >= 0 && g.turn === g.myTeam;
+  const was = useRef(myTurn);
+  useEffect(() => {
+    if (myTurn && !was.current) vibrate([80, 60, 80]);
+    was.current = myTurn;
+  }, [myTurn]);
 
   return (
     <div className="blp">
@@ -42,15 +47,15 @@ export function BlurPhone({ client, v, g }: { client: PlayerClient; v: PlayerVie
       ) : g.paused ? (
         <div className="card blp-msg">{g.netErr ? '📡 The TV can’t load the pictures. Check its internet, then the Captain taps Resume.' : '⏸ Paused'}</div>
       ) : g.judge ? (
-        <Judge g={g} teams={teams} worth={worth} act={act} />
+        <Judge g={g} teams={teams} act={act} />
       ) : (
-        <Player g={g} teams={teams} worth={worth} act={act} />
+        <Player g={g} teams={teams} act={act} />
       )}
     </div>
   );
 }
 
-function Player({ g, teams, worth, act }: { g: any; teams: TeamV[]; worth: number; act: (a: any) => void }) {
+function Player({ g, teams, act }: { g: any; teams: TeamV[]; act: (a: any) => void }) {
   const my: TeamV | null = g.myTeam >= 0 ? teams[g.myTeam] : null;
   if (g.phase === 'teams') {
     return (
@@ -71,6 +76,9 @@ function Player({ g, teams, worth, act }: { g: any; teams: TeamV[]; worth: numbe
     );
   }
   const r = g.result;
+  const onTurn = teams[g.turn];
+  const mine = g.myTeam >= 0 && g.turn === g.myTeam;
+  const wrongBefore = g.wrong && g.wrong.team !== g.turn;
   return (
     <>
       <div className="blp-me" style={my ? { borderColor: my.color } : undefined}>
@@ -93,15 +101,33 @@ function Player({ g, teams, worth, act }: { g: any; teams: TeamV[]; worth: numbe
             </div>
           )}
         </div>
-      ) : (
+      ) : g.phase === 'ready' ? (
         <div className="card blp-look">
           <div className="blp-tv">📺</div>
-          <div className="blp-big">{g.phase === 'ready' ? 'Next picture coming up…' : 'Look at the TV — shout the film’s name!'}</div>
-          {g.phase === 'show' && (
-            <div className="blp-worth">
-              Worth <b>{worth}</b> {worth === 1 ? 'point' : 'points'} right now
-            </div>
-          )}
+          <div className="blp-big">Next picture coming up…</div>
+          <div className="blp-worth">{mine ? 'Your team goes first!' : `${onTurn.name} goes first`}</div>
+        </div>
+      ) : mine ? (
+        <div className="card blp-look blp-myturn" style={{ borderColor: onTurn.color }}>
+          {wrongBefore && <div className="blp-wrongnote">❌ {teams[g.wrong.team].name} guessed wrong!</div>}
+          <div className="blp-tv">🎯</div>
+          <div className="blp-big">Your team's turn!</div>
+          <div className="blp-sub">Tell the Quizmaster the film's name — or ask to reveal more.</div>
+          <div className="blp-worth">
+            Worth <b>{g.worth}</b> {g.worth === 1 ? 'point' : 'points'} right now
+          </div>
+          {g.hint > 0 && <div className="blp-hint">📅 Hint: released in {g.hint}</div>}
+        </div>
+      ) : (
+        <div className="card blp-look">
+          <div className="blp-tv">⏳</div>
+          <div className="blp-big" style={{ color: onTurn.color }}>
+            {onTurn.emoji} {onTurn.name}'s turn
+          </div>
+          {g.myTeam >= 0 && <div className="blp-sub">If they guess wrong, it's your turn — keep thinking!</div>}
+          <div className="blp-worth">
+            Worth <b>{g.worth}</b> {g.worth === 1 ? 'point' : 'points'}
+          </div>
           {g.hint > 0 && <div className="blp-hint">📅 Hint: released in {g.hint}</div>}
         </div>
       )}
@@ -132,7 +158,7 @@ function AnswerCard({ a, shown, onToggle }: { a?: Answer; shown: boolean; onTogg
   );
 }
 
-function Judge({ g, teams, worth, act }: { g: any; teams: TeamV[]; worth: number; act: (a: any) => void }) {
+function Judge({ g, teams, act }: { g: any; teams: TeamV[]; act: (a: any) => void }) {
   const [shown, setShown] = useState(false);
   const toggle = () => setShown(!shown);
   if (g.phase === 'teams') {
@@ -140,7 +166,7 @@ function Judge({ g, teams, worth, act }: { g: any; teams: TeamV[]; worth: number
       <>
         <h2 className="blp-h">🎬 You're the Quizmaster</h2>
         <div className="card blp-qm">
-          <p>Your phone shows each film's name. Watch the teams shout, and tap the team that got it first.</p>
+          <p>Your phone shows each film's name. The teams take turns: the team on turn tells you its answer, or asks you to reveal more of the picture.</p>
           {teams.map((tm, i) => (
             <p key={i} style={{ color: tm.color }}>
               {tm.emoji} <b>{tm.name}</b>: {tm.members.length ? tm.members.map((m) => m.name).join(', ') : 'nobody on a phone yet'}
@@ -157,29 +183,39 @@ function Judge({ g, teams, worth, act }: { g: any; teams: TeamV[]; worth: number
     return (
       <>
         <AnswerCard a={g.answer} shown={shown} onToggle={toggle} />
-        <div className="card blp-msg">Picture {g.idx + 1} is coming up…</div>
+        <div className="card blp-msg">Picture {g.idx + 1} is coming up… {teams[g.turn].name} goes first.</div>
       </>
     );
   }
   if (g.phase === 'show') {
+    const tm = teams[g.turn];
+    const other = teams[1 - g.turn];
+    const last = g.step >= STEPS;
     return (
       <>
         <AnswerCard a={g.answer} shown={shown} onToggle={toggle} />
-        <div className="blp-worth judge">
-          Worth <b>{worth}</b> {worth === 1 ? 'point' : 'points'} now
+        <div className="blp-turnbar" style={{ borderColor: tm.color }}>
+          <b style={{ color: tm.color }}>
+            {tm.emoji} {tm.name}'s turn
+          </b>
+          <span>
+            <b>{g.worth}</b> pts
+          </span>
         </div>
-        {teams.map((tm, i) => (
-          <div key={i} className="blp-jrow">
-            <button className="blp-got" style={{ background: tm.color }} onClick={() => act({ k: 'judge', team: i })}>
-              ✅ {tm.emoji} {tm.name} got it
-            </button>
-            <button className="blp-wrong" onClick={() => act({ k: 'wrong', team: i })}>
-              ❌<small>wrong</small>
-            </button>
-          </div>
-        ))}
-        <button className="btn big blp-nobody" onClick={() => act({ k: 'nobody' })}>
+        <button className="blp-got" style={{ background: tm.color }} onClick={() => act({ k: 'right' })}>
+          ✅ Right! +{g.worth}
+        </button>
+        <button className="blp-no" onClick={() => act({ k: 'wrong' })}>
+          ❌ Wrong → {other.emoji} {other.name}
+        </button>
+        <button className="blp-more" disabled={last} onClick={() => act({ k: 'more' })}>
+          {last ? '🖼️ Fully revealed' : `🔍 Reveal more → ${g.worth - 1} pts`}
+        </button>
+        <button className="btn blp-nobody" onClick={() => act({ k: 'nobody' })}>
           🙈 Nobody — show the answer
+        </button>
+        <button className="link blp-switch" onClick={() => act({ k: 'turn', team: 1 - g.turn })}>
+          ↔ Oops — it's {other.name}'s turn
         </button>
       </>
     );

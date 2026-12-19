@@ -1,6 +1,7 @@
-// "Picture Abhi Baaki Hai": a blurry Bollywood movie still comes into focus on the TV.
-// Two teams shout the film's name; the Quizmaster (the Captain, whose phone shows the answer)
-// taps which team got it first. The sooner, the more points.
+// "Picture Abhi Baaki Hai": a pixelated Bollywood movie still is revealed step by step on the TV.
+// Teams take turns. On its turn a team either tells the Quizmaster (the Captain, whose phone shows
+// the answer) its guess, or asks for the picture to be revealed more: 10 steps, worth 10 points down to 1.
+// A wrong guess hands the same picture over to the other team.
 import type { GameCtx, GameModule } from '../types';
 import { freshFirst, pick, shuffle } from '../../lib/rand';
 import { BLUR_MOVIES, movieId } from './movies';
@@ -9,7 +10,6 @@ import STILLS from './stills.json';
 export interface BlurSettings {
   rounds: number;
   era: 'mix' | 'old' | 'new';
-  secs: number;
 }
 
 export type BlurPhase = 'teams' | 'ready' | 'show' | 'reveal' | 'final';
@@ -56,6 +56,12 @@ export interface BlurState {
   spares: Pic[];
   idx: number;
   teams: Team[];
+  /** Reveal step of the current picture, 1 (most pixelated, 10 points) to 10 (clear, 1 point). */
+  step: number;
+  /** The team whose turn it is. */
+  turn: number;
+  /** Wrong guesses on this picture so far. */
+  misses: number;
   startedAt: number;
   endsAt: number;
   paused: boolean;
@@ -64,27 +70,29 @@ export interface BlurState {
   loaded: string;
   fails: number;
   netErr: boolean;
-  hint: boolean;
-  worth: number;
   result: BlurResult | null;
+  /** The last wrong guess (shown on the TV for a moment). */
   wrong: { team: number; at: number } | null;
   log: BlurLog[];
   stars: Record<string, number>;
 }
 
 export const TEAM_INFO = [
-  { name: 'Team Mirchi', emoji: '🌶️', color: '#ff5a5f' },
-  { name: 'Team Kulfi', emoji: '🍦', color: '#4cc9f0' },
+  { name: 'Team Chai', emoji: '☕', color: '#ffc43d' },
+  { name: 'Team Samosa', emoji: '🥟', color: '#ff5a5f' },
 ];
 
 /** The TV itself (image loading reports, and judging with the remote). Phones can't use this id. */
 export const TV_PID = '#tv';
-export const MAX_PTS = 10;
+export const STEPS = 10;
+/** Picture width in blocks at each reveal step (0 = the clear picture). */
+export const PIXELS = [20, 25, 31, 38, 46, 56, 68, 84, 110, 0];
+/** From this step on, the TV shows the release year as a hint. */
+export const HINT_STEP = 6;
 export const READY_MS = 3200;
 export const LOAD_WAIT_MS = 12000;
-/** After the picture is fully clear, teams get this long for a last guess (worth 1 point). */
-export const GRACE_MS = 10000;
-export const REVEAL_MS = 9000;
+/** The answer stays up this long unless the Quizmaster moves on sooner. */
+export const REVEAL_MS = 15000;
 /** Team picking waits for the Quizmaster, but not forever. */
 export const TEAMS_MS = 120000;
 /** Picture loads in a row that can fail before the game pauses with a "check the internet" message. */
@@ -102,24 +110,9 @@ export function imgUrl(img: string, size = 'w1280'): string {
   return img.startsWith('/') ? `https://image.tmdb.org/t/p/${size}${img}` : img;
 }
 
-/** Points a correct guess is worth after `elapsed` ms of a `secs`-second picture: 10 at the start, down to 1. */
-export function worthAt(elapsed: number, secs: number): number {
-  const step = (secs * 1000) / MAX_PTS;
-  return Math.max(1, Math.min(MAX_PTS, MAX_PTS - Math.floor(Math.max(0, elapsed) / step)));
-}
-
-/** How far the picture has come into focus: 0 = fully blurred, 1 = sharp. */
-export function focusAt(elapsed: number, secs: number): number {
-  return Math.max(0, Math.min(1, elapsed / (secs * 1000)));
-}
-
-/** Blur radius on the 1920px TV stage for a focus amount: stays a colour wash at first, sharpens towards the end. */
-export function blurPx(focus: number): number {
-  return Math.round(64 * Math.pow(1 - focus, 1.6) * 10) / 10;
-}
-
-function elapsed(s: BlurState, now: number): number {
-  return (s.paused ? s.pausedAt : now) - s.startedAt;
+/** Points for a right answer at a reveal step: 10 at step 1, down to 1 at step 10. */
+export function worthOf(step: number): number {
+  return Math.max(1, Math.min(STEPS, STEPS + 1 - step));
 }
 
 export function buildPics(settings: BlurSettings, seen: string[] = [], films = FILMS): Pic[] {
@@ -157,15 +150,16 @@ function addToTeam(s: BlurState, pid: string) {
 function setPhase(s: BlurState, phase: BlurPhase, now: number, ms: number) {
   s.phase = phase;
   s.startedAt = now;
-  s.endsAt = now + ms;
+  s.endsAt = ms ? now + ms : 0;
 }
 
 function nextPicture(ctx: GameCtx, s: BlurState) {
   s.idx++;
   s.result = null;
   s.wrong = null;
-  s.hint = false;
-  s.worth = MAX_PTS;
+  s.step = 1;
+  s.misses = 0;
+  s.turn = s.idx % 2; // the teams take turns to start
   if (s.idx >= s.pics.length) {
     finish(ctx, s);
     return;
@@ -197,15 +191,14 @@ function replacePicture(ctx: GameCtx, s: BlurState, failed: boolean) {
 
 function beginShow(ctx: GameCtx, s: BlurState) {
   const pic = current(s)!;
-  setPhase(s, 'show', ctx.now(), s.settings.secs * 1000 + GRACE_MS);
-  s.worth = MAX_PTS;
+  setPhase(s, 'show', ctx.now(), 0);
   ctx.fx({ t: 'sfx', name: 'start' });
   if (ctx.markSeen) ctx.markSeen('blur', pic.id);
 }
 
 function reveal(ctx: GameCtx, s: BlurState, team: number) {
   const now = ctx.now();
-  const worth = worthAt(elapsed(s, now), s.settings.secs);
+  const worth = worthOf(s.step);
   const pts = team >= 0 ? worth : 0;
   const pic = current(s)!;
   s.result = { team, pts, worth };
@@ -220,7 +213,7 @@ function reveal(ctx: GameCtx, s: BlurState, team: number) {
   }
 }
 
-/** The Quizmaster tapped the wrong team (or nobody) by mistake: move the points. */
+/** The Quizmaster tapped the wrong button by mistake: move the points. */
 function fix(ctx: GameCtx, s: BlurState, team: number) {
   const r = s.result;
   if (!r || r.team === team) return false;
@@ -233,7 +226,7 @@ function fix(ctx: GameCtx, s: BlurState, team: number) {
     last.team = team;
     last.pts = pts;
   }
-  s.endsAt = Math.max(s.endsAt, ctx.now() + 5000);
+  s.endsAt = Math.max(s.endsAt, ctx.now() + 8000);
   if (team >= 0) {
     const t = s.teams[team];
     ctx.fx({ t: 'sfx', name: 'correct' });
@@ -260,7 +253,7 @@ function finish(ctx: GameCtx, s: BlurState) {
 
 export const blur: GameModule<BlurState, BlurSettings> = {
   id: 'blur',
-  defaults: { rounds: 15, era: 'mix', secs: 30 },
+  defaults: { rounds: 15, era: 'mix' },
 
   create(ctx, settings) {
     const now = ctx.now();
@@ -274,6 +267,9 @@ export const blur: GameModule<BlurState, BlurSettings> = {
       spares: all.slice(settings.rounds),
       idx: -1,
       teams: TEAM_INFO.map((t) => ({ ...t, score: 0, members: [] })),
+      step: 1,
+      turn: 0,
+      misses: 0,
       startedAt: now,
       endsAt: now + TEAMS_MS,
       paused: false,
@@ -281,8 +277,6 @@ export const blur: GameModule<BlurState, BlurSettings> = {
       loaded: '',
       fails: 0,
       netErr: false,
-      hint: false,
-      worth: MAX_PTS,
       result: null,
       wrong: null,
       log: [],
@@ -297,6 +291,7 @@ export const blur: GameModule<BlurState, BlurSettings> = {
     const now = ctx.now();
     switch (s.phase) {
       case 'teams':
+      case 'reveal':
         if (now >= s.endsAt) {
           nextPicture(ctx, s);
           return true;
@@ -314,33 +309,8 @@ export const blur: GameModule<BlurState, BlurSettings> = {
         }
         return false;
       }
-      case 'show': {
-        const e = elapsed(s, now);
-        let changed = false;
-        const w = worthAt(e, s.settings.secs);
-        if (w !== s.worth) {
-          s.worth = w;
-          ctx.fx({ t: 'sfx', name: 'tick' });
-          changed = true;
-        }
-        if (!s.hint && focusAt(e, s.settings.secs) >= 0.5) {
-          s.hint = true;
-          ctx.fx({ t: 'sfx', name: 'pop' });
-          changed = true;
-        }
-        if (now >= s.endsAt) {
-          reveal(ctx, s, -1);
-          return true;
-        }
-        return changed;
-      }
-      case 'reveal':
-        if (now >= s.endsAt) {
-          nextPicture(ctx, s);
-          return true;
-        }
-        return false;
     }
+    // 'show' has no clock: the Quizmaster decides when to reveal more
     return false;
   },
 
@@ -372,7 +342,6 @@ export const blur: GameModule<BlurState, BlurSettings> = {
     // everything else is the Quizmaster's call
     if (pid !== TV_PID && pid !== captainOf(ctx)) return false;
     const team = Number(a.team);
-    const okTeam = team === 0 || team === 1;
     switch (a.k) {
       case 'next':
         if (s.phase === 'teams' || s.phase === 'reveal') {
@@ -380,21 +349,34 @@ export const blur: GameModule<BlurState, BlurSettings> = {
           return true;
         }
         return false;
-      case 'judge':
-        if (s.phase !== 'show' || !okTeam) return false;
-        reveal(ctx, s, team);
+      case 'more': // the team on turn asks to see more of the picture
+        if (s.phase !== 'show' || s.step >= STEPS) return false;
+        s.step++;
+        s.wrong = null;
+        ctx.fx({ t: 'sfx', name: s.step === HINT_STEP ? 'pop' : 'flip' });
+        return true;
+      case 'right': // the team on turn named the film
+        if (s.phase !== 'show') return false;
+        reveal(ctx, s, s.turn);
+        return true;
+      case 'wrong': // wrong film: the other team takes over this picture
+        if (s.phase !== 'show') return false;
+        s.wrong = { team: s.turn, at: ctx.now() };
+        s.misses++;
+        s.turn = 1 - s.turn;
+        ctx.fx({ t: 'sfx', name: 'wrong' });
+        return true;
+      case 'turn': // the Quizmaster puts the turn right after a mis-tap
+        if (s.phase !== 'show' || (team !== 0 && team !== 1) || team === s.turn) return false;
+        s.turn = team;
+        s.wrong = null;
         return true;
       case 'nobody':
         if (s.phase !== 'show') return false;
         reveal(ctx, s, -1);
         return true;
-      case 'wrong':
-        if (s.phase !== 'show' || !okTeam) return false;
-        s.wrong = { team, at: ctx.now() };
-        ctx.fx({ t: 'sfx', name: 'wrong' });
-        return true;
       case 'fix':
-        if (s.phase !== 'reveal' || !(okTeam || team === -1)) return false;
+        if (s.phase !== 'reveal' || !(team === 0 || team === 1 || team === -1)) return false;
         return fix(ctx, s, team);
     }
     return false;
@@ -411,7 +393,7 @@ export const blur: GameModule<BlurState, BlurSettings> = {
       const shift = now - s.pausedAt;
       s.paused = false;
       s.startedAt += shift;
-      s.endsAt += shift;
+      if (s.endsAt) s.endsAt += shift;
       if (s.netErr) {
         s.netErr = false;
         s.fails = 0;
@@ -454,15 +436,15 @@ export const blur: GameModule<BlurState, BlurSettings> = {
       netErr: s.netErr,
       idx: s.idx,
       total: s.pics.length,
-      secs: s.settings.secs,
-      startedAt: s.startedAt,
-      endsAt: s.endsAt,
-      pausedAt: s.paused ? s.pausedAt : 0,
+      step: s.step,
+      worth: worthOf(s.step),
+      turn: s.turn,
+      misses: s.misses,
       teams: s.teams.map((t) => ({ name: t.name, emoji: t.emoji, color: t.color, score: t.score, members: t.members.map(name).filter(Boolean) })),
       myTeam: teamOf(s, pid),
       judge,
       judgeName: cap ? (ctx.player(cap) || { name: '' }).name : '',
-      hint: s.hint && pic ? pic.y : 0,
+      hint: s.phase === 'show' && s.step >= HINT_STEP && pic ? pic.y : 0,
       wrong: s.wrong,
     };
     if (s.phase === 'reveal' && pic) {

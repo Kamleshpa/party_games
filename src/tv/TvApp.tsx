@@ -14,7 +14,7 @@ import { TambolaTv } from '../games/tambola/Tv';
 import { QuizTv } from '../games/common/QuizTv';
 import { BustTv } from '../games/bust/Tv';
 import { BlurTv } from '../games/blur/Tv';
-import { worthAt } from '../games/blur/engine';
+import { worthOf } from '../games/blur/engine';
 import { bustChance } from '../games/bust/engine';
 
 const RESUME_MS = 6 * 3600 * 1000;
@@ -240,11 +240,14 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
       }
       // Remote keys: Play/Pause (LG/Samsung send keyCode 415 / 19), 'n' = next (keyboard only).
       const paused = !!(st.gameId && st.game && st.game.paused);
-      // Picture Abhi Baaki Hai without a phone: left/right = that team got it, OK = show the answer / next picture.
+      // Picture Abhi Baaki Hai without a phone: OK = reveal more (or the answer once it's clear) / next picture,
+      // left = the team on turn got it right, right = wrong answer (the other team's turn).
       if (st.gameId === 'blur' && st.game && !st.ended && !paused) {
-        const ph = st.game.phase;
-        if ((k === 'ArrowLeft' || k === 'ArrowRight') && ph === 'show') room.tvAct({ k: 'judge', team: k === 'ArrowLeft' ? 0 : 1 });
-        else if (k === 'Enter' && ph === 'show') room.tvAct({ k: 'nobody' });
+        const g = st.game;
+        const ph = g.phase;
+        if (ph === 'show' && k === 'ArrowLeft') room.tvAct({ k: 'right' });
+        else if (ph === 'show' && k === 'ArrowRight') room.tvAct({ k: 'wrong' });
+        else if (ph === 'show' && k === 'Enter') room.tvAct({ k: g.step < 10 ? 'more' : 'nobody' });
         else if (k === 'Enter' && (ph === 'teams' || ph === 'reveal')) room.tvAct({ k: 'next' });
         if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'Enter') {
           e.preventDefault();
@@ -279,7 +282,7 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
         lvl = g.phase === 'standings' || g.phase === 'intro' || g.phase === 'deal' || g.phase === 'roundend' ? 0 : g.dare || (fr && fr.status === 'in' && bustChance(fr, g.pile) >= 0.4) ? 2 : 1;
       } else if (st.gameId === 'blur') {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
-        const w = g.phase === 'show' ? worthAt(Date.now() - g.startedAt, g.settings.secs) : 10;
+        const w = g.phase === 'show' ? worthOf(g.step) : 10;
         lvl = g.phase === 'show' ? (w <= 3 ? 2 : 1) : 0;
       } else {
         track = g.phase === 'final' ? 'lobby' : 'quiz';

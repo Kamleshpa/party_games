@@ -206,15 +206,15 @@ export const GAME_META: Record<GameId, GameMeta> = {
   blur: {
     id: 'blur',
     title: 'Picture Abhi Baaki Hai',
-    tagline: 'A blurry movie still comes into focus — name the film!',
+    tagline: 'A pixelated movie still, revealed bit by bit — name the film!',
     icon: '🖼️',
     accent: '#ff9f1c',
-    minutes: '10–15 min',
+    minutes: '15–20 min',
     rules: [
-      'A blurry Bollywood movie still slowly comes into focus on the TV',
-      'Two teams shout the film’s name — the Captain sees the answer and taps who got it first',
-      'Guess sooner for more points: 10 at the start, down to 1',
-      'Halfway through, the release year appears as a hint',
+      'Teams take turns with a pixelated Bollywood movie still on the TV',
+      'On your turn, tell the Quizmaster (the Captain) the film — or ask to reveal more',
+      'Each reveal makes it clearer but worth less: 10 points down to 1',
+      'Guess wrong and the other team takes over the same picture',
     ],
     options: [
       {
@@ -233,15 +233,6 @@ export const GAME_META: Record<GameId, GameMeta> = {
           { value: 'mix', label: '🍿 Mix' },
           { value: 'old', label: '🎞️ 90s & classics' },
           { value: 'new', label: '🎬 2000 and later' },
-        ],
-      },
-      {
-        key: 'secs',
-        label: 'Comes into focus in',
-        choices: [
-          { value: 20, label: '20 sec' },
-          { value: 30, label: '30 sec' },
-          { value: 45, label: '45 sec' },
         ],
       },
     ],

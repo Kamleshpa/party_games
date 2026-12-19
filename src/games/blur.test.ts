@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import {
-  GRACE_MS,
+  HINT_STEP,
   LOAD_WAIT_MS,
+  PIXELS,
   READY_MS,
   REVEAL_MS,
+  STEPS,
   TV_PID,
   blur,
-  blurPx,
   buildPics,
   current,
-  focusAt,
   teamOf,
-  worthAt,
+  worthOf,
   type BlurState,
 } from './blur/engine';
 import { BLUR_MOVIES, movieId } from './blur/movies';
@@ -51,16 +51,17 @@ function run(t: T, s: BlurState, ms: number) {
 }
 
 const QM = 'p0';
+const qm = (t: T, s: BlurState, a: any) => blur.action(t.ctx, s, QM, a);
 
 function newGame(n = 5, settings: any = {}) {
   const t = fakeCtx(n);
-  const s = blur.create(t.ctx, { rounds: 5, era: 'mix', secs: 30, ...settings });
+  const s = blur.create(t.ctx, { rounds: 5, era: 'mix', ...settings });
   return { t, s };
 }
 
-/** Start the game and bring the first picture up (the TV reports it loaded). */
+/** Start the game (or move on) and bring the next picture up (the TV reports it loaded). */
 function toShow(t: T, s: BlurState) {
-  if (s.phase === 'teams') expect(blur.action(t.ctx, s, QM, { k: 'next' })).toBe(true);
+  if (s.phase === 'teams' || s.phase === 'reveal') expect(qm(t, s, { k: 'next' })).toBe(true);
   expect(s.phase).toBe('ready');
   blur.action(t.ctx, s, TV_PID, { k: 'loaded', img: current(s)!.img });
   run(t, s, READY_MS + 200);
@@ -68,18 +69,14 @@ function toShow(t: T, s: BlurState) {
 }
 
 describe('Picture Abhi Baaki Hai', () => {
-  it('points drop from 10 to 1 as the picture comes into focus', () => {
-    expect(worthAt(0, 30)).toBe(10);
-    expect(worthAt(2999, 30)).toBe(10);
-    expect(worthAt(3000, 30)).toBe(9);
-    expect(worthAt(15000, 30)).toBe(5);
-    expect(worthAt(29999, 30)).toBe(1);
-    expect(worthAt(60000, 30)).toBe(1);
-    expect(worthAt(2000, 20)).toBe(9);
-    expect(focusAt(15000, 30)).toBe(0.5);
-    expect(blurPx(0)).toBeGreaterThan(50);
-    expect(blurPx(0.5)).toBeLessThan(blurPx(0.25));
-    expect(blurPx(1)).toBe(0);
+  it('10 reveal steps, worth 10 points down to 1', () => {
+    expect(STEPS).toBe(10);
+    expect(PIXELS.length).toBe(STEPS);
+    expect(PIXELS[STEPS - 1]).toBe(0); // the last step is the clear picture
+    for (let i = 1; i < STEPS - 1; i++) expect(PIXELS[i]).toBeGreaterThan(PIXELS[i - 1]);
+    expect(worthOf(1)).toBe(10);
+    expect(worthOf(4)).toBe(7);
+    expect(worthOf(10)).toBe(1);
   });
 
   it('every film has a unique id, and the era filter works', () => {
@@ -87,20 +84,21 @@ describe('Picture Abhi Baaki Hai', () => {
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain('don-1978');
     expect(ids).toContain('don-2006');
-    const old = buildPics({ rounds: 20, era: 'old', secs: 30 });
+    expect(BLUR_MOVIES.filter((m) => m.y < 1990).length).toBeLessThanOrEqual(12); // mostly 90s onwards
+    const old = buildPics({ rounds: 20, era: 'old' });
     expect(old.every((p) => p.y < 2000)).toBe(true);
-    const fresh = buildPics({ rounds: 20, era: 'new', secs: 30 });
+    const fresh = buildPics({ rounds: 20, era: 'new' });
     expect(fresh.every((p) => p.y >= 2000)).toBe(true);
   });
 
   it('uses only films with stills, and picks one of their stills', () => {
     const films = { 'sholay-1975': { tmdb: 1, b: ['/a.jpg', '/b.jpg'], c: ['Amitabh Bachchan'] }, 'lagaan-2001': { tmdb: 2, b: ['/c.jpg'], c: [] } };
-    const pics = buildPics({ rounds: 10, era: 'mix', secs: 30 }, [], films);
+    const pics = buildPics({ rounds: 10, era: 'mix' }, [], films);
     expect(pics.map((p) => p.id).sort()).toEqual(['lagaan-2001', 'sholay-1975']);
     const sholay = pics.find((p) => p.id === 'sholay-1975')!;
     expect(['/a.jpg', '/b.jpg']).toContain(sholay.img);
     expect(sholay.cast).toEqual(['Amitabh Bachchan']);
-    expect(buildPics({ rounds: 10, era: 'old', secs: 30 }, [], films).map((p) => p.id)).toEqual(['sholay-1975']);
+    expect(buildPics({ rounds: 10, era: 'old' }, [], films).map((p) => p.id)).toEqual(['sholay-1975']);
   });
 
   it('splits the players into two teams, without the Quizmaster', () => {
@@ -123,9 +121,9 @@ describe('Picture Abhi Baaki Hai', () => {
     expect(blur.action(t.ctx, s, 'p1', { k: 'team', team: from })).toBe(false);
   });
 
-  it('waits for the TV to load the picture before the clock starts', () => {
+  it('waits for the TV to load the picture before it shows', () => {
     const { t, s } = newGame();
-    blur.action(t.ctx, s, QM, { k: 'next' });
+    qm(t, s, { k: 'next' });
     run(t, s, READY_MS + 2000);
     expect(s.phase).toBe('ready'); // still loading
     const img = current(s)!.img;
@@ -133,12 +131,13 @@ describe('Picture Abhi Baaki Hai', () => {
     blur.action(t.ctx, s, TV_PID, { k: 'loaded', img });
     run(t, s, 400);
     expect(s.phase).toBe('show');
+    expect(s.step).toBe(1);
     expect(t.seen).toEqual([current(s)!.id]);
   });
 
   it('swaps in another film when a picture will not load, and pauses if the internet is down', () => {
     const { t, s } = newGame();
-    blur.action(t.ctx, s, QM, { k: 'next' });
+    qm(t, s, { k: 'next' });
     const first = current(s)!.id;
     blur.action(t.ctx, s, TV_PID, { k: 'failed', img: current(s)!.img });
     expect(current(s)!.id).not.toBe(first);
@@ -155,16 +154,89 @@ describe('Picture Abhi Baaki Hai', () => {
     expect(s.phase).toBe('show');
   });
 
-  it('the Quizmaster gives the points to the team that guessed first', () => {
+  it('there is no clock: the picture waits for the Quizmaster', () => {
     const { t, s } = newGame();
     toShow(t, s);
-    run(t, s, 7000); // two steps down: worth 8
-    expect(blur.action(t.ctx, s, 'p1', { k: 'judge', team: 0 })).toBe(false); // players can't judge
-    expect(blur.action(t.ctx, s, QM, { k: 'judge', team: 0 })).toBe(true);
+    run(t, s, 10 * 60 * 1000);
+    expect(s.phase).toBe('show');
+    expect(s.step).toBe(1);
+  });
+
+  it('the team on turn asks to reveal more: clearer but worth less, and it keeps the turn', () => {
+    const { t, s } = newGame();
+    toShow(t, s);
+    expect(s.turn).toBe(0); // Team Chai starts picture 1
+    expect(blur.action(t.ctx, s, 'p1', { k: 'more' })).toBe(false); // players can't press it
+    for (let i = 0; i < 3; i++) expect(qm(t, s, { k: 'more' })).toBe(true);
+    expect(s.step).toBe(4);
+    expect(s.turn).toBe(0);
+    expect(blur.view(t.ctx, s, 'p1').worth).toBe(7);
+    expect(qm(t, s, { k: 'right' })).toBe(true);
     expect(s.phase).toBe('reveal');
-    expect(s.teams[0].score).toBe(8);
-    expect(s.result).toEqual({ team: 0, pts: 8, worth: 8 });
+    expect(s.teams[0].score).toBe(7);
+    expect(s.result).toEqual({ team: 0, pts: 7, worth: 7 });
     expect(t.fx.some((f) => f.t === 'confetti')).toBe(true);
+  });
+
+  it('a wrong answer hands the same picture to the other team', () => {
+    const { t, s } = newGame();
+    toShow(t, s);
+    qm(t, s, { k: 'more' }); // worth 9
+    expect(qm(t, s, { k: 'wrong' })).toBe(true);
+    expect(s.phase).toBe('show');
+    expect(s.turn).toBe(1);
+    expect(s.step).toBe(2); // same picture, same step
+    expect(s.wrong!.team).toBe(0);
+    expect(t.fx.some((f) => f.t === 'sfx' && f.name === 'wrong')).toBe(true);
+    qm(t, s, { k: 'right' });
+    expect(s.teams[1].score).toBe(9);
+    expect(s.teams[0].score).toBe(0);
+  });
+
+  it('wrong answers keep passing the turn back and forth', () => {
+    const { t, s } = newGame();
+    toShow(t, s);
+    qm(t, s, { k: 'wrong' });
+    qm(t, s, { k: 'wrong' });
+    expect(s.turn).toBe(0);
+    expect(s.misses).toBe(2);
+  });
+
+  it('the starting team alternates picture by picture', () => {
+    const { t, s } = newGame();
+    toShow(t, s);
+    expect(s.turn).toBe(0);
+    qm(t, s, { k: 'wrong' }); // Samosa's turn now
+    qm(t, s, { k: 'nobody' });
+    toShow(t, s);
+    expect(s.turn).toBe(1); // picture 2: Samosa starts
+    expect(s.step).toBe(1);
+    expect(s.misses).toBe(0);
+    qm(t, s, { k: 'right' });
+    toShow(t, s);
+    expect(s.turn).toBe(0);
+  });
+
+  it('the year hint shows from halfway; the last step is the clear picture, worth 1', () => {
+    const { t, s } = newGame();
+    toShow(t, s);
+    for (let i = 1; i < HINT_STEP - 1; i++) qm(t, s, { k: 'more' });
+    expect(blur.view(t.ctx, s, 'p1').hint).toBe(0);
+    qm(t, s, { k: 'more' });
+    expect(s.step).toBe(HINT_STEP);
+    expect(blur.view(t.ctx, s, 'p1').hint).toBe(current(s)!.y);
+    while (s.step < STEPS) qm(t, s, { k: 'more' });
+    expect(qm(t, s, { k: 'more' })).toBe(false);
+    expect(blur.view(t.ctx, s, 'p1').worth).toBe(1);
+    qm(t, s, { k: 'right' });
+    expect(s.teams[0].score).toBe(1);
+  });
+
+  it('nobody: the answer shows with no points, and the game moves on by itself after a while', () => {
+    const { t, s } = newGame();
+    toShow(t, s);
+    qm(t, s, { k: 'nobody' });
+    expect(s.result).toEqual({ team: -1, pts: 0, worth: 10 });
     run(t, s, REVEAL_MS + 200);
     expect(s.phase).toBe('ready');
     expect(s.idx).toBe(1);
@@ -173,67 +245,36 @@ describe('Picture Abhi Baaki Hai', () => {
   it('the TV remote can judge too', () => {
     const { t, s } = newGame();
     toShow(t, s);
-    expect(blur.action(t.ctx, s, TV_PID, { k: 'judge', team: 1 })).toBe(true);
-    expect(s.teams[1].score).toBe(10);
+    expect(blur.action(t.ctx, s, TV_PID, { k: 'more' })).toBe(true);
+    expect(blur.action(t.ctx, s, TV_PID, { k: 'wrong' })).toBe(true);
+    expect(blur.action(t.ctx, s, TV_PID, { k: 'right' })).toBe(true);
+    expect(s.teams[1].score).toBe(9);
   });
 
-  it('a wrong guess just buzzes; the picture keeps going', () => {
+  it('the Quizmaster can put the turn right, and fix a mis-tap after the reveal', () => {
     const { t, s } = newGame();
     toShow(t, s);
-    expect(blur.action(t.ctx, s, QM, { k: 'wrong', team: 1 })).toBe(true);
-    expect(s.wrong!.team).toBe(1);
-    expect(s.phase).toBe('show');
-    expect(t.fx.some((f) => f.t === 'sfx' && f.name === 'wrong')).toBe(true);
-  });
-
-  it('the year hint shows halfway, and nobody scores if time runs out', () => {
-    const { t, s } = newGame();
-    toShow(t, s);
-    run(t, s, 14000);
-    expect(s.hint).toBe(false);
-    run(t, s, 1200);
-    expect(s.hint).toBe(true);
-    expect(blur.view(t.ctx, s, 'p1').hint).toBe(current(s)!.y);
-    run(t, s, 15000);
-    expect(s.phase).toBe('show'); // clear now: last chance, worth 1
-    expect(s.worth).toBe(1);
-    run(t, s, GRACE_MS);
-    expect(s.phase).toBe('reveal');
-    expect(s.result).toEqual({ team: -1, pts: 0, worth: 1 });
-    expect(s.teams[0].score + s.teams[1].score).toBe(0);
-  });
-
-  it('the Quizmaster can fix a mis-tap', () => {
-    const { t, s } = newGame();
-    toShow(t, s);
-    run(t, s, 3200); // worth 9
-    blur.action(t.ctx, s, QM, { k: 'judge', team: 0 });
-    expect(blur.action(t.ctx, s, QM, { k: 'fix', team: 1 })).toBe(true);
+    qm(t, s, { k: 'wrong' }); // oops
+    expect(qm(t, s, { k: 'turn', team: 0 })).toBe(true);
+    expect(s.turn).toBe(0);
+    qm(t, s, { k: 'more' }); // worth 9
+    qm(t, s, { k: 'right' });
+    expect(qm(t, s, { k: 'fix', team: 1 })).toBe(true);
     expect(s.teams[0].score).toBe(0);
     expect(s.teams[1].score).toBe(9);
-    expect(blur.action(t.ctx, s, QM, { k: 'fix', team: -1 })).toBe(true);
+    expect(qm(t, s, { k: 'fix', team: -1 })).toBe(true);
     expect(s.teams[1].score).toBe(0);
     expect(s.log[0].team).toBe(-1);
-    // and the other way: "nobody" by mistake, then the right team
-    run(t, s, REVEAL_MS + 200);
-    blur.action(t.ctx, s, TV_PID, { k: 'loaded', img: current(s)!.img });
-    run(t, s, READY_MS + 200);
-    blur.action(t.ctx, s, QM, { k: 'nobody' });
-    blur.action(t.ctx, s, QM, { k: 'fix', team: 0 });
-    expect(s.teams[0].score).toBe(10);
   });
 
-  it('pausing freezes the clock and the points', () => {
+  it('pausing blocks the buttons', () => {
     const { t, s } = newGame();
     toShow(t, s);
-    run(t, s, 4000); // worth 9
     blur.control(t.ctx, s, 'pause');
-    run(t, s, 60000);
-    expect(s.phase).toBe('show');
-    expect(blur.action(t.ctx, s, QM, { k: 'judge', team: 0 })).toBe(false); // no judging while paused
+    expect(qm(t, s, { k: 'more' })).toBe(false);
+    expect(qm(t, s, { k: 'right' })).toBe(false);
     blur.control(t.ctx, s, 'resume');
-    blur.action(t.ctx, s, QM, { k: 'judge', team: 0 });
-    expect(s.teams[0].score).toBe(9);
+    expect(qm(t, s, { k: 'right' })).toBe(true);
   });
 
   it('only the Quizmaster sees the answer before the reveal', () => {
@@ -244,13 +285,13 @@ describe('Picture Abhi Baaki Hai', () => {
     expect(blur.view(t.ctx, s, QM).judge).toBe(true);
     expect(blur.view(t.ctx, s, 'p1').answer).toBeUndefined();
     expect(JSON.stringify(blur.view(t.ctx, s, 'p1'))).not.toContain(pic.img);
-    blur.action(t.ctx, s, QM, { k: 'nobody' });
+    qm(t, s, { k: 'nobody' });
     expect(blur.view(t.ctx, s, 'p1').answer.t).toBe(pic.t);
   });
 
   it('latecomers join the smaller team', () => {
     const t = fakeCtx(4); // Quizmaster + 3 players: 2 vs 1
-    const s = blur.create(t.ctx, { rounds: 5, era: 'mix', secs: 30 });
+    const s = blur.create(t.ctx, { rounds: 5, era: 'mix' });
     const small = s.teams[0].members.length < s.teams[1].members.length ? 0 : 1;
     t.players.push({ id: 'late', name: 'Late', avatar: '🐢', color: '#fff', joinedAt: 9, connId: 'x', connected: true, lastSeen: 0, stars: 0 });
     expect(blur.join!(t.ctx, s, 'late')).toBe(true);
@@ -262,15 +303,21 @@ describe('Picture Abhi Baaki Hai', () => {
 
   it('plays a whole game; the winning team gets the most stars', () => {
     const { t, s } = newGame(5, { rounds: 3 });
-    for (let i = 0; i < 3; i++) {
-      toShow(t, s);
-      blur.action(t.ctx, s, QM, { k: 'judge', team: i === 2 ? 1 : 0 });
-      blur.action(t.ctx, s, QM, { k: 'next' });
-    }
+    toShow(t, s);
+    qm(t, s, { k: 'right' }); // Chai +10
+    toShow(t, s);
+    qm(t, s, { k: 'wrong' }); // Samosa wrong, over to Chai
+    qm(t, s, { k: 'more' });
+    qm(t, s, { k: 'right' }); // Chai +9
+    toShow(t, s);
+    qm(t, s, { k: 'more' });
+    qm(t, s, { k: 'more' });
+    qm(t, s, { k: 'right' }); // Chai's turn again (picture 3): +8
+    qm(t, s, { k: 'next' });
     expect(s.phase).toBe('final');
     expect(s.log.length).toBe(3);
-    expect(s.teams[0].score).toBe(20);
-    expect(s.teams[1].score).toBe(10);
+    expect(s.teams[0].score).toBe(27);
+    expect(s.teams[1].score).toBe(0);
     const stars = t.ended()!;
     for (const pid of s.teams[0].members) expect(stars[pid]).toBe(7);
     for (const pid of s.teams[1].members) expect(stars[pid]).toBe(3);

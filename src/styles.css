@@ -1392,17 +1392,19 @@ body.is-tv {
   border: 5px solid var(--line); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
   transition: border-color 0.4s;
 }
-.bl-img {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: filter 0.25s linear, transform 0.25s linear; will-change: filter, transform;
-}
-.bl-frame.revealed .bl-img { transition: filter 0.9s ease-out, transform 0.9s ease-out; }
+.bl-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.bl-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.5s ease-out; }
+.bl-img.on { opacity: 1; }
 .bl-ready {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 40%, rgba(255, 159, 28, 0.22), transparent 60%);
 }
 .bl-ready-n { font-size: 96px; font-weight: 800; color: var(--gold); text-shadow: 0 5px 0 var(--depth); }
 .bl-ready-c { font-size: 120px; font-weight: 800; line-height: 1.1; animation: popIn 0.35s ease-out both; }
+.bl-ready-t { font-size: 46px; font-weight: 800; margin-top: 14px; display: flex; align-items: center; }
+.bl-ready-t .emo { margin-right: 14px; }
+.bl-worth-dot { flex-direction: column; line-height: 0.85; }
+.bl-worth-dot small { font-size: 18px; font-weight: 700; }
 .bl-answer {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 44px 30px;
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.88) 55%);
@@ -1420,6 +1422,12 @@ body.is-tv {
 .bl-team.side-1 { right: 40px; }
 .bl-team.wrong { animation: shake 0.5s; }
 .bl-team.won { animation: glow 1s ease-in-out 3; background: var(--card2); }
+.bl-team.turn { background: var(--card2); }
+.bl-team.wait { opacity: 0.55; }
+.bl-turn {
+  position: absolute; top: -26px; left: 0; right: 0; margin: 0 auto; width: max-content;
+  font-size: 28px; font-weight: 800; color: var(--ink); border-radius: 999px; padding: 2px 22px; animation: pulse 1.2s ease-in-out infinite;
+}
 .bl-tname { font-size: 40px; font-weight: 800; line-height: 1.05; margin-top: 8px; }
 .bl-tscore { font-size: 150px; font-weight: 800; line-height: 1; margin-top: 12px; animation: popIn 0.4s ease-out both; }
 .bl-tpts { font-size: 26px; opacity: 0.75; }
@@ -1433,15 +1441,14 @@ body.is-tv {
 .bl-plus { position: absolute; top: 14px; right: 18px; font-size: 60px; font-weight: 800; color: var(--gold); animation: riseUp 0.5s ease-out both; }
 
 .bl-foot { position: absolute; left: 370px; width: 1180px; top: 856px; height: 110px; display: flex; align-items: center; }
-.bl-worth {
-  font-size: 44px; background: var(--gold); color: var(--ink); border-radius: 999px; padding: 4px 34px; white-space: nowrap;
-  box-shadow: 0 6px 0 #c48a00; animation: popIn 0.3s ease-out both;
+.bl-steps { flex: 1; display: flex; }
+.bl-step {
+  flex: 1; margin: 0 5px; height: 66px; border-radius: 16px; background: var(--card2);
+  display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; opacity: 0.55;
 }
-.bl-worth b { font-size: 56px; }
-.bl-worth.low { background: var(--red); color: #fff; box-shadow: 0 6px 0 #a3203f; }
-.bl-focus { flex: 1; height: 18px; margin: 0 30px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-.bl-focus div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sky), var(--gold)); transition: width 0.25s linear; }
-.bl-hint { font-size: 36px; white-space: nowrap; opacity: 0.45; }
+.bl-step.done { background: rgba(255, 255, 255, 0.04); opacity: 0.3; }
+.bl-step.now { background: #fff; color: var(--ink); opacity: 1; transform: scale(1.14); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); animation: popIn 0.3s ease-out both; }
+.bl-hint { font-size: 34px; white-space: nowrap; opacity: 0.45; margin-left: 26px; }
 .bl-hint.on { opacity: 1; color: var(--gold); font-weight: 800; animation: popIn 0.4s ease-out both; }
 .bl-result { width: 100%; text-align: center; font-size: 60px; font-weight: 800; display: flex; align-items: center; justify-content: center; animation: popIn 0.4s ease-out both; }
 .bl-result .emo { margin-right: 16px; }
@@ -1511,11 +1518,18 @@ body.is-tv {
 .blp-ans-t { font-size: 27px; font-weight: 800; color: var(--gold); line-height: 1.1; }
 .blp-ans-s { font-size: 17px; margin-top: 4px; }
 .blp-ans small { font-size: 13px; opacity: 0.6; margin-top: 4px; }
-.blp-jrow { display: flex; margin-top: 10px; }
-.blp-got { flex: 1; border: none; border-radius: 18px; padding: 16px 10px; font-size: 21px; font-weight: 800; color: var(--ink); font-family: inherit; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3); }
-.blp-wrong { width: 72px; margin-left: 8px; border: none; border-radius: 18px; background: rgba(239, 71, 111, 0.3); color: inherit; font-size: 24px; font-family: inherit; }
-.blp-wrong small { display: block; font-size: 12px; }
-.blp-nobody { margin-top: 14px; }
+.blp-turnbar { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 4px; padding: 8px 14px; border: 3px solid; border-radius: 16px; background: var(--card); font-size: 16px; }
+.blp-turnbar b { font-size: 19px; }
+.blp-turnbar span b { color: var(--gold); font-size: 20px; }
+.blp-got { width: 100%; margin-top: 10px; border: none; border-radius: 18px; padding: 16px 10px; font-size: 23px; font-weight: 800; color: var(--ink); font-family: inherit; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3); }
+.blp-no { width: 100%; margin-top: 12px; border: none; border-radius: 18px; padding: 14px 10px; font-size: 19px; font-weight: 800; color: #fff; background: rgba(239, 71, 111, 0.55); font-family: inherit; }
+.blp-more { width: 100%; margin-top: 12px; border: none; border-radius: 18px; padding: 16px 10px; font-size: 22px; font-weight: 800; color: #fff; background: #7c5cff; font-family: inherit; box-shadow: 0 5px 0 #4b33b8; }
+.blp-more:disabled { opacity: 0.45; box-shadow: none; }
+.blp-switch { display: block; margin: 10px auto 0; }
+.blp-myturn { border-width: 3px; animation: glow 1.4s ease-in-out infinite; }
+.blp-sub { font-size: 17px; opacity: 0.85; margin-top: 6px; }
+.blp-wrongnote { font-size: 17px; font-weight: 700; color: #ff8fab; margin-bottom: 6px; }
+.blp-nobody { width: 100%; margin-top: 12px; }
 .blp-fix { display: flex; flex-wrap: wrap; }
 .blp-fix .btn { flex: 1; margin: 4px; font-size: 16px; }
 .blp-qm p { margin: 6px 0; font-size: 17px; }
