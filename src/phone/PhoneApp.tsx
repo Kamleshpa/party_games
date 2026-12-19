@@ -9,6 +9,7 @@ import { Notice, ReactionBar } from './common';
 import { TambolaPhone } from '../games/tambola/Phone';
 import { QuizPhone } from '../games/common/QuizPhone';
 import { BustPhone } from '../games/bust/Phone';
+import { BlurPhone } from '../games/blur/Phone';
 import { GAME_META } from '../games/registry';
 
 // ?p=2 lets you open several "phones" as tabs in one browser while testing.
@@ -72,7 +73,7 @@ function CodeScreen({ onCode }: { onCode: (c: string) => void }) {
     <div className="phone center">
       <div className="ph-logo">🎉</div>
       <h1 className="ph-title">Party Night</h1>
-      <p className="ph-sub">Tambola · Emoji Movie · Filmy Dialogues · 90s Kids Quiz · Bank or Bust</p>
+      <p className="ph-sub">Tambola · Emoji Movie · Filmy Dialogues · Picture Abhi Baaki Hai · 90s Kids Quiz · Bank or Bust</p>
       <div className="card">
         <label>Room code shown on the TV</label>
         <input
@@ -146,6 +147,7 @@ function InRoom({ client, onEdit }: { client: PlayerClient; onEdit: () => void }
   if (v.phase === 'lobby' || !v.gameId || !v.game) body = <PhoneLobby client={client} v={v} onEdit={onEdit} />;
   else if (v.gameId === 'tambola') body = <TambolaPhone client={client} v={v} g={v.game} />;
   else if (v.gameId === 'bust') body = <BustPhone client={client} v={v} g={v.game} />;
+  else if (v.gameId === 'blur') body = <BlurPhone client={client} v={v} g={v.game} />;
   else body = <QuizPhone client={client} v={v} g={v.game} />;
 
   const showReactions = !(v.phase === 'game' && v.gameId === 'tambola');

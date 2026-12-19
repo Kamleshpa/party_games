@@ -7,6 +7,7 @@ A party game app for get-togethers. The **TV shows the game** in its browser; ev
 | 🎟️ **Tambola Night** | Housie with auto-generated tickets on each phone. A game-show announcer calls every number with a fun line, in **English or Hindi** (the Captain picks; English by default) ("Two and five… twenty-five! Quarter century — silver jubilee!", "Knock at the door — it's the in-laws, hide the snacks!") over a bhangra-style game-show beat, with hype lines, a halfway call, and a "somebody is ONE number away from Full House!" moment. Claim Early Five / Top, Middle, Bottom Line / Four Corners / Full House from the phone. A false claim = **BOGEY 🚨** + 3 numbers in jail. "Auto-mark" mode for kids. |
 | 🎬 **Emoji Movie** | Emojis pop up one at a time on the TV — guess the film. Lock in early for more points, 2 hints per game, and the last 2 questions count double. Bollywood classics, 2000s hits, and a Kids & Hollywood pack. |
 | 🎙️ **Filmy Dialogues** | The TV plays a famous Hindi film dialogue ("Kitne aadmi the?", "Mogambo khush hua!") — name the film. It plays once more with subtitles for anyone who missed it, and the answer shows the English meaning. **Song rounds** show a song title ("Chaiyya Chaiyya") and the Tambola host asks which film it's from. Mix, dialogues only, or songs only. The dialogues are read by an AI narrator, not taken from the films, and there are no song lyrics or song audio. |
+| 🖼️ **Picture Abhi Baaki Hai** | A blurry Bollywood movie still comes into focus on the TV over 30 seconds (or 20 / 45). Two teams, 🌶️ **Team Mirchi** and 🍦 **Team Kulfi**, shout the film's name. The Captain is the **Quizmaster**: their phone shows the answer (tap to peek), and they tap the team that got it first. The sooner, the more points: 10 at the start, down to 1 when the picture is clear. Halfway through, the release year appears as a hint. A wrong guess just gets a buzzer; a mis-tap can be fixed on the answer screen. Players pick their team on their phone before the start, but nobody needs a phone except the Quizmaster: with no phone at all, the TV remote judges (◀ / ▶ = that team got it, OK = show the answer). 335 films, mostly from 1990 onwards plus a few 70s and 80s blockbusters (Sholay, Deewaar, Mr. India…); play them all, just the 90s and classics, or 2000 and later. The stills come from [TMDB](https://www.themoviedb.org) and load from TMDB's image server during the game. |
 | 📼 **90s Kids Quiz** | Doordarshan, ads and jingles, cricket, Indipop, comics, gadgets. Multiple choice, True or False, and Guess the Year (a slider; the TV shows everyone's guesses on a number line). |
 | 🃏 **Bank or Bust** | A push-your-luck card game played around the table, with an upbeat American game-show host calling every card (on by default; the Captain can switch it off). Everyone is dealt a card, then on your turn you **FLIP** one more card or **BANK** your points. Number cards run 0–12 (one 0, one 1, two 2s … twelve 12s); flip a number you already have and you **BUST 💥** (0 for the round). Collect **7 different numbers** for +15, and the round ends at once. Bonus cards +2 to +10 and ×2 (doubles your numbers). Action cards: 🔒 **Lock-In** (pick a player: they bank now and are out of the round), 🎯 **Triple Dare** (pick a player: they must flip 3 cards in a row), 🍀 **Lucky Clover** (saves you from one bust; a second one goes to another player). The deck is reshuffled each round (one deck per 6 players). First to 200 wins (or 100 / 150). The TV shows everyone's cards; players waiting their turn shout **FLIP IT** or **BANK IT** from their phones. |
 
@@ -71,7 +72,7 @@ npm run build
 **Test on one computer without phones:** open `http://localhost:5173/tv?net=local&bots=8` (8 bot players auto-play). Then open phone tabs at `http://localhost:5173/?r=CODE&net=local&p=1` (use `p=2`, `p=3`… for more players).
 
 ### Adding your own content
-Question pools: Emoji Movie 380 films, 90s Kids Quiz 456 questions, Filmy Dialogues 50 dialogues + 457 songs.
+Question pools: Emoji Movie 380 films, 90s Kids Quiz 456 questions, Filmy Dialogues 50 dialogues + 457 songs, Picture Abhi Baaki Hai 335 films.
 
 **No repeats:** the TV remembers every question it has shown (in its browser storage, kept across parties), so restarting a game or starting a new party picks questions nobody has seen yet. Once a pool runs out, the ones shown longest ago come back first. To start over, clear the site data for the game in the TV browser.
 
@@ -80,6 +81,7 @@ Question pools: Emoji Movie 380 films, 90s Kids Quiz 456 questions, Filmy Dialog
 - Film dialogues and songs: `src/games/filmy/data.ts`. Add the film to `FILMS` too (its year and stars are the hint). Wrong options are films from about the same years. Then regenerate the voice clips.
 - Tambola calls and announcer lines: `src/games/tambola/calls.ts`. After editing, regenerate the voice clips (see below). Only the lines you changed get re-recorded.
 - Bank or Bust host lines: `src/games/bust/host.ts`. Each key is a pool of takes and one plays at random. Regenerate the voice clips after editing.
+- Picture Abhi Baaki Hai films: `src/games/blur/movies.ts` (title and year only). Then run `npm run gen:stills` to look up their stills on TMDB. It needs your own free TMDB key in `.env.local` (`TMDB_API_KEY=…`, from themoviedb.org → Settings → API); the key is only used by that script, not by the game. Only new films are looked up. It writes `src/games/blur/stills.json` (image paths and lead cast, no pictures), and lists any film it couldn't find or that has no stills without text. If it picks the wrong film, pin it with `id:` (the TMDB movie id) in `movies.ts`. Commit both files.
 
 ## Making the announcer sound like a real person
 
@@ -110,9 +112,11 @@ If it stops part-way (network, rate limit), run it again: it resumes, and the ga
 ```
 src/host/room.ts            game server (runs in the TV browser)
 src/net/                    transports: peer (WebRTC), ably (relay), local (testing)
-src/games/tambola|emoji|quiz|filmy  engines, TV screens, phone screens, content
+src/games/tambola|emoji|quiz|filmy|bust|blur  engines, TV screens, phone screens, content
 src/games/common/           shared question-game engine + screens
 src/tv/  src/phone/         app shells (lobby, join, captain controls)
 api/realtime-token.js       optional Ably token endpoint (Vercel function)
 middleware.ts               optional party password (runs on Vercel before every page)
 ```
+
+Movie stills in Picture Abhi Baaki Hai come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.

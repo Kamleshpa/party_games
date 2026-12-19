@@ -5,8 +5,9 @@ import { emoji } from './emoji/engine';
 import { quiz } from './quiz/engine';
 import { filmy } from './filmy/engine';
 import { bust } from './bust/engine';
+import { blur } from './blur/engine';
 
-export const MODULES: Record<GameId, GameModule> = { tambola, emoji, quiz, filmy, bust };
+export const MODULES: Record<GameId, GameModule> = { tambola, emoji, quiz, filmy, bust, blur };
 
 export interface SettingOption {
   key: string;
@@ -202,6 +203,49 @@ export const GAME_META: Record<GameId, GameMeta> = {
       },
     ],
   },
+  blur: {
+    id: 'blur',
+    title: 'Picture Abhi Baaki Hai',
+    tagline: 'A blurry movie still comes into focus — name the film!',
+    icon: '🖼️',
+    accent: '#ff9f1c',
+    minutes: '10–15 min',
+    rules: [
+      'A blurry Bollywood movie still slowly comes into focus on the TV',
+      'Two teams shout the film’s name — the Captain sees the answer and taps who got it first',
+      'Guess sooner for more points: 10 at the start, down to 1',
+      'Halfway through, the release year appears as a hint',
+    ],
+    options: [
+      {
+        key: 'rounds',
+        label: 'Pictures',
+        choices: [
+          { value: 10, label: '10' },
+          { value: 15, label: '15' },
+          { value: 20, label: '20' },
+        ],
+      },
+      {
+        key: 'era',
+        label: 'Movies',
+        choices: [
+          { value: 'mix', label: '🍿 Mix' },
+          { value: 'old', label: '🎞️ 90s & classics' },
+          { value: 'new', label: '🎬 2000 and later' },
+        ],
+      },
+      {
+        key: 'secs',
+        label: 'Comes into focus in',
+        choices: [
+          { value: 20, label: '20 sec' },
+          { value: 30, label: '30 sec' },
+          { value: 45, label: '45 sec' },
+        ],
+      },
+    ],
+  },
 };
 
-export const GAME_ORDER: GameId[] = ['tambola', 'emoji', 'filmy', 'quiz', 'bust'];
+export const GAME_ORDER: GameId[] = ['tambola', 'emoji', 'filmy', 'blur', 'quiz', 'bust'];

@@ -43,6 +43,7 @@ export function freshRoom(code: string): RoomState {
       quiz: { ...MODULES.quiz.defaults },
       filmy: { ...MODULES.filmy.defaults },
       bust: { ...MODULES.bust.defaults },
+      blur: { ...MODULES.blur.defaults },
     },
     gameNo: 0,
     ended: false,
@@ -86,6 +87,7 @@ export class Room {
       players: () => this.s.players,
       active: () => this.s.players.filter((p) => p.connected || p.bot),
       player: (pid) => this.s.players.find((p) => p.id === pid),
+      captainId: () => this.captainId,
       fx: (f) => this.emit(f),
       end: (stars) => {
         if (this.s.ended) return;
@@ -180,8 +182,9 @@ export class Room {
       }
       const used = new Set(this.s.players.map((x) => x.color));
       const color = COLORS.find((c) => !used.has(c)) || COLORS[this.s.players.length % COLORS.length];
+      const wanted = String(msg.pid).slice(0, 40);
       p = {
-        id: String(msg.pid).slice(0, 40) || randomId(),
+        id: wanted && wanted[0] !== '#' ? wanted : randomId(),
         name: this.uniqueName(name),
         avatar,
         color,
@@ -303,6 +306,12 @@ export class Room {
       }
     }
     this.changed();
+  }
+
+  /** An action from the TV itself (picture loading reports, judging with the remote). */
+  tvAct(a: any) {
+    if (this.s.phase !== 'game' || !this.s.gameId) return;
+    if (MODULES[this.s.gameId].action(this.ctx, this.s.game, '#tv', a)) this.changed();
   }
 
   startGame(id: GameId) {

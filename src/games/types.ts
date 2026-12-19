@@ -42,6 +42,8 @@ export interface GameCtx {
   /** Players who can play right now (connected phones + bots). */
   active(): Player[];
   player(pid: string): Player | undefined;
+  /** The Captain right now (the earliest-joined connected human), if any. */
+  captainId?(): string | undefined;
   fx(f: Fx): void;
   /** Game over: award party stars (shown on the lobby leaderboard). */
   end(stars: Record<string, number>): void;
