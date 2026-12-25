@@ -44,6 +44,7 @@ export function freshRoom(code: string): RoomState {
       filmy: { ...MODULES.filmy.defaults },
       bust: { ...MODULES.bust.defaults },
       blur: { ...MODULES.blur.defaults },
+      ludo: { ...MODULES.ludo.defaults },
     },
     gameNo: 0,
     ended: false,

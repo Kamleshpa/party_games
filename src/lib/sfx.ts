@@ -129,6 +129,15 @@ export function sfx(name: SfxName) {
       tone(N.A5 * 2, 0.08, 0.5, 'square', 0.07);
       tone(N.A5 * 4, 0.08, 0.3, 'sine', 0.04);
       break;
+    case 'dice':
+      // dice rattling in a cup, then landing
+      for (let i = 0; i < 7; i++) noise(i * 0.09 + Math.random() * 0.03, 0.04, 0.22, 2600 + Math.random() * 1400, 1.4);
+      tone(220, 0.72, 0.09, 'triangle', 0.2, 140);
+      noise(0.72, 0.06, 0.3, 1800, 1);
+      break;
+    case 'hop':
+      tone(620, 0, 0.07, 'triangle', 0.14, 880);
+      break;
     case 'boom':
       tone(160, 0, 0.7, 'sine', 0.55, 40);
       noise(0, 0.5, 0.35, 400, 0.7);

@@ -6,8 +6,9 @@ import { quiz } from './quiz/engine';
 import { filmy } from './filmy/engine';
 import { bust } from './bust/engine';
 import { blur } from './blur/engine';
+import { ludo } from './ludo/engine';
 
-export const MODULES: Record<GameId, GameModule> = { tambola, emoji, quiz, filmy, bust, blur };
+export const MODULES: Record<GameId, GameModule> = { tambola, emoji, quiz, filmy, bust, blur, ludo };
 
 export interface SettingOption {
   key: string;
@@ -237,6 +238,40 @@ export const GAME_META: Record<GameId, GameMeta> = {
       },
     ],
   },
+  ludo: {
+    id: 'ludo',
+    title: 'Ludo',
+    tagline: 'The classic board game, in teams — roll the dice on your phone!',
+    icon: '🎲',
+    accent: '#ff4d5e',
+    minutes: '15–40 min',
+    rules: [
+      'Colour teams take turns; your team’s roller rolls on their phone',
+      'A 6 brings a token out and rolls again · three 6s in a row end the turn',
+      'Land on another colour to send it back to base · ⭐ and start squares are safe',
+      'Exact roll to get home · first team with every token home wins',
+    ],
+    options: [
+      {
+        key: 'tokens',
+        label: 'Length',
+        choices: [
+          { value: 2, label: '⚡ Quick (2 tokens)' },
+          { value: 4, label: '🎲 Classic (4 tokens)' },
+        ],
+      },
+      {
+        key: 'teams',
+        label: 'Teams',
+        choices: [
+          { value: 'auto', label: 'Auto' },
+          { value: 2, label: '2' },
+          { value: 3, label: '3' },
+          { value: 4, label: '4' },
+        ],
+      },
+    ],
+  },
 };
 
-export const GAME_ORDER: GameId[] = ['tambola', 'emoji', 'filmy', 'blur', 'quiz', 'bust'];
+export const GAME_ORDER: GameId[] = ['tambola', 'emoji', 'filmy', 'blur', 'quiz', 'bust', 'ludo'];

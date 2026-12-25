@@ -27,7 +27,9 @@ export type SfxName =
   | 'start'
   | 'flip'
   | 'coin'
-  | 'boom';
+  | 'boom'
+  | 'dice'
+  | 'hop';
 
 export type Fx =
   | { t: 'sfx'; name: SfxName }

@@ -14,6 +14,7 @@ import { TambolaTv } from '../games/tambola/Tv';
 import { QuizTv } from '../games/common/QuizTv';
 import { BustTv } from '../games/bust/Tv';
 import { BlurTv } from '../games/blur/Tv';
+import { LudoTv } from '../games/ludo/Tv';
 import { STEPS, worthOf } from '../games/blur/engine';
 import { bustChance } from '../games/bust/engine';
 
@@ -99,7 +100,7 @@ export function TvApp() {
             <Emo e="🎤" size={110} />
           </div>
           <h1 className="splash-title">Party Night</h1>
-          <p className="splash-sub">Tambola · Emoji Movie · Filmy Dialogues · Picture Abhi Baaki Hai · 90s Kids Quiz · Bank or Bust</p>
+          <p className="splash-sub">Tambola · Emoji Movie · Filmy Dialogues · Picture Abhi Baaki Hai · 90s Kids Quiz · Bank or Bust · Ludo</p>
           {status === 'splash' && (
             <div className="splash-buttons">
               <button className="big-btn" autoFocus onClick={() => begin(false)}>
@@ -254,6 +255,22 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
           return;
         }
       }
+      // Ludo with the remote: OK = start / roll / move the chosen token, left/right = choose a token.
+      if (st.gameId === 'ludo' && st.game && !st.ended && !paused) {
+        const ph = st.game.phase;
+        if (k === 'Enter') {
+          if (ph === 'teams') room.tvAct({ k: 'start' });
+          else if (ph === 'roll') room.tvAct({ k: 'roll' });
+          else if (ph === 'pick') room.tvAct({ k: 'move' });
+          e.preventDefault();
+          return;
+        }
+        if ((k === 'ArrowLeft' || k === 'ArrowRight') && ph === 'pick') {
+          room.tvAct({ k: 'cursor', d: k === 'ArrowLeft' ? -1 : 1 });
+          e.preventDefault();
+          return;
+        }
+      }
       if (st.ended && k === 'Enter') room.captain({ cmd: 'lobby' });
       else if (k === ' ' || k === 'p' || k === 'MediaPlayPause' || code === 10252) room.captain({ cmd: paused ? 'resume' : 'pause' });
       else if (k === 'MediaPlay' || code === 415) room.captain({ cmd: 'resume' });
@@ -280,6 +297,10 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
         const fr = g.focus && g.rows ? g.rows[g.focus] : null;
         lvl = g.phase === 'standings' || g.phase === 'intro' || g.phase === 'deal' || g.phase === 'roundend' ? 0 : g.dare || (fr && fr.status === 'in' && bustChance(fr, g.pile) >= 0.4) ? 2 : 1;
+      } else if (st.gameId === 'ludo') {
+        track = g.phase === 'final' ? 'lobby' : 'tambola';
+        const close = g.teams && g.teams.some((t: any) => t.tokens.filter((p: number) => p > 50).length === t.tokens.length);
+        lvl = g.phase === 'teams' ? 0 : close ? 2 : 1;
       } else if (st.gameId === 'blur') {
         track = g.phase === 'final' ? 'lobby' : 'quiz';
         const w = g.phase === 'show' ? worthOf(g.step) : 10;
@@ -300,6 +321,7 @@ function TvRoom({ room, net }: { room: Room; net: NetKind }) {
   else if (s.gameId === 'tambola') body = <TambolaTv room={room} s={s.game} />;
   else if (s.gameId === 'bust') body = <BustTv room={room} s={s.game} />;
   else if (s.gameId === 'blur') body = <BlurTv room={room} s={s.game} />;
+  else if (s.gameId === 'ludo') body = <LudoTv room={room} s={s.game} />;
   else body = <QuizTv room={room} s={s.game} />;
 
   return (

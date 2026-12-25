@@ -1,4 +1,4 @@
-export type GameId = 'tambola' | 'emoji' | 'quiz' | 'filmy' | 'bust' | 'blur';
+export type GameId = 'tambola' | 'emoji' | 'quiz' | 'filmy' | 'bust' | 'blur' | 'ludo';
 
 export interface PublicPlayer {
   id: string;
